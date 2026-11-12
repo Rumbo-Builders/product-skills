@@ -33,16 +33,34 @@ deck · release notes · escrita: em volta de tudo, com a mesma régua de texto
 
 ## Veja antes de instalar
 
-![One page semanal gerado pela skill rumbo-one-page](docs/exemplo-one-page.png)
+Uma casa de exemplo, do conselho à semana do squad. O Papo é um aplicativo de idiomas
+fictício, e as três páginas abaixo saíram das skills, sem servidor nenhum.
 
-**[Abrir a demo publicada](https://claude.ai/code/artifact/12451f2c-b2a7-40ba-8d4f-806944dbf3d0)**
-e clicar nas abas. É o one page de um time de produto, com o roadmap detalhado ao lado e
-o seletor de versões funcionando. Produto, pessoas e números são fictícios, e a fonte
-está em [`docs/demo/`](docs/demo/).
+**A estratégia do ciclo.** As escolhas com a fonte de cada uma, o que tem de ser verdade
+e o elo mais fraco. A escolha que mudou no último conselho está marcada, e a premissa
+testada aparece como confirmada.
 
-Times que não são de produto têm outra forma: marketing vê ações para chegar lá, meta mês
-a mês e verba; jurídico vê a checklist de conformidade; comercial vê o funil. Os
-exemplos de cada um estão em `plugins/rumbo-core/skills/rumbo-one-page/scripts/`.
+![A estratégia do ciclo, gerada pela skill rumbo-estrategia](docs/img/papo-estrategia.png)
+
+**O one page de um time de produto.** Os objetivos apontam a estratégia, o roadmap é
+projetado e não redigitado, e todo número tem origem.
+
+![O one page semanal de um time de produto, gerado pela skill rumbo-one-page](docs/img/papo-one-page-retencao.png)
+
+**O one page de um time de marketing.** Outra forma, a mesma régua: leitura da semana,
+meta mês a mês e indicadores de saúde. Jurídico vê a checklist de conformidade, e
+comercial vê o funil.
+
+![O one page semanal de um time de marketing](docs/img/papo-one-page-marketing.png)
+
+Empresa, pessoas e números são fictícios. A estratégia, as apostas e as métricas são
+inspiradas no que o Duolingo publicou e no relato de Jorge Mazal (2023). Os envelopes e
+os comandos para reconstruir estão em [`docs/exemplo-papo/`](docs/exemplo-papo/), e os
+exemplos de cada tipo de time em `plugins/rumbo-core/skills/rumbo-one-page/scripts/`.
+
+Para clicar nas abas e trocar de versão, **[abra a demo publicada](https://claude.ai/code/artifact/12451f2c-b2a7-40ba-8d4f-806944dbf3d0)**.
+É o one page de outro time fictício, com o roadmap detalhado ao lado, e a fonte está em
+[`docs/demo/`](docs/demo/).
 
 ## Comece a usar
 
@@ -120,6 +138,13 @@ O método e a régua são os mesmos nos três: o caminho barato não é o caminh
 sistema da casa entra por MCP, com a chave numa variável de ambiente: no Claude Code, pelo
 `.mcp.json` do plugin do cliente; no Codex, com
 `codex mcp add productops --url <base>/api/mcp --bearer-token-env-var <VARIAVEL>`.
+
+**Se você usa o ProductOps da Rumbo**, o roteiro de uma casa inteira está em
+[`docs/com-productops.md`](docs/com-productops.md): o que cadastrar antes, como ligar, a
+ordem em que estratégia, apostas, roadmap e one page dependem um do outro, e o que só se
+descobre rodando.
+
+![A matriz de apostas no ProductOps](docs/img/productops-apostas.png)
 
 ## Por que o resultado é constante
 
@@ -246,7 +271,8 @@ plugins/rumbo-core/
   plugin.json      manifesto portável (Codex e outros); .claude-plugin/ é o do Claude Code
 .agents/           marketplace do formato portável; .claude-plugin/ é o do Claude Code
 templates/         esqueletos para copiar: método novo, skill nova, plugin de cliente
-docs/              a fonte da demo, toda fictícia, e os planos que levaram até aqui
+docs/              o exemplo de uma casa inteira e a demo publicada, fictícios; o roteiro
+                   de quem usa o ProductOps; e os planos que levaram até aqui
 AGENTS.md          convenções de autoria e como rodar cada script (CLAUDE.md o importa)
 ```
 

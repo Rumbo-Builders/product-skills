@@ -1,0 +1,186 @@
+{
+  "squad": "retencao",
+  "kind": "one_page",
+  "status": "published",
+  "year": 2026,
+  "quarter": 4,
+  "insight": "As ligas estão no ar para metade dos alunos, e a simulação de outubro apontou a retenção do aluno atual como o número que decide o trimestre.",
+  "meta": {
+    "roadmapVersao": 1,
+    "desenho": {
+      "tipo": "produto",
+      "abas": [
+        {
+          "slug": "one-page",
+          "titulo": "One page",
+          "blocos": [
+            {
+              "tipo": "insight"
+            },
+            {
+              "tipo": "objetivos"
+            },
+            {
+              "tipo": "roadmap",
+              "corte": "enxuto"
+            },
+            {
+              "tipo": "texto"
+            },
+            {
+              "tipo": "indicadores"
+            },
+            {
+              "tipo": "decisoes"
+            }
+          ]
+        },
+        {
+          "slug": "roadmap",
+          "titulo": "Roadmap detalhado",
+          "blocos": [
+            {
+              "tipo": "roadmap",
+              "corte": "detalhado"
+            }
+          ]
+        }
+      ]
+    },
+    "farol": "verde",
+    "farol_motivo": "Ligas no ar na data, simulação entregue, e nenhum número fora do esperado na primeira semana."
+  },
+  "body_md": "## O que aconteceu na semana\n\nO teste das ligas começou em 03/11 com metade dos alunos. A outra metade segue sem liga, e é contra ela que o resultado será lido em 15/11.\n\nA simulação do modelo de crescimento fechou em 30/10. Ela compara o efeito de reter o aluno atual, reativar quem parou e trazer aluno novo, e o primeiro ganhou com folga. O painel que acompanha esse número todo dia entrou no ar junto.\n\n## Como estão os números\n\nA retenção diária do aluno atual está em {{retencao-diaria}}, e a parcela com ofensiva de sete dias ou mais em {{ofensiva-sete-dias}}. O tempo de estudo ficou em {{tempo-de-estudo}}, ainda na média dos dois grupos do teste.\n\nEmpresa fictícia. Estratégia, apostas e métricas inspiradas no que o Duolingo publicou e no relato de Jorge Mazal (2023). Pessoas e números são inventados.\n",
+  "itens": [
+    {
+      "kind": "okr",
+      "slug": "kr-ofensiva-sete-dias",
+      "texto": "Alunos ativos por dia com ofensiva de sete dias ou mais",
+      "payload": {
+        "objetivo": {
+          "slug": "o-habito",
+          "titulo": "Estudar todo dia vira hábito"
+        },
+        "baseline": "20",
+        "meta": "30",
+        "unidade": "%",
+        "direcao": "sobe",
+        "atual": "21",
+        "rota": "no_ritmo",
+        "rota_motivo": "As ligas acabaram de entrar no ar e o aviso da ofensiva sai em novembro; o número ainda não tinha por que andar."
+      }
+    },
+    {
+      "kind": "okr",
+      "slug": "kr-retencao-diaria",
+      "texto": "Retenção diária do aluno atual",
+      "payload": {
+        "objetivo": {
+          "slug": "o-volta-amanha",
+          "titulo": "Quem estuda hoje volta amanhã"
+        },
+        "baseline": "78",
+        "meta": "82",
+        "unidade": "%",
+        "direcao": "sobe",
+        "atual": "78,4",
+        "rota": "no_ritmo",
+        "rota_motivo": "Primeira semana com o painel no ar. A simulação diz que é aqui que o trimestre se decide."
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "ligas-antes-da-ofensiva",
+      "genero": "decisao_roadmap",
+      "afeta_roadmap_slug": "ligas",
+      "texto": "As ligas foram ao ar para metade dos alunos antes do aviso da ofensiva, para o teste fechar até 15/11 sem outra mudança no meio."
+    },
+    {
+      "kind": "decisao",
+      "slug": "aviso-depende-do-teto",
+      "genero": "risco",
+      "texto": "O aviso para salvar a ofensiva é mais uma notificação por dia, e o teto de volume ainda não foi decidido.",
+      "payload": {
+        "impacto": "Sem o teto, o aviso não vai a teste na segunda quinzena de novembro, e o resultado-chave da ofensiva perde um mês.",
+        "quem_resolve": "Helena Prado"
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "ler-teste-das-ligas",
+      "genero": "proximo_passo",
+      "texto": "Ler o teste das ligas em 15/11 e levar ao conselho a decisão de abrir para todos.",
+      "payload": {
+        "quem": "Bruno Sato"
+      }
+    }
+  ],
+  "leituras": [
+    {
+      "slug": "retencao-diaria",
+      "nome": "Retenção diária do aluno atual",
+      "periodo": "2026-10-30",
+      "valor_num": 78.1,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "definicao": "Dos alunos que estudaram hoje e em algum dos seis dias anteriores, quantos voltam amanhã."
+    },
+    {
+      "slug": "retencao-diaria",
+      "nome": "Retenção diária do aluno atual",
+      "periodo": "2026-11-06",
+      "valor_num": 78.4,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Estável. As ligas ainda não têm uma semana completa.",
+      "definicao": "Dos alunos que estudaram hoje e em algum dos seis dias anteriores, quantos voltam amanhã."
+    },
+    {
+      "slug": "ofensiva-sete-dias",
+      "nome": "Alunos ativos com ofensiva de sete dias ou mais",
+      "periodo": "2026-10-30",
+      "valor_num": 20.2,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção"
+    },
+    {
+      "slug": "ofensiva-sete-dias",
+      "nome": "Alunos ativos com ofensiva de sete dias ou mais",
+      "periodo": "2026-11-06",
+      "valor_num": 21.0,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Subiu sem nenhuma mudança no produto; pode ser só a volta do feriado."
+    },
+    {
+      "slug": "tempo-de-estudo",
+      "nome": "Tempo de estudo por aluno ativo",
+      "periodo": "2026-10-30",
+      "valor_num": 61,
+      "unidade": "min por semana",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção"
+    },
+    {
+      "slug": "tempo-de-estudo",
+      "nome": "Tempo de estudo por aluno ativo",
+      "periodo": "2026-11-06",
+      "valor_num": 62,
+      "unidade": "min por semana",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Média dos dois grupos do teste. A leitura por grupo sai em 15/11."
+    }
+  ],
+  "canais": []
+}

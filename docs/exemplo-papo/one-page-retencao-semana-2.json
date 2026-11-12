@@ -1,0 +1,231 @@
+{
+  "squad": "retencao",
+  "kind": "one_page",
+  "status": "published",
+  "year": 2026,
+  "quarter": 4,
+  "insight": "O teste das ligas fechou com tempo de estudo 17% maior, e elas abrem para todos em dezembro.",
+  "meta": {
+    "roadmapVersao": 1,
+    "desenho": {
+      "tipo": "produto",
+      "abas": [
+        {
+          "slug": "one-page",
+          "titulo": "One page",
+          "blocos": [
+            {
+              "tipo": "insight"
+            },
+            {
+              "tipo": "objetivos"
+            },
+            {
+              "tipo": "roadmap",
+              "corte": "enxuto"
+            },
+            {
+              "tipo": "texto"
+            },
+            {
+              "tipo": "indicadores"
+            },
+            {
+              "tipo": "decisoes"
+            }
+          ]
+        },
+        {
+          "slug": "roadmap",
+          "titulo": "Roadmap detalhado",
+          "blocos": [
+            {
+              "tipo": "roadmap",
+              "corte": "detalhado"
+            }
+          ]
+        }
+      ]
+    },
+    "farol": "verde",
+    "farol_motivo": "O teste das ligas fechou acima da hipótese e na data. O ponto de atenção é o teto de notificações, ainda sem decisão."
+  },
+  "body_md": "## O que aconteceu na semana\n\nO teste das ligas fechou em 13/11. O grupo com ligas estudou {{ligas-tempo-a-mais}} a mais do que o grupo sem, contra os 10% que a hipótese pedia. A premissa de que jogo social cria hábito em quem estuda sozinho tem agora a primeira evidência.\n\nO aviso para salvar a ofensiva segue em desenvolvimento, e continua esperando a decisão sobre o teto de notificações.\n\n## Como estão os números\n\nA retenção diária do aluno atual chegou a {{retencao-diaria}}, e a parcela com ofensiva de sete dias ou mais a {{ofensiva-sete-dias}}. O tempo de estudo foi a {{tempo-de-estudo}}.\n\n## O que observar\n\nNem tudo no teste é boa notícia. Quem caiu de liga na primeira semana estudou menos na segunda, e isso precisa ser lido por faixa antes de abrir para todos.\n\nEmpresa fictícia. Estratégia, apostas e métricas inspiradas no que o Duolingo publicou e no relato de Jorge Mazal (2023). Pessoas e números são inventados.\n",
+  "itens": [
+    {
+      "kind": "okr",
+      "slug": "kr-ofensiva-sete-dias",
+      "texto": "Alunos ativos por dia com ofensiva de sete dias ou mais",
+      "payload": {
+        "objetivo": {
+          "slug": "o-habito",
+          "titulo": "Estudar todo dia vira hábito"
+        },
+        "baseline": "20",
+        "meta": "30",
+        "unidade": "%",
+        "direcao": "sobe",
+        "atual": "21,6",
+        "rota": "no_ritmo",
+        "rota_motivo": "Sobe devagar só com as ligas. O salto esperado vem com o aviso da ofensiva, na segunda quinzena de novembro."
+      }
+    },
+    {
+      "kind": "okr",
+      "slug": "kr-retencao-diaria",
+      "texto": "Retenção diária do aluno atual",
+      "payload": {
+        "objetivo": {
+          "slug": "o-volta-amanha",
+          "titulo": "Quem estuda hoje volta amanhã"
+        },
+        "baseline": "78",
+        "meta": "82",
+        "unidade": "%",
+        "direcao": "sobe",
+        "atual": "78,9",
+        "rota": "no_ritmo",
+        "rota_motivo": "Meio ponto em duas semanas, com as ligas em metade dos alunos. Abrir para todos deve dobrar o efeito."
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "aviso-depende-do-teto",
+      "genero": "risco",
+      "texto": "O aviso para salvar a ofensiva é mais uma notificação por dia, e o teto de volume ainda não foi decidido.",
+      "payload": {
+        "impacto": "Sem o teto, o aviso não vai a teste na segunda quinzena de novembro, e o resultado-chave da ofensiva perde um mês.",
+        "quem_resolve": "Helena Prado"
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "ligas-para-todos-em-dezembro",
+      "genero": "decisao_roadmap",
+      "afeta_roadmap_slug": "ligas",
+      "texto": "As ligas abrem para todos os alunos na primeira quinzena de dezembro, como previsto. O teste fechou acima do que a hipótese pedia."
+    },
+    {
+      "kind": "decisao",
+      "slug": "ligas-e-quem-cai",
+      "genero": "risco",
+      "texto": "No grupo com ligas, quem caiu de liga na primeira semana estudou menos na segunda.",
+      "payload": {
+        "impacto": "Se a queda desanima mais do que a subida anima, o ganho de 17% pode encolher quando as ligas forem para todos.",
+        "quem_resolve": "Bruno Sato, com a leitura por faixa de liga até 27/11"
+      }
+    }
+  ],
+  "leituras": [
+    {
+      "slug": "retencao-diaria",
+      "nome": "Retenção diária do aluno atual",
+      "periodo": "2026-10-30",
+      "valor_num": 78.1,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "definicao": "Dos alunos que estudaram hoje e em algum dos seis dias anteriores, quantos voltam amanhã."
+    },
+    {
+      "slug": "retencao-diaria",
+      "nome": "Retenção diária do aluno atual",
+      "periodo": "2026-11-06",
+      "valor_num": 78.4,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Estável. As ligas ainda não têm uma semana completa.",
+      "definicao": "Dos alunos que estudaram hoje e em algum dos seis dias anteriores, quantos voltam amanhã."
+    },
+    {
+      "slug": "ofensiva-sete-dias",
+      "nome": "Alunos ativos com ofensiva de sete dias ou mais",
+      "periodo": "2026-10-30",
+      "valor_num": 20.2,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção"
+    },
+    {
+      "slug": "ofensiva-sete-dias",
+      "nome": "Alunos ativos com ofensiva de sete dias ou mais",
+      "periodo": "2026-11-06",
+      "valor_num": 21.0,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Subiu sem nenhuma mudança no produto; pode ser só a volta do feriado."
+    },
+    {
+      "slug": "tempo-de-estudo",
+      "nome": "Tempo de estudo por aluno ativo",
+      "periodo": "2026-10-30",
+      "valor_num": 61,
+      "unidade": "min por semana",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção"
+    },
+    {
+      "slug": "tempo-de-estudo",
+      "nome": "Tempo de estudo por aluno ativo",
+      "periodo": "2026-11-06",
+      "valor_num": 62,
+      "unidade": "min por semana",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Média dos dois grupos do teste. A leitura por grupo sai em 15/11."
+    },
+    {
+      "slug": "retencao-diaria",
+      "nome": "Retenção diária do aluno atual",
+      "periodo": "2026-11-13",
+      "valor_num": 78.9,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Meio ponto acima do começo do mês, com as ligas em metade dos alunos."
+    },
+    {
+      "slug": "ofensiva-sete-dias",
+      "nome": "Alunos ativos com ofensiva de sete dias ou mais",
+      "periodo": "2026-11-13",
+      "valor_num": 21.6,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Sobe devagar. O aviso da ofensiva ainda não saiu."
+    },
+    {
+      "slug": "tempo-de-estudo",
+      "nome": "Tempo de estudo por aluno ativo",
+      "periodo": "2026-11-13",
+      "valor_num": 67,
+      "unidade": "min por semana",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "painel de retenção",
+      "observacao": "Média dos dois grupos. O grupo com ligas puxa o número."
+    },
+    {
+      "slug": "ligas-tempo-a-mais",
+      "nome": "Tempo de estudo a mais no grupo com ligas",
+      "periodo": "2026-11-13",
+      "valor_num": 17,
+      "unidade": "%",
+      "categoria": "produto",
+      "sobe_e_bom": true,
+      "fonte": "teste A/B das ligas, 03/11 a 13/11",
+      "observacao": "A hipótese pedia 10%, e o critério de matar era 5%."
+    }
+  ],
+  "canais": []
+}

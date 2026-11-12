@@ -1,0 +1,373 @@
+{
+  "squad": "marketing",
+  "kind": "one_page",
+  "status": "published",
+  "year": 2026,
+  "quarter": 4,
+  "insight": "A indicação foi encerrada com 3% de resultado, e novembro corre abaixo do alvo de novos alunos.",
+  "meta": {
+    "desenho": {
+      "tipo": "marketing",
+      "abas": [
+        {
+          "slug": "one-page",
+          "titulo": "One page",
+          "blocos": [
+            {
+              "tipo": "nucleo"
+            },
+            {
+              "tipo": "texto"
+            },
+            {
+              "tipo": "indicadores",
+              "titulo": "Leitura da semana"
+            },
+            {
+              "tipo": "trilha_mensal"
+            },
+            {
+              "tipo": "saude"
+            }
+          ]
+        },
+        {
+          "slug": "acoes",
+          "titulo": "Ações para chegar lá",
+          "blocos": [
+            {
+              "tipo": "acoes"
+            },
+            {
+              "tipo": "verba"
+            }
+          ]
+        },
+        {
+          "slug": "outras",
+          "titulo": "Outras frentes",
+          "blocos": [
+            {
+              "tipo": "outras_frentes"
+            }
+          ]
+        }
+      ]
+    },
+    "verba_total": 100000,
+    "farol": "amarelo",
+    "farol_motivo": "A indicação saiu e novembro corre abaixo do alvo. Há proposta para a verba, ainda sem decisão."
+  },
+  "body_md": "O conselho de 06/11 encerrou o programa de indicação. O resultado ficou em {{indicacao-novos}}, e a leitura do motivo vale para o que vier depois: prêmio que só serve para quem ainda não assina não alcança quem mais indica.\n\nSem a indicação, novembro depende dos vídeos do mascote, e a semana fechou com {{novos-organicos-semana}} de novos alunos orgânicos. É menos do que o alvo do mês pede. A proposta é levar a verba do prêmio para parcerias com criadores, que já têm três nomes confirmados.\n\nEmpresa fictícia. Estratégia, apostas e métricas inspiradas no que o Duolingo publicou e no relato de Jorge Mazal (2023). Pessoas e números são inventados.\n",
+  "itens": [
+    {
+      "kind": "okr",
+      "slug": "kr-novos-organicos",
+      "texto": "Novos alunos orgânicos por mês",
+      "payload": {
+        "objetivo": {
+          "slug": "o-assunto",
+          "titulo": "O Papo é assunto entre quem nunca estudou idioma"
+        },
+        "baseline": "400",
+        "meta": "520",
+        "unidade": "mil alunos por mês",
+        "direcao": "sobe",
+        "atual": "412",
+        "rota": "em_risco",
+        "rota_motivo": "Novembro corre a 89 mil por semana, e o alvo do mês pede 107 mil. Sem a indicação, tudo depende dos vídeos."
+      }
+    },
+    {
+      "kind": "okr",
+      "slug": "kr-parcela-organica",
+      "texto": "Novos alunos vindos de boca a boca e redes",
+      "payload": {
+        "objetivo": {
+          "slug": "o-sem-comprar-aluno",
+          "titulo": "O Papo cresce sem comprar aluno"
+        },
+        "baseline": "70",
+        "meta": "80",
+        "unidade": "% do total",
+        "direcao": "sobe",
+        "atual": "71",
+        "rota": "no_ritmo",
+        "rota_motivo": "Subiu um ponto em outubro, sem aumento de mídia."
+      }
+    },
+    {
+      "kind": "meta_mes",
+      "slug": "kr-novos-organicos-2026-10",
+      "texto": "Novos alunos orgânicos por mês",
+      "payload": {
+        "kr": "kr-novos-organicos",
+        "periodo": "2026-10",
+        "alvo": 420,
+        "realizado": 412,
+        "fonte": "painel de aquisição"
+      }
+    },
+    {
+      "kind": "meta_mes",
+      "slug": "kr-novos-organicos-2026-11",
+      "texto": "Novos alunos orgânicos por mês",
+      "payload": {
+        "kr": "kr-novos-organicos",
+        "periodo": "2026-11",
+        "alvo": 460
+      }
+    },
+    {
+      "kind": "meta_mes",
+      "slug": "kr-novos-organicos-2026-12",
+      "texto": "Novos alunos orgânicos por mês",
+      "payload": {
+        "kr": "kr-novos-organicos",
+        "periodo": "2026-12",
+        "alvo": 520
+      }
+    },
+    {
+      "kind": "acao",
+      "slug": "acao-video-diario",
+      "texto": "Vídeo diário do mascote nas redes",
+      "payload": {
+        "prazo": "2026-12",
+        "status": "em_andamento",
+        "kr": "kr-novos-organicos",
+        "dono": "Rafael Nogueira"
+      }
+    },
+    {
+      "kind": "acao",
+      "slug": "acao-criadores",
+      "texto": "Parceria com três criadores de humor",
+      "payload": {
+        "prazo": "2026-11-20",
+        "status": "confirmado",
+        "kr": "kr-novos-organicos",
+        "dono": "Rafael Nogueira"
+      }
+    },
+    {
+      "kind": "acao",
+      "slug": "acao-indicacao",
+      "texto": "Programa de indicação com mês grátis",
+      "payload": {
+        "prazo": "2026-11-06",
+        "status": "cancelado",
+        "kr": "kr-novos-organicos",
+        "dono": "Rafael Nogueira"
+      }
+    },
+    {
+      "kind": "acao",
+      "slug": "acao-serie-alunos",
+      "texto": "Série de vídeos com alunos de ofensiva longa",
+      "payload": {
+        "prazo": "2026-12",
+        "status": "a_propor",
+        "kr": "kr-novos-organicos",
+        "dono": "Rafael Nogueira"
+      }
+    },
+    {
+      "kind": "verba",
+      "slug": "verba-video-out",
+      "texto": "Produção de vídeo",
+      "payload": {
+        "periodo": "2026-10",
+        "aprovado": 30000,
+        "fonte": "extrato de outubro",
+        "realizado": 28400
+      }
+    },
+    {
+      "kind": "verba",
+      "slug": "verba-video-nov",
+      "texto": "Produção de vídeo",
+      "payload": {
+        "periodo": "2026-11",
+        "aprovado": 30000,
+        "fonte": "orçamento aprovado no conselho de 02/10"
+      }
+    },
+    {
+      "kind": "verba",
+      "slug": "verba-indicacao-out",
+      "texto": "Prêmio da indicação",
+      "payload": {
+        "periodo": "2026-10",
+        "aprovado": 20000,
+        "fonte": "extrato de outubro",
+        "realizado": 6100
+      }
+    },
+    {
+      "kind": "verba",
+      "slug": "verba-indicacao-nov",
+      "texto": "Prêmio da indicação",
+      "payload": {
+        "periodo": "2026-11",
+        "aprovado": 20000,
+        "fonte": "orçamento aprovado no conselho de 02/10"
+      }
+    },
+    {
+      "kind": "frente",
+      "slug": "frente-imprensa",
+      "texto": "Página de imprensa do Papo",
+      "payload": {
+        "dono": "Rafael Nogueira",
+        "descricao": "Pedido da presidência, sem ligação com os objetivos do trimestre."
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "mascote-sem-vender",
+      "genero": "nota_metodo",
+      "texto": "Os vídeos do mascote não mostram o aplicativo nem pedem cadastro. É escolha, e não descuido: conteúdo que vende não é compartilhado por quem não estuda."
+    },
+    {
+      "kind": "acao",
+      "slug": "acao-verba-para-criadores",
+      "texto": "Mover a verba do prêmio da indicação para parcerias com criadores",
+      "payload": {
+        "prazo": "2026-11-20",
+        "status": "a_propor",
+        "kr": "kr-novos-organicos",
+        "dono": "Rafael Nogueira"
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "novembro-abaixo-do-alvo",
+      "genero": "risco",
+      "texto": "Novembro corre abaixo do alvo de novos alunos orgânicos, e a única frente que traz aluno hoje são os vídeos do mascote.",
+      "payload": {
+        "impacto": "No ritmo atual o mês fecha perto de 390 mil, contra o alvo de 460 mil, e o resultado-chave do trimestre fica fora de alcance.",
+        "quem_resolve": "Rafael Nogueira",
+        "sobre": "kr-novos-organicos"
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "propor-verba-para-criadores",
+      "genero": "proximo_passo",
+      "texto": "Levar ao conselho a proposta de usar os R$ 20 mil do prêmio de novembro em parcerias com criadores.",
+      "payload": {
+        "quem": "Rafael Nogueira"
+      }
+    }
+  ],
+  "leituras": [
+    {
+      "slug": "novos-organicos",
+      "nome": "Novos alunos orgânicos no mês",
+      "periodo": "2026-09",
+      "valor_num": 398,
+      "unidade": "mil alunos",
+      "categoria": "aquisicao",
+      "sobe_e_bom": true,
+      "fonte": "painel de aquisição"
+    },
+    {
+      "slug": "novos-organicos",
+      "nome": "Novos alunos orgânicos no mês",
+      "periodo": "2026-10",
+      "valor_num": 412,
+      "unidade": "mil alunos",
+      "categoria": "aquisicao",
+      "sobe_e_bom": true,
+      "fonte": "painel de aquisição",
+      "observacao": "Oito mil abaixo do alvo de outubro, e em alta."
+    },
+    {
+      "slug": "visualizacoes-videos",
+      "nome": "Visualizações dos vídeos do mascote",
+      "periodo": "2026-09",
+      "valor_num": 11.2,
+      "unidade": "milhões",
+      "categoria": "aquisicao",
+      "sobe_e_bom": true,
+      "fonte": "painéis das redes"
+    },
+    {
+      "slug": "visualizacoes-videos",
+      "nome": "Visualizações dos vídeos do mascote",
+      "periodo": "2026-10",
+      "valor_num": 18.5,
+      "unidade": "milhões",
+      "categoria": "aquisicao",
+      "sobe_e_bom": true,
+      "fonte": "painéis das redes",
+      "observacao": "Dois vídeos passaram de dois milhões cada."
+    },
+    {
+      "slug": "indicacao-novos",
+      "nome": "Novos alunos a mais com o programa de indicação",
+      "periodo": "2026-10",
+      "valor_num": 3,
+      "unidade": "%",
+      "categoria": "aquisicao",
+      "sobe_e_bom": true,
+      "fonte": "painel de aquisição",
+      "observacao": "A hipótese era 10%. Os alunos que mais indicam já são assinantes, e o mês grátis não serve para eles."
+    },
+    {
+      "slug": "compartilhamentos",
+      "nome": "Compartilhamentos por vídeo",
+      "periodo": "2026-09",
+      "valor_num": 4.1,
+      "unidade": "mil",
+      "categoria": "saude",
+      "sobe_e_bom": true,
+      "fonte": "painéis das redes"
+    },
+    {
+      "slug": "compartilhamentos",
+      "nome": "Compartilhamentos por vídeo",
+      "periodo": "2026-10",
+      "valor_num": 6.8,
+      "unidade": "mil",
+      "categoria": "saude",
+      "sobe_e_bom": true,
+      "fonte": "painéis das redes",
+      "observacao": "É o sinal de que o vídeo sai da bolha de quem já estuda."
+    },
+    {
+      "slug": "novos-organicos-semana",
+      "nome": "Novos alunos orgânicos na semana",
+      "periodo": "2026-11-06",
+      "valor_num": 96,
+      "unidade": "mil alunos",
+      "categoria": "aquisicao",
+      "sobe_e_bom": true,
+      "fonte": "painel de aquisição"
+    },
+    {
+      "slug": "novos-organicos-semana",
+      "nome": "Novos alunos orgânicos na semana",
+      "periodo": "2026-11-13",
+      "valor_num": 89,
+      "unidade": "mil alunos",
+      "categoria": "aquisicao",
+      "sobe_e_bom": true,
+      "fonte": "painel de aquisição",
+      "observacao": "O alvo de novembro pede 107 mil por semana."
+    },
+    {
+      "slug": "compartilhamentos",
+      "nome": "Compartilhamentos por vídeo",
+      "periodo": "2026-11",
+      "valor_num": 6.1,
+      "unidade": "mil",
+      "categoria": "saude",
+      "sobe_e_bom": true,
+      "fonte": "painéis das redes",
+      "observacao": "Caiu depois de duas semanas sem vídeo acima de um milhão."
+    }
+  ],
+  "canais": []
+}

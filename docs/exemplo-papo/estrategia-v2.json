@@ -1,0 +1,356 @@
+{
+  "time": "papo",
+  "kind": "estrategia",
+  "ciclo": {
+    "slug": "2026-q4",
+    "rotulo": "4º trimestre de 2026",
+    "inicio": "2026-10-01",
+    "fim": "2026-12-31"
+  },
+  "insight": "A simulação confirmou que reter quem já usa é o que mais move o resultado, o programa de indicação saiu, e o elo mais fraco passou a ser a assinatura.",
+  "meta": {
+    "revisao": "conselho",
+    "elo_mais_fraco": "prem-gratuito-vira-assinante"
+  },
+  "body_md": "## O que mudou\n\nA premissa que sustentava o trimestre foi testada e se confirmou. A simulação comparou reter o aluno atual, reativar quem parou e trazer aluno novo, e o primeiro teve cinco vezes o efeito do segundo colocado. O como ganhar pelo hábito ganhou uma medida, a volta de quem estudou ontem, e o squad de Retenção passa a responder por ela.\n\nO programa de indicação foi encerrado. Trouxe 3% a mais de novos alunos, contra os 10% da hipótese. O motivo interessa mais do que o número: quem mais indica o Papo já é assinante, e um mês grátis não vale nada para essa pessoa.\n\n## Por que o elo mais fraco agora é a assinatura\n\nCom a retenção confirmada, a pergunta que sobra é quem paga a conta. Todo o conteúdo é gratuito por escolha, e a estratégia supõe que o aluno engajado assina. Se as ligas e a ofensiva aumentarem o uso sem aumentar a assinatura, o Papo terá mais custo, e não mais receita.\n\n## O que o conselho decidiu olhar\n\nA conversão em assinatura dos alunos com ofensiva de sete dias, lida em 15/12. O teste das ligas, que fecha em novembro. E o volume de notificações, que segue sem subir sem aprovação da presidente.\n\nEmpresa fictícia. Estratégia, apostas e métricas inspiradas no que o Duolingo publicou e no relato de Jorge Mazal (2023). Pessoas e números são inventados.\n",
+  "itens": [
+    {
+      "kind": "escolha",
+      "slug": "asp-estudo-que-se-mantem",
+      "texto": "Ser o jeito de aprender um idioma que funciona para quem nunca conseguiu manter o estudo, e que qualquer pessoa pode usar sem pagar",
+      "payload": {
+        "fonte": "Conselho de nascimento do ciclo, 2026-10-02",
+        "estado": "vigente",
+        "estagio": "aspiracao"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "oj-quem-nao-estudava",
+      "texto": "Quem não estudava idioma antes, porque o que faltava era motivação, e não curso",
+      "payload": {
+        "fonte": "Conselho de nascimento do ciclo, 2026-10-02",
+        "serve": "asp-estudo-que-se-mantem",
+        "estado": "vigente",
+        "estagio": "onde_jogar",
+        "recorte": "Aluno",
+        "renuncia": "O aluno já comprometido, que procura preparatório para prova, não é o centro"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "oj-celular-licoes-curtas",
+      "texto": "Celular, em lições de poucos minutos",
+      "payload": {
+        "fonte": "Conselho de nascimento do ciclo, 2026-10-02",
+        "serve": "asp-estudo-que-se-mantem",
+        "estado": "vigente",
+        "estagio": "onde_jogar",
+        "recorte": "Meio"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "cg-habito-por-jogo",
+      "texto": "Manter a pessoa estudando todo dia com mecânica de jogo, melhor do que qualquer curso consegue, e medir isso pela volta de quem estudou ontem",
+      "payload": {
+        "fonte": "Conselho de novembro, 2026-11-06",
+        "serve": [
+          "oj-quem-nao-estudava",
+          "oj-celular-licoes-curtas"
+        ],
+        "estado": "revisada",
+        "estagio": "como_ganhar"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "cg-gratuito-de-verdade",
+      "texto": "Todo o conteúdo de aprendizado é grátis, o boca a boca traz o aluno, e o dinheiro vai para o produto em vez de mídia",
+      "payload": {
+        "fonte": "Conselho de nascimento do ciclo, 2026-10-02",
+        "serve": "oj-quem-nao-estudava",
+        "estado": "vigente",
+        "estagio": "como_ganhar",
+        "renuncia": "Sem aquisição paga pesada e sem notificação em excesso, mesmo quando o trimestre aperta"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "cap-testes-ab",
+      "texto": "Rodar centenas de testes A/B por trimestre",
+      "payload": {
+        "fonte": "Conselho de nascimento do ciclo, 2026-10-02",
+        "serve": "cg-habito-por-jogo",
+        "estado": "vigente",
+        "estagio": "capacidade",
+        "situacao": "existe",
+        "sustentada_por": "Squad Retenção"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "cap-volta-amanha",
+      "texto": "Trazer de volta amanhã quem estudou hoje",
+      "payload": {
+        "fonte": "Simulação do modelo de crescimento, 2026-10-30",
+        "serve": "cg-habito-por-jogo",
+        "estado": "vigente",
+        "estagio": "capacidade",
+        "situacao": "em_construcao",
+        "sustentada_por": "Squad Retenção"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "cap-notificar-sem-queimar",
+      "texto": "Notificar o aluno na hora certa sem queimar o canal",
+      "payload": {
+        "fonte": "Conselho de nascimento do ciclo, 2026-10-02",
+        "serve": "cg-habito-por-jogo",
+        "estado": "vigente",
+        "estagio": "capacidade",
+        "situacao": "em_construcao",
+        "sustentada_por": "Squad Retenção"
+      }
+    },
+    {
+      "kind": "escolha",
+      "slug": "cap-marca-vira-assunto",
+      "texto": "Fazer a marca virar assunto nas redes sem pagar mídia",
+      "payload": {
+        "fonte": "Conselho de nascimento do ciclo, 2026-10-02",
+        "serve": "cg-gratuito-de-verdade",
+        "estado": "vigente",
+        "estagio": "capacidade",
+        "situacao": "em_construcao",
+        "sustentada_por": "Squad Marketing"
+      }
+    },
+    {
+      "kind": "aposta",
+      "slug": "ap-ligas",
+      "texto": "Ligas semanais entre alunos",
+      "payload": {
+        "serve": "cg-habito-por-jogo",
+        "problema": "Quem estuda sozinho não tem com quem se comparar nem motivo para voltar amanhã. A última mecânica de jogo que testamos, o contador de jogadas, ficou neutra porque a lição não pede estratégia.",
+        "hipotese": "Se cada aluno entrar numa liga semanal com outros trinta e subir ou cair conforme os pontos da semana, então o tempo de estudo sobe ao menos 10%, porque a comparação com gente do mesmo nível dá um motivo de curto prazo que o progresso no idioma não dá.",
+        "indicador": "Tempo de estudo por aluno ativo, em minutos por semana, contra o grupo de controle",
+        "criterio_matar": "Tempo de estudo menos de 5% acima do grupo de controle em 2026-11-15",
+        "horizonte": "2026-11-15",
+        "quadrante": "diferenciacao_valor",
+        "estado": "ativa"
+      }
+    },
+    {
+      "kind": "aposta",
+      "slug": "ap-ofensiva",
+      "texto": "Ofensiva: aviso para salvar e dia de folga",
+      "payload": {
+        "serve": "cap-volta-amanha",
+        "problema": "O aluno perde a sequência de dias seguidos por um dia de descuido, e quem perde a sequência costuma parar de vez.",
+        "hipotese": "Se avisarmos o aluno no fim do dia que a ofensiva está para cair e dermos um dia de folga por semana, então a parcela de alunos ativos com ofensiva de sete dias ou mais sobe de 20% para 30%, porque o que derruba a sequência é esquecimento, e não falta de vontade.",
+        "indicador": "Parcela dos alunos ativos por dia com ofensiva de sete dias ou mais, em %",
+        "criterio_matar": "Parcela abaixo de 23% em 2026-12-15",
+        "horizonte": "2026-12-15",
+        "quadrante": "diferenciacao_valor",
+        "estado": "ativa"
+      }
+    },
+    {
+      "kind": "aposta",
+      "slug": "ap-mascote",
+      "texto": "O mascote nas redes, sem mídia paga",
+      "payload": {
+        "serve": "cap-marca-vira-assunto",
+        "problema": "Quem nunca estudou idioma não procura aplicativo de idioma. Sem mídia paga, o Papo só chega a essa pessoa se alguém falar dele.",
+        "hipotese": "Se o mascote do Papo publicar vídeos de humor todo dia, sem vender o aplicativo, então os novos alunos orgânicos sobem de 400 mil para 520 mil por mês, porque conteúdo que diverte é compartilhado por quem não estuda, e é essa pessoa que queremos alcançar.",
+        "indicador": "Novos alunos orgânicos por mês, em milhares",
+        "criterio_matar": "Novos alunos orgânicos abaixo de 430 mil em dezembro, lido em 2026-12-31",
+        "horizonte": "2026-12-31",
+        "quadrante": "apostas_risco",
+        "estado": "ativa"
+      }
+    },
+    {
+      "kind": "aposta",
+      "slug": "ap-indicacao",
+      "texto": "Programa de indicação com mês grátis",
+      "payload": {
+        "serve": "cg-gratuito-de-verdade",
+        "problema": "O boca a boca acontece sozinho, mas ninguém o incentiva. O aluno satisfeito não tem motivo para convidar alguém hoje.",
+        "hipotese": "Se o aluno que indicar um amigo ganhar um mês de assinatura grátis, então os novos alunos sobem ao menos 10%, porque quem mais gosta do Papo é quem mais tem a quem indicar.",
+        "indicador": "Novos alunos por mês vindos de indicação, contra o período anterior, em %",
+        "criterio_matar": "Novos alunos menos de 5% acima do período anterior em 2026-11-06",
+        "horizonte": "2026-11-06",
+        "quadrante": "expansao_mercado",
+        "estado": "morta"
+      }
+    },
+    {
+      "kind": "okr",
+      "slug": "okr-volta-amanha",
+      "texto": "Quem estuda hoje volta amanhã",
+      "payload": {
+        "serve": "cg-habito-por-jogo",
+        "estado": "ativo"
+      }
+    },
+    {
+      "kind": "kr",
+      "slug": "kr-retencao-diaria",
+      "texto": "Retenção diária do aluno atual sobe de 78% para 82%",
+      "payload": {
+        "objetivo": "okr-volta-amanha",
+        "baseline": "78",
+        "meta": "82",
+        "unidade": "%",
+        "direcao": "sobe",
+        "prazo": "2026-12-31",
+        "estado": "ativo",
+        "leitura": "retencao-diaria"
+      }
+    },
+    {
+      "kind": "okr",
+      "slug": "okr-sem-comprar-aluno",
+      "texto": "O Papo cresce sem comprar aluno",
+      "payload": {
+        "serve": "cg-gratuito-de-verdade",
+        "estado": "ativo"
+      }
+    },
+    {
+      "kind": "kr",
+      "slug": "kr-parcela-organica",
+      "texto": "Novos alunos vindos de boca a boca e redes sobem de 70% para 80% do total",
+      "payload": {
+        "objetivo": "okr-sem-comprar-aluno",
+        "baseline": "70",
+        "meta": "80",
+        "unidade": "% do total",
+        "direcao": "sobe",
+        "prazo": "2026-12-31",
+        "estado": "ativo"
+      }
+    },
+    {
+      "kind": "okr",
+      "slug": "okr-habito",
+      "texto": "Estudar todo dia vira hábito",
+      "payload": {
+        "serve": "ap-ofensiva",
+        "estado": "ativo"
+      }
+    },
+    {
+      "kind": "kr",
+      "slug": "kr-ofensiva-sete-dias",
+      "texto": "Alunos ativos por dia com ofensiva de sete dias ou mais sobem de 20% para 30%",
+      "payload": {
+        "objetivo": "okr-habito",
+        "baseline": "20",
+        "meta": "30",
+        "unidade": "%",
+        "direcao": "sobe",
+        "prazo": "2026-12-31",
+        "estado": "ativo",
+        "leitura": "ofensiva-sete-dias"
+      }
+    },
+    {
+      "kind": "okr",
+      "slug": "okr-assunto",
+      "texto": "O Papo é assunto entre quem nunca estudou idioma",
+      "payload": {
+        "serve": "ap-mascote",
+        "estado": "ativo"
+      }
+    },
+    {
+      "kind": "kr",
+      "slug": "kr-novos-organicos",
+      "texto": "Novos alunos orgânicos por mês sobem de 400 mil para 520 mil",
+      "payload": {
+        "objetivo": "okr-assunto",
+        "baseline": "400",
+        "meta": "520",
+        "unidade": "mil alunos por mês",
+        "direcao": "sobe",
+        "prazo": "2026-12-31",
+        "estado": "ativo",
+        "leitura": "novos-organicos"
+      }
+    },
+    {
+      "kind": "premissa",
+      "slug": "prem-reter-move-mais",
+      "texto": "Reter quem já usa move os alunos ativos por dia mais do que trazer gente nova",
+      "payload": {
+        "prazo": "2026-10-30",
+        "sobre": "cg-habito-por-jogo",
+        "teste": "Simulação do modelo de crescimento, fechada em 2026-10-30: reter o aluno atual teve cinco vezes o efeito da segunda opção",
+        "estado": "confirmada"
+      }
+    },
+    {
+      "kind": "premissa",
+      "slug": "prem-jogo-social-cria-habito",
+      "texto": "Mecânica de jogo social cria hábito em quem estuda sozinho",
+      "payload": {
+        "prazo": "2026-11-15",
+        "sobre": "cg-habito-por-jogo",
+        "teste": "Teste A/B das ligas semanais com metade dos alunos, lido pelo tempo de estudo, até 2026-11-15",
+        "estado": "aberta"
+      }
+    },
+    {
+      "kind": "premissa",
+      "slug": "prem-gratuito-vira-assinante",
+      "texto": "O aluno gratuito engajado vira assinante em número suficiente para pagar a conta",
+      "payload": {
+        "prazo": "2026-12-15",
+        "sobre": "cg-gratuito-de-verdade",
+        "teste": "Conversão em assinatura dos alunos com ofensiva de sete dias ou mais, medida até 2026-12-15",
+        "estado": "aberta"
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "volume-de-notificacao",
+      "texto": "Aumentar o volume de notificações para bater a meta do trimestre pode queimar o canal",
+      "genero": "risco",
+      "payload": {
+        "sobre": "cap-notificar-sem-queimar",
+        "impacto": "Aluno que desliga a notificação não volta a ligar, e o principal meio de trazê-lo de volta se perde",
+        "quem_resolve": "Helena Prado aprova qualquer aumento de volume"
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "assinatura-atras-do-uso",
+      "genero": "risco",
+      "texto": "O uso pode crescer com as ligas e a ofensiva sem que a assinatura acompanhe",
+      "payload": {
+        "impacto": "Mais aluno gratuito engajado sem mais assinante aumenta o custo de servir e não a receita, e o gratuito de verdade deixa de se pagar",
+        "quem_resolve": "Helena Prado, com a leitura de conversão de 2026-12-15",
+        "sobre": "prem-gratuito-vira-assinante"
+      }
+    },
+    {
+      "kind": "decisao",
+      "slug": "abrir-ligas-para-todos",
+      "genero": "proximo_passo",
+      "texto": "Abrir as ligas para todos os alunos se o teste fechar com tempo de estudo ao menos 10% maior",
+      "payload": {
+        "quem": "Bruno Sato",
+        "sobre": "prem-jogo-social-cria-habito"
+      }
+    }
+  ],
+  "leituras": [],
+  "canais": [],
+  "status": "published",
+  "year": 2026,
+  "quarter": 4
+}

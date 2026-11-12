@@ -1,0 +1,221 @@
+{
+  "squad": "retencao",
+  "kind": "roadmap",
+  "status": "published",
+  "year": 2026,
+  "quarter": 4,
+  "insight": "Primeira versão do roadmap do trimestre: as ligas vêm antes da ofensiva, e a simulação veio antes das duas.",
+  "body_md": "O trimestre tem quatro faixas, e as três primeiras servem o mesmo objetivo: quem estuda hoje volta amanhã. As ligas entram primeiro porque são o teste da premissa de jogo social. A ofensiva começa em novembro, depois que a simulação disse onde vale investir.\n",
+  "meta": {
+    "modo": "timeline",
+    "granularidade": "quinzena",
+    "faixas": [
+      {
+        "slug": "ligas",
+        "titulo": "Ligas semanais",
+        "tipo": "objetivo",
+        "aposta": "Jogo social cria hábito em quem estuda sozinho"
+      },
+      {
+        "slug": "ofensiva",
+        "titulo": "Ofensiva",
+        "tipo": "objetivo",
+        "aposta": "O que derruba a sequência é esquecimento, e não falta de vontade"
+      },
+      {
+        "slug": "medir",
+        "titulo": "Medir a retenção",
+        "tipo": "objetivo",
+        "aposta": "Reter quem já usa é o que mais move os alunos ativos por dia"
+      },
+      {
+        "slug": "notificacoes",
+        "titulo": "Notificações",
+        "tipo": "objetivo",
+        "aposta": "Notificar na hora certa, sem queimar o canal"
+      },
+      {
+        "slug": "outros",
+        "titulo": "Outros",
+        "tipo": "outros"
+      }
+    ],
+    "colunas": [
+      {
+        "slug": "q1out",
+        "rotulo": "1a out",
+        "inicio": "2026-10-01",
+        "fim": "2026-10-15"
+      },
+      {
+        "slug": "q2out",
+        "rotulo": "2a out",
+        "inicio": "2026-10-16",
+        "fim": "2026-10-31"
+      },
+      {
+        "slug": "q1nov",
+        "rotulo": "1a nov",
+        "inicio": "2026-11-01",
+        "fim": "2026-11-15",
+        "atual": true
+      },
+      {
+        "slug": "q2nov",
+        "rotulo": "2a nov",
+        "inicio": "2026-11-16",
+        "fim": "2026-11-30"
+      },
+      {
+        "slug": "q1dez",
+        "rotulo": "1a dez",
+        "inicio": "2026-12-01",
+        "fim": "2026-12-15"
+      },
+      {
+        "slug": "q2dez",
+        "rotulo": "2a dez",
+        "inicio": "2026-12-16",
+        "fim": "2026-12-31"
+      }
+    ]
+  },
+  "itens": [
+    {
+      "kind": "roadmap_item",
+      "slug": "ligas-regras",
+      "texto": "Regras de subida e queda das ligas",
+      "payload": {
+        "faixa": "ligas",
+        "coluna": "q1out"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ligas-prontas",
+      "texto": "Ligas prontas para teste",
+      "payload": {
+        "faixa": "ligas",
+        "coluna": "q2out"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ligas-teste-ab",
+      "texto": "Teste A/B das ligas com metade dos alunos",
+      "payload": {
+        "faixa": "ligas",
+        "coluna": "q1nov"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ligas-decisao",
+      "texto": "Leitura do teste e decisão de abrir para todos",
+      "payload": {
+        "faixa": "ligas",
+        "coluna": "q2nov"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ligas-todos",
+      "texto": "Ligas para todos os alunos",
+      "payload": {
+        "faixa": "ligas",
+        "coluna": "q1dez"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ofensiva-aviso-dev",
+      "texto": "Aviso para salvar a ofensiva, em desenvolvimento",
+      "payload": {
+        "faixa": "ofensiva",
+        "coluna": "q1nov"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ofensiva-aviso-teste",
+      "texto": "Aviso para salvar a ofensiva em teste A/B",
+      "payload": {
+        "faixa": "ofensiva",
+        "coluna": "q2nov"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ofensiva-folga",
+      "texto": "Dia de folga da ofensiva",
+      "payload": {
+        "faixa": "ofensiva",
+        "coluna": "q1dez"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "ofensiva-calendario",
+      "texto": "Calendário da ofensiva",
+      "payload": {
+        "faixa": "ofensiva",
+        "coluna": "q2dez"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "medir-estados",
+      "texto": "Estados do aluno definidos: novo, atual, reativado, de volta",
+      "payload": {
+        "faixa": "medir",
+        "coluna": "q1out"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "medir-simulacao",
+      "texto": "Simulação do modelo de crescimento",
+      "payload": {
+        "faixa": "medir",
+        "coluna": "q2out"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "medir-painel",
+      "texto": "Painel diário da retenção do aluno atual",
+      "payload": {
+        "faixa": "medir",
+        "coluna": "q1nov"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "notif-horario",
+      "texto": "Teste de horário da notificação",
+      "payload": {
+        "faixa": "notificacoes",
+        "coluna": "q2nov"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "notif-texto",
+      "texto": "Teste de texto da notificação",
+      "payload": {
+        "faixa": "notificacoes",
+        "coluna": "q1dez"
+      }
+    },
+    {
+      "kind": "roadmap_item",
+      "slug": "outros-offline",
+      "texto": "Correções da lição sem internet",
+      "payload": {
+        "faixa": "outros",
+        "coluna": "q1out"
+      }
+    }
+  ],
+  "canais": []
+}
