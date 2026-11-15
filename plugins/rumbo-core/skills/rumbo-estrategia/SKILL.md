@@ -218,6 +218,14 @@ pedir. O que é só da estratégia:
    briefing, as que não se resolvem nas etapas seguintes. **A resposta vira
    registro**: fonte com data, premissa com teste, decisão com gênero.
 
+   **Com o módulo, mostre também os documentos da casa** (o índice em `documentos`
+   do dossiê): título e data, em lista curta. Eles não são declaração da
+   liderança, são contexto e dado. Nas etapas seguintes, quando uma escolha, uma
+   premissa ou o elo pedir número, prazo ou fato de mercado, leia o documento com
+   `documento_ler` antes de perguntar, cite título e data como fonte, e diga em voz
+   alta o que tirou de lá. Escolha continua sendo declaração da liderança: o
+   documento embasa ou contesta, não escolhe.
+
 4. **Aspiração** (etapa `aspiracao`), e cada estágio a seguir na sua etapa:
    **onde jogar** (`onde_jogar`), **como ganhar** (`como_ganhar`), **capacidades**
    (`capacidades`). Um estágio por mensagem, com as perguntas que o método lista

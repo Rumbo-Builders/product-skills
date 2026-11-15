@@ -87,7 +87,7 @@ Depois de gravar tudo, `--descartar`.
 
 ### Criar (`--modo nova`)
 
-1. **Base.** A casa, a cascata publicada, e se a aposta nasce de uma ideia colada.
+1. **Base.** A casa, a cascata publicada, e se a aposta nasce de uma ideia colada. Com o módulo, `documentos_listar` (com o `squad`, quando for de um squad) mostra os documentos que embasam a hipótese e a meta: leia antes de perguntar um número, e cite título e data.
 2. **Escolha.** Que escolha da cascata ela prova? Mostre as candidatas, em lista,
    com o texto literal. Nenhuma serve? Pergunte se é roadmap ou se falta uma
    escolha na cascata, e pare até saber.
