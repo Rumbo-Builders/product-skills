@@ -287,10 +287,15 @@ avisa o que o cérebro liga ao dono e ficou sem ler.
 de `cerebro_entidades`. O episódio é imutável; o autor desfaz um engano com
 `episodio_descartar`, antes de consolidar. `episodios_listar` mostra os do autor.
 
-**Consolidar e ratificar.** `cerebro_consolidar` (só admin) faz a IA ler os episódios
-novos e gravar propostas; um run periódico faz o mesmo. `cerebro_propostas` mostra o
-antes e depois de cada seção, `cerebro_proposta_ajustar` reescreve o texto proposto e
-`cerebro_proposta_decidir` aceita ou recusa, com motivo na recusa. **Decidir uma
+**Consolidar e ratificar** (`rumbo-consolida`). `episodios_listar` com `pendentes: true`
+diz quantos relatos esperam. `cerebro_consolidar` (só admin) faz a IA ler os episódios
+novos e gravar propostas; um run periódico faz o mesmo, e nota que já tem proposta
+aberta espera a decisão antes de receber outra. `cerebro_propostas` mostra, para quem
+pode decidir, a forma (`atualizar`, `criar` ou `dispensar`), o antes e depois de cada
+seção e `em_conflito`. `cerebro_proposta_ajustar` reescreve o texto proposto e
+`cerebro_proposta_decidir` aceita ou recusa, com motivo na recusa. Proposta com
+`em_conflito: true` não se aceita: recuse sem motivo, o que devolve os episódios à fila
+sem registrar recusa, e rode `cerebro_consolidar` de novo. **Decidir uma
 proposta só com o ok explícito de quem conduz, nesta conversa.** Nada chega a uma nota
 sem alguém aceitar. A escrita direta (`cerebro_nota_gravar`, `cerebro_ligar`,
 `cerebro_entidade_gravar`) é de admin, ou do líder nas notas do squad dele, e pede a
