@@ -50,6 +50,8 @@ const MAPA = [
     salta: "quando a casa roda OKRs e one page: eles sao os sistemas" },
   { id: "amarracao",   fase: "Cascata",   titulo: "apostas e OKRs contra a cascata",     para: true,
     salta: "quando nao ha apostas nem OKRs, nem no envelope nem no sistema da casa" },
+  { id: "alinhamento", fase: "Coerencia", titulo: "a cascata do squad contra a da casa",  para: true,
+    salta: "quando a cascata e da casa, ou a casa nao publicou cascata no ciclo" },
   { id: "premissas",   fase: "Coerencia", titulo: "o que tem de ser verdade",            para: true },
   { id: "elo",         fase: "Coerencia", titulo: "o elo mais fraco",                    para: true },
   { id: "pendencias",  fase: "Coerencia", titulo: "acao e decisao: fechar, mover, ficar (ate 4)", para: true },

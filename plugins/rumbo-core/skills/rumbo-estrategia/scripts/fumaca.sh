@@ -139,6 +139,28 @@ else
   echo "FALHA base.mjs herdou campo proposto sem confirmacao (veja $SAIDA/base.log)"; FALHOU=1
 fi
 
+echo "== cascata de squad: arquivos proprios e a cascata da casa no briefing =="
+node "$AQUI/base.mjs" --casa fumaca --squad venture --de "$EXEMPLO" --saida "$SAIDA/rumbo" >"$SAIDA/base-squad.log" 2>&1
+if node -e "
+const e = JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'));
+process.exit(e.time === 'venture' ? 0 : 1);
+" "$SAIDA/rumbo/base-estrategia-venture.json" && [ -f "$SAIDA/rumbo/base-estrategia-fumaca.json" ]; then
+  echo "ok    base.mjs com --squad grava a base do squad sem tocar a da casa"
+else
+  echo "FALHA base.mjs com --squad (veja $SAIDA/base-squad.log)"; FALHOU=1
+fi
+node "$AQUI/contexto.mjs" --squad venture --anterior "$EXEMPLO" --casa-cascata "$EXEMPLO" --saida "$SAIDA/rumbo" >"$SAIDA/contexto-squad.md" 2>"$SAIDA/contexto-squad.log"
+if grep -q 'Cascata da casa (contexto)' "$SAIDA/contexto-squad.md" && grep -q 'alinhamento' "$SAIDA/contexto-squad.md" && ls "$SAIDA/rumbo"/briefing-estrategia-venture-*.md >/dev/null 2>&1; then
+  echo "ok    contexto.mjs com --squad traz a cascata da casa e grava o briefing do squad"
+else
+  echo "FALHA contexto.mjs com --squad (veja $SAIDA/contexto-squad.log)"; FALHOU=1
+fi
+if node "$AQUI/estado.mjs" --squad venture --saida "$SAIDA/rumbo" >"$SAIDA/estado-squad.log" 2>&1 && grep -q 'alinhamento\|contra a da casa' "$SAIDA/estado-squad.log" && [ -f "$SAIDA/rumbo/estado-estrategia-venture.json" ]; then
+  echo "ok    estado.mjs do squad tem o proprio mapa, com a etapa de alinhamento"
+else
+  echo "FALHA estado.mjs do squad (veja $SAIDA/estado-squad.log)"; FALHOU=1
+fi
+
 echo "== render: a v1 fica intacta sob a v2 =="
 RENDER="$AQUI/render.mjs"
 # Sem marca nem tema, de proposito: o teste nao pode depender do .rumbo de quem roda.

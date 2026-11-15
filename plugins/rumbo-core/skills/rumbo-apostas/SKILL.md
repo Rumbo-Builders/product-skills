@@ -61,6 +61,9 @@ vive:
 
 **A cascata publicada à mão.** Toda aposta serve uma escolha. Com o sistema da
 casa, ela vem de `estrategia_contexto`; sem ele, de `.rumbo/anterior-estrategia.json`.
+Aposta de um squad com cascata própria serve uma escolha da cascata **dele**:
+`estrategia_contexto` com `squad`, ou `.rumbo/anterior-estrategia-<squad>.json`
+no `--cascata`. A avaliação por IA do módulo já lê a cascata do squad da aposta.
 Guarde a cópia em `.rumbo/anterior-estrategia.json`: o validador e o tradutor leem
 dela.
 

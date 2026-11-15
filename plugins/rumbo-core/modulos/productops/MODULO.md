@@ -67,6 +67,19 @@ pronto para colar na tela. Nunca trave o resto do fluxo por isso.
 
 O envelope é o mesmo e a régua é a mesma. O que muda é para onde cada parte vai.
 
+**A cascata tem dono.** A da casa, e a de cada squad com `cascata_propria` em
+`squads_listar` (o admin habilita no ProductOps). Na cascata de um squad, passe
+`squad: "<slug>"` em `estrategia_contexto`, `estrategia_analise`,
+`estrategia_analisar`, `estrategia_acao_decidir`, `apendice_ler`,
+`apendice_acrescentar`, `apendice_editar`, `apendice_arquivar` e
+`link_publico_*` (com `artefato: "estrategia"`); sem `squad`, vale a da casa. O
+`time` do envelope publicado é o slug do squad. O dossiê da casa traz
+`cascatas_dos_squads` (o portfólio, com versão e veredito da IA); o de um squad
+traz `cascata_da_empresa` como contexto e só as apostas e OKRs daquele squad. O
+líder do squad, além do admin, gera a análise e escreve no apêndice da cascata
+dele. Squad sem `cascata_propria` responde com erro: diga que um admin precisa
+habilitar, e pare.
+
 **Ao montar o briefing (etapa `contexto`)**, chame `estrategia_contexto`:
 
 - `propostas_aceitas`: aplique nas alças correspondentes e diga em voz alta o que

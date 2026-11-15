@@ -30,8 +30,15 @@
  * `.rumbo/anterior-estrategia.json`, para contexto, validar e render lerem a
  * mesma versao.
  *
+ * CASCATA DE SQUAD. Com `--squad <slug>` o dono da cascata e o squad (um squad
+ * com cascata propria na origem): o `time` do envelope e o slug dele, a copia
+ * vira `.rumbo/anterior-estrategia-<squad>.json`, e com `--casa <slug>` o script
+ * grava tambem a cascata publicada da empresa em `.rumbo/casa-estrategia.json`,
+ * que o briefing le como contexto. Sem `--squad`, nada muda: a cascata e da casa.
+ *
  * Uso:
  *   node base.mjs --time <casa> --branco                   esqueleto vazio
+ *   node base.mjs --casa <casa> --squad <slug> [--branco]  cascata do squad
  *   node base.mjs --time <casa> --de .rumbo/anterior-estrategia.json
  *   node base.mjs --time <casa> [--versao N]               da origem, quando ha uma
  *
@@ -44,8 +51,13 @@ import { args, lerJson, exigirId } from "../../../scripts/pagina.mjs";
 import { buscar, origem } from "../../../scripts/origem.mjs";
 
 const opts = args(process.argv);
-const time = opts.time || opts.casa;
+const squad = typeof opts.squad === "string" ? opts.squad : null;
+const time = squad || opts.time || opts.casa;
+const casa = typeof opts.casa === "string" ? opts.casa : null;
 exigirId(time, "base");
+exigirId(casa, "base");
+/** Os arquivos locais de uma cascata de squad levam o slug: duas cascatas na mesma pasta nao se sobrescrevem. */
+export const sufixoDoDono = (s) => (s ? `-${s}` : "");
 const saida = opts.saida || ".rumbo";
 
 /** Esqueleto de envelope. E o mesmo para quem parte do zero e para quem herda. */
@@ -128,6 +140,23 @@ async function anteriorDaOrigem(o) {
   return artefato;
 }
 
+/** A cascata publicada da empresa, para o briefing do squad ler como contexto. Sem ela, o script diz. */
+async function gravarCasa(o) {
+  let artefato = null;
+  try {
+    artefato = await buscar(`/api/product-artifacts/${encodeURIComponent(casa)}/estrategia`, o);
+  } catch (e) {
+    console.error(`[base] cascata da casa "${casa}" falhou: ${e.message}`);
+  }
+  if (!artefato) {
+    console.log(`[base] a casa "${casa}" nao tem cascata publicada no ciclo: o squad parte sem contexto da casa`);
+    return;
+  }
+  const arquivo = join(saida, "casa-estrategia.json");
+  writeFileSync(arquivo, JSON.stringify(artefato, null, 2), "utf8");
+  console.log(`[base] cascata da casa (v${artefato.version}) gravada em ${arquivo}: passe em --casa-cascata no contexto`);
+}
+
 if (process.argv[1] && process.argv[1].endsWith("base.mjs")) {
   if (!time) {
     console.error("Falta --time <casa>.");
@@ -154,7 +183,7 @@ if (process.argv[1] && process.argv[1].endsWith("base.mjs")) {
     retirado = r.retirado;
     procedencia = `v${artefato.version} da origem ${o.nome ?? o.api}`;
     mkdirSync(saida, { recursive: true });
-    const copia = join(saida, "anterior-estrategia.json");
+    const copia = join(saida, `anterior-estrategia${sufixoDoDono(squad)}.json`);
     writeFileSync(copia, JSON.stringify(artefato, null, 2), "utf8");
     console.log(`[base] anterior da origem gravada em ${copia}: use-a em --anterior nos passos seguintes`);
   } else {
@@ -172,6 +201,7 @@ if (process.argv[1] && process.argv[1].endsWith("base.mjs")) {
   }
 
   mkdirSync(saida, { recursive: true });
+  if (squad && casa && o.api) await gravarCasa(o);
   const destino = join(saida, `base-estrategia-${time}.json`);
   writeFileSync(destino, JSON.stringify(envelope, null, 2), "utf8");
 

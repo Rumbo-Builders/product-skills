@@ -55,6 +55,9 @@ Sem casa nomeada, pergunte antes de abrir qualquer arquivo. Depois:
 
 **A cascata publicada à mão**, em `.rumbo/anterior-estrategia.json`: todo objetivo
 serve uma escolha ou uma aposta.
+Objetivo de um squad com cascata própria serve uma escolha da cascata **dele**:
+`estrategia_contexto` com `squad`, ou `.rumbo/anterior-estrategia-<squad>.json`
+no `--cascata`.
 
 ## Três modos, e o roteiro de cada um
 

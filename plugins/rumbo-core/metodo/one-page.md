@@ -104,6 +104,7 @@ decisão de abandonar, que costuma ser a informação mais valiosa do trimestre.
 
 Com uma estratégia publicada, o objetivo aponta o KR que destaca: `payload.kr`
 com o slug do KR. Sem estratégia publicada, nada muda, e o item segue como está.
+Squad com cascata própria aponta o KR da cascata dele, não o da casa.
 
 ## O roadmap
 

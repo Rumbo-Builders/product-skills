@@ -56,11 +56,34 @@ declarou, premissa que você deduziu, número que ninguém informou.
 que ele decide (diff, idade de fonte, cobertura, por onde começar) você não
 redecide.
 
-## Antes de ler qualquer arquivo, saiba de que casa é
+## Antes de ler qualquer arquivo, saiba de que casa é, e de quem é a cascata
 
 **Sem casa nomeada, pergunte. É a primeira coisa, antes de abrir arquivo.** A
-estratégia é da casa, não do squad: uma casa com vários times tem uma estratégia
-e vários one pages apontando os KRs dela.
+cascata, por padrão, é da casa: uma casa com vários times tem uma estratégia e
+vários one pages apontando os KRs dela.
+
+**Uma casa pode ter mais de uma cascata.** Um fundo com várias ventures, ou uma
+holding com negócios que escolhem o próprio mercado, tem a cascata da casa (a
+tese) e uma por squad que **escolhe o próprio onde jogar: mercado, cliente e
+resultado próprios**. Squad que só executa a estratégia da casa não tem cascata:
+o plano dele é o one page. Quem habilita a cascata de um squad é o admin, no
+sistema da casa; a skill não habilita.
+
+**Portfólio, só com o módulo ProductOps.** Ligado, antes do passo 1: chame
+`squads_listar` e `estrategia_contexto` (sem `squad`). Se algum squad tem
+`cascata_propria`, mostre as cascatas do ciclo (a da casa e as de
+`cascatas_dos_squads`, com versão e veredito) e pergunte qual criar, revisar ou
+só ver. Com nenhum squad habilitado, não pergunte: a cascata é da casa. Pedido de
+cascata para um squad sem `cascata_propria`: diga que um admin precisa habilitar
+o squad no ProductOps (Squads, editar) e pare. Sem o módulo, a skill trata uma
+cascata por pasta de trabalho, a da casa.
+
+**Na cascata de um squad, o dono vai em todo comando.** `--squad <slug>` (com
+`--casa <slug da casa>`) em `base.mjs`, `contexto.mjs` e `estado.mjs`, e `squad`
+em toda tool de estratégia e de apêndice. Os arquivos locais do squad levam o
+slug: `.rumbo/anterior-estrategia-<squad>.json`, `envelope-estrategia-<squad>.json`,
+`fontes-<squad>.json`, `.rumbo/estrategia-<squad>.html`. Os da casa seguem com o
+nome de sempre. Duas cascatas na mesma pasta nunca dividem arquivo.
 
 **Se receberem uma ata ou um documento colado, pergunte de qual casa e de qual
 rito ele veio, antes de ler.** O documento vira fonte, com nome e data. O que
@@ -177,6 +200,11 @@ pedir. O que é só da estratégia:
      --fontes fontes.json [--one-page .rumbo/anterior.json] [--ciclo <slug>]
    ```
 
+   Na cascata de um squad, `--squad <slug> --anterior .rumbo/anterior-estrategia-<squad>.json
+   --casa-cascata .rumbo/casa-estrategia.json` (o `base.mjs` grava a da casa quando
+   recebe `--casa`). O briefing ganha a seção "Cascata da casa", que é contexto e
+   não se julga.
+
    **A lista de fontes é sua.** Normalize cada documento que leu na conversa com
    nome, tipo e data, no formato de `scripts/exemplo-fontes.json`. **Leia o
    briefing, não o JSON.** Em revisão, ele traz a cascata de hoje inteira, por
@@ -230,6 +258,15 @@ pedir. O que é só da estratégia:
    e as alças `aposta`, `okr` e `kr` ficam fora do envelope. **Quando não tem**,
    conduza aqui, uma aposta por vez, com a régua de `metodo/apostas.md`, e cada
    objetivo com a de `metodo/okr.md`. Sem apostas em lugar nenhum, a etapa salta.
+
+6a. **A cascata do squad contra a da casa** (etapa `alinhamento`). Só na cascata de
+   um squad, e só quando a casa publicou a dela. Escolha por escolha, a do squad
+   contradiz a aspiração da casa ou uma renúncia dela? Diferença de foco não é
+   contradição: o squad existe para escolher o próprio onde jogar. A contradição
+   real vira item de ação e decisão, com a liderança da casa como destinatária, e
+   não se resolve reescrevendo a escolha do squad. Na cascata da casa, a etapa salta;
+   com o módulo, olhe `cascatas_dos_squads` na etapa `elo`: um squad sem cascata
+   publicada, ou com elo frágil de que a tese da casa depende, é candidato a elo.
 
 7. **O que tem de ser verdade** (etapa `premissas`). Leia a cadeia nova de cima para
    baixo e **proponha** as crenças que a sustentam e ainda não têm evidência; a
@@ -305,7 +342,7 @@ pedir. O que é só da estratégia:
 
     O rascunho grava a versão e devolve a URL de conferência: mostre-a e espere.
     `--publicar` fecha a versão, e versão publicada é imutável. O `time` do envelope
-    é o slug da casa na origem. A origem valida com a mesma régua do passo 15 e
+    é o slug do dono na origem: o da casa, ou o do squad na cascata dele. A origem valida com a mesma régua do passo 15 e
     devolve os avisos; leia-os antes de publicar.
 
     Sem origem, renderize a página:
@@ -358,7 +395,9 @@ mais que um conselho inteiro sem artefato.
 ## Limites
 
 - Não é diagnóstico. Medir a casa contra uma linha de base é outro artefato.
-- Não é do squad. OKR de squad vive no one page do squad, apontando o KR daqui.
+- Não é o plano do squad. Squad que executa a estratégia da casa não tem cascata:
+  o OKR dele vive no one page, apontando o KR daqui. Só o squad que escolhe o
+  próprio onde jogar, habilitado pelo admin, tem cascata.
 - Não lê documento por script. Quem lê a ata é você, na conversa; o script
   recebe a lista de fontes normalizada.
 - Não decide sozinha publicar nem comunicar. Toda saída é confirmada antes.
