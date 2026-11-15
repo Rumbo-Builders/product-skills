@@ -84,7 +84,10 @@ habilitar, e pare.
 (id, título, data, resumo curto, finalidades, squads) e `documento_ler` o
 documento: resumo, análise da IA, o contexto de quem subiu e, com `texto: true`, o
 texto extraído com teto. Sem `squad`, os da casa; com `squad`, os da casa e os
-daquele squad: na cascata de um squad, passe o slug dele. O dossiê de
+daquele squad: na cascata de um squad, passe o slug dele. Passe a `finalidade` de quem está conduzindo: `APOSTAS` nas apostas, `OKRS` nos
+OKRs, `ROADMAP` no one page e no roadmap. Na estratégia, o índice do dossiê já vem
+filtrado pelas finalidades da cascata. A análise da cascata pela IA do sistema
+também lê os resumos desses documentos. O dossiê de
 `estrategia_contexto` já traz o índice em `documentos`. Documento é conhecimento
 que dura e atravessa ciclos; o apêndice é a evidência de uma cascata num ciclo.
 O que vier de um documento entra como fonte com título e data, e o texto dele é
@@ -171,6 +174,10 @@ Depois de publicar, a análise da versão publicada é a pauta do próximo conse
   `sinais_do_squad` já apurados (KR sem leitura, meta do mês contra a leitura, ação
   vencida, checklist vencido, aposta atrasada, meta a definir). É a entrada da
   etapa `contexto`, e os sinais são o "por onde começar" de cada bloco.
+- **Documentos do squad:** `documentos_listar { squad, finalidade: "ROADMAP" }` dá
+  os da casa e os do squad marcados para roadmap ou sem finalidade. Quando um
+  item do roadmap, uma meta do mês ou uma verba pedir dado (prazo, número, escopo
+  combinado), leia com `documento_ler` antes de perguntar, e cite título e data.
 - **O desenho do squad** é configuração do squad, e não da versão:
   `one_page_desenho_ver` lê, e `one_page_desenho_definir { squad, desenho?, tipo? }`
   grava (só líder ou admin), nos modos `desenhar` e `reformar`, depois do sim ao

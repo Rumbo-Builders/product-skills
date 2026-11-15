@@ -78,7 +78,7 @@ Depois de gravar tudo, `--descartar`.
 
 ### Criar (`--modo novo`)
 
-1. **Base.** A casa, se é objetivo da casa ou de um squad, e a cascata publicada. Com o módulo, `documentos_listar` (com o `squad`, quando for de um squad) mostra os documentos que embasam a hipótese e a meta: leia antes de perguntar um número, e cite título e data.
+1. **Base.** A casa, se é objetivo da casa ou de um squad, e a cascata publicada. Com o módulo, `documentos_listar` (com `finalidade: "OKRS"` e o `squad`, quando for de um squad) mostra os documentos que embasam a hipótese e a meta: leia antes de perguntar um número, e cite título e data.
 2. **Serve.** Que escolha ou aposta ele serve. Objetivo de squad aponta também o
    objetivo da casa, quando há.
 3. **Objetivo.** A frase, sem número. Número que aparecer desce para o KR.
