@@ -28,6 +28,7 @@ deck · release notes · escrita: em volta de tudo, com a mesma régua de texto
 | `rumbo-okrs` | criar OKR, revisar os KRs, objetivo em risco, acompanhar os OKRs do squad | objetivo que serve a estratégia, KR de resultado (não de entrega), status com o motivo do dono |
 | `rumbo-one-page` | one page, one pager, "o que mudou essa semana", pauta do 1:1, one page de marketing, jurídico ou comercial | a página semanal do time, versionada, na marca da casa, com os blocos que aquele time lê |
 | `rumbo-deck` | apresentação, slides, deck, pptx | `.pptx` em padrão de consultoria: títulos de ação e infográficos desenhados |
+| `rumbo-codifica` | codifica, registra isso, anota aí, guarda essa reunião | o relato de uma reunião, 1:1, análise ou decisão gravado como episódio imutável na memória da casa |
 | `rumbo-release-notes` | release notes, novidades da semana, "o que mudou no produto" | PDF para público não técnico, a partir dos commits da janela |
 | `rumbo-escrita` | revisar texto, "tirar cara de IA", "ver se está no padrão" | o texto reescrito, com a regra que justifica cada mudança |
 
