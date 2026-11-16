@@ -62,7 +62,10 @@ Uma etapa por mensagem. Não avance sem a resposta da pessoa.
 3. **Mostrar uma proposta por vez**, da mais antiga para a mais nova: a nota, a forma
    (atualizar, criar ou dispensar), o resumo, os episódios de origem e, seção por seção,
    o que entra e o que sai. Aponte o que a proposta contradiz no que já estava
-   registrado e o que ela afirma sem marca de incerteza. Não recomende aprovar: mostre.
+   registrado e o que ela afirma sem marca de incerteza. Se a proposta registra uma
+   divergência, mostre os dois lados e a fonte de cada um antes do resto, e diga que
+   aprovar registra a tensão como aberta, sem escolher lado. Não recomende aprovar:
+   mostre.
 4. **Discutir.** Responda o que a pessoa perguntar com o que está na nota e nos
    episódios. Se ela quiser mudar o texto, reescreva a proposta e mostre de novo como
    ficou antes de qualquer decisão.

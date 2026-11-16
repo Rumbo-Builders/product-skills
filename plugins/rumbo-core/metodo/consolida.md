@@ -37,10 +37,30 @@ Cada proposta tem uma destas três formas, e a pessoa decide uma por vez:
 Para cada proposta, a pessoa lê: o que muda, por quê, de onde veio, e o que isso
 contradiz no que já estava registrado.
 
+## Atualização ou divergência
+
+Antes de propor, e antes de ratificar, separa-se uma coisa da outra.
+
+- **Atualização:** o mundo andou. O contrato que estava em negociação foi assinado; quem
+  decide remarcou o prazo. A seção é reescrita.
+- **Divergência:** duas fontes dizem coisas incompatíveis sobre o mesmo momento, ou um
+  relato contradiz o que a nota dá como estado ou como decisão, sem que quem decide
+  tenha mudado a decisão. A divergência não se resolve por média nem pelo lado que
+  falou mais alto. Ela fica registrada como tensão aberta, com os dois lados, cada um
+  dito pelo que afirma (o número, a data, o nome) e com a sua fonte.
+
+Enquanto a tensão está aberta, o estado atual não afirma nenhum dos dois lados. Ela só
+fecha quando um relato traz o que desempatou: quem decidiu, ou o fato. A linha da
+tensão não é apagada ao fechar: passa a dizer o que ficou valendo, quando e por quê.
+
+Um relato isolado que discorda do resto é sinal, não ruído. Ele fica.
+
 ## Régua de qualidade
 
 - Estado atual, não log: a seção que mudou foi reescrita, não empilhada. Só as decisões
-  tomadas e as fontes crescem.
+  tomadas, as tensões e as fontes crescem.
+- Divergência aparece como tensão, com os dois lados e as duas fontes, e não como uma
+  frase que concilia o que as fontes não conciliaram.
 - Toda afirmação nova aponta para o episódio em que nasceu.
 - Fato e leitura estão separados, e a leitura traz a confiança.
 - O que o relato deixou incerto está marcado como a confirmar, e não afirmado.
@@ -52,6 +72,11 @@ contradiz no que já estava registrado.
 
 - **Aprovar em lote.** Ler o resumo e aceitar tudo. Cada proposta muda o que a casa
   passa a afirmar: lê-se o antes e o depois de cada uma.
+- **Aprovar a média.** A proposta junta dois relatos que discordam numa frase morna
+  ("há dúvidas sobre o prazo") e a discordância some. Quem ratifica devolve: cada lado
+  com o que afirma e de onde veio.
+- **Fechar tensão por cansaço.** Escolher um lado para a nota "ficar limpa", sem que
+  nenhum relato traga a resolução.
 - **Recusar sem dizer por quê.** O motivo é o que impede a mesma proposta de voltar.
 - **Aprovar por cima de nota que mudou.** Se a nota andou depois que a proposta nasceu,
   a proposta está velha: devolve-se os episódios à fila e propõe-se de novo.
@@ -66,6 +91,7 @@ contradiz no que já estava registrado.
 
 - [ ] A pessoa viu o antes e o depois de cada seção, e os episódios de origem.
 - [ ] Cada decisão foi dita explicitamente nesta conversa, proposta por proposta.
+- [ ] Onde havia divergência, a pessoa viu os dois lados e nenhum foi aprovado como fato.
 - [ ] Toda recusa tem motivo.
 - [ ] Nenhuma proposta em conflito foi aprovada.
 - [ ] Ao final, foi dito o que entrou, o que foi recusado e o que ficou esperando.
