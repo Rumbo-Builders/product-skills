@@ -43,6 +43,117 @@ import {
   blocoInsight, blocoProsa, decisoes, linkDeFontes,
   carregarCasa, blocoMarca, trilha, avisoVersao, montarPagina, urlSegura,
 } from "../../../scripts/pagina.mjs";
+import idioma from "../../../scripts/idioma.cjs";
+
+/** O texto fixo da pagina no idioma da entrega (RUMBO_IDIOMA), lido uma vez. O que
+ *  vem do envelope e do time e nao se traduz. */
+const LOCALE = idioma.localeDe();
+const T = idioma.rotulos({
+  leituraAusente: { pt: "leitura ausente", en: "missing reading", es: "lectura ausente" },
+  semIndicador: { pt: "Nenhum indicador registrado nesta versão.", en: "No indicators recorded in this version.", es: "Ningún indicador registrado en esta versión." },
+  meta: { pt: "meta", en: "target", es: "meta" },
+  origem: { pt: "origem:", en: "source:", es: "origen:" },
+  thIndicador: { pt: "Indicador", en: "Indicator", es: "Indicador" },
+  thAnterior: { pt: "Anterior", en: "Previous", es: "Anterior" },
+  thAtual: { pt: "Atual", en: "Current", es: "Actual" },
+  thDiz: { pt: "O que ela diz", en: "What it says", es: "Qué dice" },
+  estacionamento: { pt: "Estacionamento", en: "Parking lot", es: "Estacionamiento" },
+  estacionamentoSub: { pt: "Não priorizado neste trimestre, e ainda assim vivo o bastante para voltar à conversa.", en: "Not prioritized this quarter, and still alive enough to come back to the conversation.", es: "No priorizado este trimestre, y aun así lo bastante vivo para volver a la conversación." },
+  semTipo: { pt: "sem tipo", en: "no type", es: "sin tipo" },
+  semRoadmapGrade: { pt: "Nenhum roadmap publicado ainda. A grade aparece quando houver um.", en: "No roadmap published yet. The grid shows up once there is one.", es: "Ningún roadmap publicado todavía. La cuadrícula aparece cuando haya uno." },
+  concluiQuando: { pt: "Conclui quando:", en: "Done when:", es: "Termina cuando:" },
+  vazio: { pt: "Vazio.", en: "Empty.", es: "Vacío." },
+  agora: { pt: "Agora", en: "Now", es: "Ahora" },
+  proximo: { pt: "Proximo", en: "Next", es: "Después" },
+  depois: { pt: "Depois", en: "Later", es: "Más adelante" },
+  semFaixas: { pt: "Roadmap em linha do tempo sem faixas ou colunas declaradas.", en: "Timeline roadmap with no lanes or columns declared.", es: "Roadmap en línea de tiempo sin carriles ni columnas declarados." },
+  faixa: { pt: "Faixa", en: "Lane", es: "Carril" },
+  objetivosDestaque: { pt: "Objetivos em destaque", en: "Featured objectives", es: "Objetivos destacados" },
+  abandonado: { pt: "Abandonado no trimestre", en: "Dropped this quarter", es: "Abandonado en el trimestre" },
+  porExtenso: {
+    pt: ["nenhum", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"],
+    en: ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    es: ["ningún", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"],
+  },
+  indicador: { pt: "indicador", en: "indicator", es: "indicador" },
+  indicadores: { pt: "indicadores", en: "indicators", es: "indicadores" },
+  aMaoUm: { pt: ", apurado à mão", en: ", measured by hand", es: ", medido a mano" },
+  aMaoTodos: { pt: ", todos apurados à mão", en: ", all measured by hand", es: ", todos medidos a mano" },
+  deOrigemUm: { pt: ", de origem", en: ", from", es: ", de origen" },
+  deOrigemTodos: { pt: ", todos de origem", en: ", all from", es: ", todos de origen" },
+  tituloIndicadorRe: { pt: "[Ii]ndicador", en: "[Ii]ndicator", es: "[Ii]ndicador" },
+  indicadoresQueImportam: { pt: "Indicadores que importam", en: "Indicators that matter", es: "Indicadores que importan" },
+  congelados: { pt: "Valores congelados nesta versão. Não mudam quando a leitura mudar depois.", en: "Values frozen in this version. They do not change when the reading changes later.", es: "Valores congelados en esta versión. No cambian cuando la lectura cambie después." },
+  acaoDecisao: { pt: "Ação e decisão", en: "Action and decision", es: "Acción y decisión" },
+  acaoDecisaoSub: { pt: "O que se decidiu, o que trava, e o que precisa de resposta.", en: "What was decided, what is blocked, and what needs an answer.", es: "Lo que se decidió, lo que traba y lo que necesita respuesta." },
+  corteEnxuto: { pt: "Roadmap, corte enxuto", en: "Roadmap, short view", es: "Roadmap, vista resumida" },
+  corteDetalhado: { pt: "Roadmap, corte detalhado", en: "Roadmap, detailed view", es: "Roadmap, vista detallada" },
+  por: { pt: "por", en: "by", es: "por" },
+  semRoadmap: { pt: "Nenhum roadmap publicado ainda.", en: "No roadmap published yet.", es: "Ningún roadmap publicado todavía." },
+  tObjetivos: { pt: "Objetivos", en: "Objectives", es: "Objetivos" },
+  tSaude: { pt: "Indicadores de saúde", en: "Health indicators", es: "Indicadores de salud" },
+  tTrilha: { pt: "Meta mês a mês", en: "Month by month target", es: "Meta mes a mes" },
+  tRoadmap: { pt: "Roadmap", en: "Roadmap", es: "Roadmap" },
+  tAcoes: { pt: "Ações para chegar lá", en: "Actions to get there", es: "Acciones para llegar" },
+  tVerba: { pt: "Verba", en: "Budget", es: "Presupuesto" },
+  tChecklist: { pt: "Checklist", en: "Checklist", es: "Checklist" },
+  tFunil: { pt: "Funil", en: "Funnel", es: "Embudo" },
+  tFrentes: { pt: "Outras frentes", en: "Other fronts", es: "Otros frentes" },
+  noRitmo: { pt: "no ritmo", en: "on track", es: "en ritmo" },
+  emRisco: { pt: "em risco", en: "at risk", es: "en riesgo" },
+  foraDeRota: { pt: "fora de rota", en: "off track", es: "fuera de rumbo" },
+  realizado: { pt: "realizado", en: "done", es: "realizado" },
+  confirmado: { pt: "confirmado", en: "confirmed", es: "confirmado" },
+  emAndamento: { pt: "em andamento", en: "in progress", es: "en curso" },
+  planejado: { pt: "planejado", en: "planned", es: "planificado" },
+  aPropor: { pt: "a propor", en: "to propose", es: "por proponer" },
+  negociado: { pt: "negociado", en: "negotiated", es: "negociado" },
+  bloqueado: { pt: "bloqueado", en: "blocked", es: "bloqueado" },
+  cancelado: { pt: "cancelado", en: "cancelled", es: "cancelado" },
+  meses: {
+    pt: ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+  },
+  aDefinir: { pt: "a definir", en: "to be defined", es: "por definir" },
+  atual: { pt: "atual", en: "current", es: "actual" },
+  semMetaMes: { pt: "Nenhuma meta mensal nesta versão.", en: "No monthly targets in this version.", es: "Ninguna meta mensual en esta versión." },
+  deMeta: { pt: "de", en: "of", es: "de" },
+  resultadoChave: { pt: "Resultado-chave", en: "Key result", es: "Resultado clave" },
+  trilhaSub: { pt: "Realizado sobre a meta de cada mês. Sem realizado, a célula mostra só a meta.", en: "Actual against each month's target. With no actual, the cell shows only the target.", es: "Realizado sobre la meta de cada mes. Sin realizado, la celda muestra solo la meta." },
+  semAcao: { pt: "Nenhuma ação nesta versão.", en: "No actions in this version.", es: "Ninguna acción en esta versión." },
+  semKr: { pt: "sem KR", en: "no KR", es: "sin KR" },
+  thAcao: { pt: "Ação", en: "Action", es: "Acción" },
+  thPrazo: { pt: "Prazo", en: "Due", es: "Plazo" },
+  thMove: { pt: "Move", en: "Moves", es: "Mueve" },
+  thStatus: { pt: "Status", en: "Status", es: "Estado" },
+  semVerba: { pt: "Nenhuma verba nesta versão.", en: "No budget in this version.", es: "Ningún presupuesto en esta versión." },
+  realizadoVerba: { pt: "realizado", en: "spent", es: "ejecutado" },
+  thRubrica: { pt: "Rubrica", en: "Budget line", es: "Partida" },
+  thTotal: { pt: "Total", en: "Total", es: "Total" },
+  totalAprovado: { pt: "Total aprovado", en: "Total approved", es: "Total aprobado" },
+  fonte: { pt: "Fonte:", en: "Source:", es: "Fuente:" },
+  semItem: { pt: "Nenhum item nesta versão.", en: "No items in this version.", es: "Ningún elemento en esta versión." },
+  feito: { pt: "feito", en: "done", es: "hecho" },
+  pendente: { pt: "pendente", en: "pending", es: "pendiente" },
+  ate: { pt: "até", en: "by", es: "hasta" },
+  semEstagio: { pt: "Nenhum estágio nesta versão.", en: "No stages in this version.", es: "Ninguna etapa en esta versión." },
+  semFrente: { pt: "Nenhuma outra frente nesta versão.", en: "No other fronts in this version.", es: "Ningún otro frente en esta versión." },
+  semSaude: { pt: "Nenhum indicador de saúde nesta versão.", en: "No health indicators in this version.", es: "Ningún indicador de salud en esta versión." },
+  abaNaoExistia: { pt: "Esta aba não existia nesta versão.", en: "This tab did not exist in this version.", es: "Esta pestaña no existía en esta versión." },
+  abaOnePage: { pt: "One page", en: "One-pager", es: "One page" },
+  abaRoadmap: { pt: "Roadmap detalhado", en: "Detailed roadmap", es: "Roadmap detallado" },
+  esqueleto: { pt: "Esqueleto", en: "Skeleton", es: "Esqueleto" },
+  esqueletoAviso: { pt: "O desenho proposto, com dado de exemplo. Nenhum número aqui é do time.", en: "The proposed layout, with sample data. No number here belongs to the team.", es: "El diseño propuesto, con datos de ejemplo. Ningún número aquí es del equipo." },
+  imutavel: { pt: "Ela e imutavel, e mostra o desenho e o roadmap que tinha na epoca.", en: "It cannot be changed, and it shows the layout and the roadmap it had at the time.", es: "Es inmutable, y muestra el diseño y el roadmap que tenía en ese momento." },
+  trimestre: { pt: "Q", en: "Q", es: "T" },
+  tituloOnePage: { pt: "One Page", en: "One-pager", es: "One page" },
+  doProduto: { pt: "do Produto", en: "for product", es: "de producto" },
+  assinatura: { pt: "Feito com o método Rumbo", en: "Made with the Rumbo method", es: "Hecho con el método Rumbo" },
+});
+
+/** Dia e mes curtos, na ordem do idioma: 12/11 em pt e es, 11/12 em en. */
+const diaMes = (d, m) => (LOCALE === "en-US" ? `${m}/${d}` : `${d}/${m}`);
 
 // ---------------------------------------------------------------------------
 // argumentos e arquivos
@@ -158,7 +269,7 @@ const valorDe = (l) => (l?.texto ? esc(l.texto) : comUnidade(num(l?.valor_num, 2
 function marcadores(html, porSlug) {
   return html.replace(/\{\{\s*([a-z0-9][a-z0-9-]*)(?:\.([a-z_]+))?\s*\}\}/gi, (todo, slug, campo) => {
     const serie = porSlug.get(slug);
-    if (!serie?.length) return `<span class="marcador" title="leitura ausente">${esc(todo)}</span>`;
+    if (!serie?.length) return `<span class="marcador" title="${T.leituraAusente}">${esc(todo)}</span>`;
     const v = variacao(serie);
     let saida;
     if (!campo) saida = valorDe(serie[0]);
@@ -171,7 +282,7 @@ function marcadores(html, porSlug) {
 }
 
 function tabelaIndicadores(porSlug) {
-  if (!porSlug.size) return `<p class="vazio">Nenhum indicador registrado nesta versão.</p>`;
+  if (!porSlug.size) return `<p class="vazio">${T.semIndicador}</p>`;
 
   /** Data curta sob o valor: a coluna de leitura saiu, e a data mora na celula
    *  a que ela pertence. Assim cada linha diz quando foi medida, mesmo quando
@@ -180,7 +291,7 @@ function tabelaIndicadores(porSlug) {
     if (!p) return "";
     const d = new Date(p);
     if (Number.isNaN(d.getTime())) return `<span class="quando">(${esc(p)})</span>`;
-    return `<span class="quando">(${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")})</span>`;
+    return `<span class="quando">(${diaMes(String(d.getUTCDate()).padStart(2, "0"), String(d.getUTCMonth() + 1).padStart(2, "0"))})</span>`;
   };
 
   /* A meta ao lado do valor e o que faz a leitura dizer se esta bem ou mal sem
@@ -190,7 +301,7 @@ function tabelaIndicadores(porSlug) {
     const m = l?.meta;
     if (!m || m.valor == null) return "";
     const sinal = m.regra === "acima_de" ? "≥ " : m.regra === "abaixo_de" ? "≤ " : "";
-    return `<br><span class="meta-leitura">${esc(m.rotulo ?? "meta")} ${sinal}${comUnidade(num(m.valor, 2), l.unidade)}</span>`;
+    return `<br><span class="meta-leitura">${esc(m.rotulo ?? T.meta)} ${sinal}${comUnidade(num(m.valor, 2), l.unidade)}</span>`;
   };
 
   const linhas = [];
@@ -211,12 +322,12 @@ function tabelaIndicadores(porSlug) {
       <td><span class="nome">${esc(a.nome || slug)}</span>${a.definicao ? `<span class="def">${esc(a.definicao)}</span>` : ""}</td>
       <td class="n">${serie[1] ? `${valorDe(serie[1])}<br>${dia(serie[1].periodo)}` : `<span class="def">${nada}</span>`}</td>
       <td class="n"><span class="atual">${valorDe(a)}</span>${var_}<br>${dia(a.periodo)}${meta(a)}</td>
-      <td class="obs">${esc(a.observacao ?? "")}${a.fonte ? `<span class="def">origem: ${esc(a.fonte)}</span>` : ""}</td>
+      <td class="obs">${esc(a.observacao ?? "")}${a.fonte ? `<span class="def">${T.origem} ${esc(a.fonte)}</span>` : ""}</td>
     </tr>`);
   }
 
   return `<div class="rolagem"><table class="indicadores">
-    <thead><tr><th>Indicador</th><th>Anterior</th><th>Atual</th><th>O que ela diz</th></tr></thead>
+    <thead><tr><th>${T.thIndicador}</th><th>${T.thAnterior}</th><th>${T.thAtual}</th><th>${T.thDiz}</th></tr></thead>
     <tbody>${linhas.join("")}</tbody>
   </table></div>`;
 }
@@ -269,14 +380,14 @@ function estacionamento(itens) {
   const parados = itens.filter((i) => alca(i).estadoNnl === "parking");
   if (!parados.length) return "";
   return `<div class="bloco">
-    <h2>Estacionamento</h2>
-    <p class="subtitulo">Não priorizado neste trimestre, e ainda assim vivo o bastante para voltar à conversa.</p>
+    <h2>${T.estacionamento}</h2>
+    <p class="subtitulo">${T.estacionamentoSub}</p>
     <ul class="estacionamento">${parados
       .map((i) => {
         const p = alca(i);
         const e = p.estacionamento ?? {};
         return `<li>
-          <span class="tipo">${esc(e.tipo ?? "sem tipo")}</span>
+          <span class="tipo">${esc(e.tipo ?? T.semTipo)}</span>
           <span class="parado-corpo">
             <b>${esc(i.texto)}</b>
             ${p.descricao ? `<span class="parado-desc">${esc(p.descricao)}</span>` : ""}
@@ -294,7 +405,7 @@ function estacionamento(itens) {
  * e por isso que os dois nao podem divergir.
  */
 function grade(env, comChips) {
-  if (!env) return `<p class="vazio">Nenhum roadmap publicado ainda. A grade aparece quando houver um.</p>`;
+  if (!env) return `<p class="vazio">${T.semRoadmapGrade}</p>`;
   const meta = env.meta ?? {};
   const itens = (env.itens ?? []).filter((i) => alca(i).estadoNnl !== "parking");
 
@@ -304,16 +415,16 @@ function grade(env, comChips) {
     const bloco = (titulo, lista) => `<div class="coluna-nnl">
       <h3>${titulo}</h3>
       ${lista.length
-        ? `<ul>${lista.map((i) => `<li>${esc(i.texto)}${alca(i).criterio ? `<span class="criterio">Conclui quando: ${esc(alca(i).criterio)}</span>` : ""}${comChips ? chips(i) : ""}</li>`).join("")}</ul>`
-        : `<p class="vazio">Vazio.</p>`}
+        ? `<ul>${lista.map((i) => `<li>${esc(i.texto)}${alca(i).criterio ? `<span class="criterio">${T.concluiQuando} ${esc(alca(i).criterio)}</span>` : ""}${comChips ? chips(i) : ""}</li>`).join("")}</ul>`
+        : `<p class="vazio">${T.vazio}</p>`}
     </div>`;
-    return `<div class="nnl">${bloco("Agora", grupos.now)}${bloco("Proximo", grupos.next)}${bloco("Depois", grupos.later)}</div>`;
+    return `<div class="nnl">${bloco(T.agora, grupos.now)}${bloco(T.proximo, grupos.next)}${bloco(T.depois, grupos.later)}</div>`;
   }
 
   const faixas = meta.faixas ?? [];
   const semanas = meta.colunas ?? [];
   if (!faixas.length || !semanas.length)
-    return `<p class="vazio">Roadmap em linha do tempo sem faixas ou colunas declaradas.</p>`;
+    return `<p class="vazio">${T.semFaixas}</p>`;
 
   /* O corte enxuto NAO e um segundo roadmap: ele e o detalhado agrupado. Cada
      coluna declara em que grupo cai, e o enxuto renderiza os grupos. E isso que
@@ -368,7 +479,7 @@ function grade(env, comChips) {
      aparece em nenhuma checagem de texto. */
   const passo = comChips ? 10.5 : 7.5;
   return `<div class="rolagem"><table class="grade" style="min-width: calc(12rem + ${colunas.length} * ${passo}rem)">
-    <thead><tr><th scope="col">Faixa</th>${cabecalho}</tr></thead>
+    <thead><tr><th scope="col">${T.faixa}</th>${cabecalho}</tr></thead>
     <tbody>${corpo}</tbody>
   </table></div>`;
 }
@@ -381,7 +492,7 @@ function objetivos(itens) {
   const okrs = itens.filter((i) => i.kind === "okr");
   if (!okrs.length) return "";
   return `<div class="bloco">
-    <h2>Objetivos em destaque</h2>
+    <h2>${T.objetivosDestaque}</h2>
     <ul class="objetivos" data-n="${okrs.length}">${okrs
       .map((o) => {
         const p = o.payload ?? {};
@@ -389,7 +500,7 @@ function objetivos(itens) {
         return `<li class="objetivo${abandonado ? " abandonado" : ""}">
           <span class="valor">${esc(p.destaque ?? nada)}</span>
           <span class="enunciado">${esc(o.texto)}</span>
-          ${abandonado ? `<span class="nota">Abandonado no trimestre</span>` : ""}
+          ${abandonado ? `<span class="nota">${T.abandonado}</span>` : ""}
         </li>`;
       })
       .join("")}</ul>
@@ -403,8 +514,7 @@ function objetivos(itens) {
  * O titulo da secao pertence a este bloco. Se o corpo trouxer uma secao chamada
  * "Indicadores", o titulo dela sai, senao a tela mostra o mesmo titulo duas vezes.
  */
-const PORTUGUES = ["nenhum", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"];
-const porExtenso = (n) => PORTUGUES[n] ?? String(n);
+const porExtenso = (n) => T.porExtenso[n] ?? String(n);
 
 /**
  * O subtitulo conta os indicadores e diz de onde eles vieram, e as duas coisas
@@ -424,26 +534,26 @@ function subtituloIndicadores(porSlug) {
   const um = n === 1;
   const origem =
     so === "manual"
-      ? um ? ", apurado à mão" : ", todos apurados à mão"
+      ? um ? T.aMaoUm : T.aMaoTodos
       : so
-        ? um ? `, de origem ${esc(so)}` : `, todos de origem ${esc(so)}`
+        ? `${um ? T.deOrigemUm : T.deOrigemTodos} ${esc(so)}`
         : "";
-  return `${porExtenso(n)} ${um ? "indicador" : "indicadores"}${origem}.`;
+  return `${porExtenso(n)} ${um ? T.indicador : T.indicadores}${origem}.`;
 }
 
 function secoesFinais(prosa, tabela, itensDecisao, porSlug) {
-  const limpa = prosa.replace(/<h3>[^<]*[Ii]ndicador[^<]*<\/h3>/g, "");
+  const limpa = prosa.replace(new RegExp(`<h3>[^<]*${T.tituloIndicadorRe}[^<]*<\\/h3>`, "g"), "");
   const sub = subtituloIndicadores(porSlug);
   return `${blocoProsa(limpa)}
     <div class="bloco">
-      <h2>Indicadores que importam</h2>
+      <h2>${T.indicadoresQueImportam}</h2>
       ${sub ? `<p class="subtitulo">${sub.charAt(0).toUpperCase()}${sub.slice(1)}</p>` : ""}
       ${tabela}
-      <p class="legenda">Valores congelados nesta versão. Não mudam quando a leitura mudar depois.</p>
+      <p class="legenda">${T.congelados}</p>
     </div>
     <div class="bloco">
-      <h2>Ação e decisão</h2>
-      <p class="subtitulo">O que se decidiu, o que trava, e o que precisa de resposta.</p>
+      <h2>${T.acaoDecisao}</h2>
+      <p class="subtitulo">${T.acaoDecisaoSub}</p>
       ${decisoes(itensDecisao)}
     </div>`;
 }
@@ -454,7 +564,7 @@ function painelOnePage(env, roadmapProjetado, porSlug) {
     ${blocoInsight(env.insight)}
     ${objetivos(env.itens ?? [])}
     <div class="bloco">
-      <h2>Roadmap, corte enxuto${roadmapProjetado ? ` (v${Number(roadmapProjetado.__versao ?? env.meta?.roadmapVersao) || "?"})` : ""}</h2>
+      <h2>${T.corteEnxuto}${roadmapProjetado ? ` (v${Number(roadmapProjetado.__versao ?? env.meta?.roadmapVersao) || "?"})` : ""}</h2>
       ${grade(roadmapProjetado, false)}
     </div>
     ${secoesFinais(corpo, tabelaIndicadores(porSlug), env.itens ?? [], porSlug)}
@@ -464,12 +574,12 @@ function painelOnePage(env, roadmapProjetado, porSlug) {
 function painelRoadmap(env) {
   if (!env)
     return `<section class="painel" role="tabpanel" data-alvo="roadmap" aria-labelledby="aba-roadmap" hidden>
-      <p class="vazio">Nenhum roadmap publicado ainda.</p>
+      <p class="vazio">${T.semRoadmap}</p>
     </section>`;
   return `<section class="painel" role="tabpanel" data-alvo="roadmap" aria-labelledby="aba-roadmap" hidden>
     ${env.insight ? `<div class="bloco insight-cerca"><p class="insight">${esc(env.insight)}</p></div>` : ""}
     <div class="bloco">
-      <h2>Roadmap, corte detalhado${env.meta?.granularidade ? `, por ${esc(env.meta.granularidade)}` : ""}</h2>
+      <h2>${T.corteDetalhado}${env.meta?.granularidade ? `, ${T.por} ${esc(env.meta.granularidade)}` : ""}</h2>
       ${grade(env, true)}
     </div>
     ${estacionamento(env.itens ?? [])}
@@ -487,17 +597,17 @@ function painelRoadmap(env) {
 // catalogo e a regua estao em blocos.mjs e em metodo/one-page-blocos.md.
 
 const TITULO_PADRAO = {
-  objetivos: "Objetivos", decisoes: "Ação e decisão", indicadores: "Indicadores que importam",
-  saude: "Indicadores de saúde", trilha_mensal: "Meta mês a mês", roadmap: "Roadmap",
-  acoes: "Ações para chegar lá", verba: "Verba", checklist: "Checklist",
-  funil: "Funil", outras_frentes: "Outras frentes",
+  objetivos: T.tObjetivos, decisoes: T.acaoDecisao, indicadores: T.indicadoresQueImportam,
+  saude: T.tSaude, trilha_mensal: T.tTrilha, roadmap: T.tRoadmap,
+  acoes: T.tAcoes, verba: T.tVerba, checklist: T.tChecklist,
+  funil: T.tFunil, outras_frentes: T.tFrentes,
 };
-const ROTULO_ROTA = { no_ritmo: "no ritmo", em_risco: "em risco", fora_de_rota: "fora de rota" };
+const ROTULO_ROTA = { no_ritmo: T.noRitmo, em_risco: T.emRisco, fora_de_rota: T.foraDeRota };
 const ROTULO_STATUS = {
-  realizado: "realizado", confirmado: "confirmado", em_andamento: "em andamento", planejado: "planejado",
-  a_propor: "a propor", negociado: "negociado", bloqueado: "bloqueado", cancelado: "cancelado",
+  realizado: T.realizado, confirmado: T.confirmado, em_andamento: T.emAndamento, planejado: T.planejado,
+  a_propor: T.aPropor, negociado: T.negociado, bloqueado: T.bloqueado, cancelado: T.cancelado,
 };
-const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const MESES = T.meses;
 const mesCurto = (per) => {
   const [a, m] = String(per ?? "").split("-").map(Number);
   return m && MESES[m - 1] ? `${MESES[m - 1]}/${esc(String(a).slice(2))}` : esc(per ?? nada);
@@ -505,12 +615,12 @@ const mesCurto = (per) => {
 /** Prazo legivel: mes vira "nov/26", dia vira "12/11". */
 const prazoTexto = (v) => {
   const [a, m, d] = String(v ?? "").split("-");
-  if (d) return esc(`${d}/${m}`);
+  if (d) return esc(diaMes(d, m));
   return m ? mesCurto(`${a}-${m}`) : esc(v ?? nada);
 };
-const reais = (v) => (typeof v === "number" ? `R$ ${v.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}` : nada);
-const aDefinir = (v) => typeof v === "string" && v.trim().toLowerCase() === "a definir";
-const alvoTexto = (v) => (aDefinir(v) ? `<span class="a-definir">a definir</span>` : esc(v ?? nada));
+const reais = (v) => (typeof v === "number" ? `R$ ${v.toLocaleString(LOCALE, { maximumFractionDigits: 2 })}` : nada);
+const aDefinir = (v) => typeof v === "string" && ["a definir", T.aDefinir].includes(v.trim().toLowerCase());
+const alvoTexto = (v) => (aDefinir(v) ? `<span class="a-definir">${T.aDefinir}</span>` : esc(v ?? nada));
 const bloco = (titulo, corpo, sub = "") =>
   `<div class="bloco">
       <h2>${esc(titulo)}</h2>${sub ? `\n      <p class="subtitulo">${sub}</p>` : ""}
@@ -520,7 +630,7 @@ const bloco = (titulo, corpo, sub = "") =>
 /** KRs agrupados por objetivo. Sem payload.objetivo em nenhum, vale o card de sempre. */
 function blocoObjetivos(itens, titulo) {
   const okrs = itens.filter((i) => i.kind === "okr");
-  if (!okrs.some((o) => o.payload?.objetivo)) return objetivos(itens).replace("<h2>Objetivos em destaque</h2>", `<h2>${esc(titulo)}</h2>`);
+  if (!okrs.some((o) => o.payload?.objetivo)) return objetivos(itens).replace(`<h2>${T.objetivosDestaque}</h2>`, `<h2>${esc(titulo)}</h2>`);
   const grupos = new Map();
   for (const o of okrs) {
     const ob = o.payload?.objetivo ?? { slug: o.slug, titulo: o.texto };
@@ -541,7 +651,7 @@ function blocoObjetivos(itens, titulo) {
           return `<li class="kr">
             <span class="kr-nome">${esc(k.texto)}</span>
             <span class="kr-meta"><span class="de">${esc(p.baseline ?? nada)}</span><span class="seta" aria-hidden="true">→</span><span class="para">${alvoTexto(p.meta)}</span></span>
-            <span class="kr-unidade">${esc(p.unidade ?? "")}${p.atual != null ? ` · atual <b>${esc(p.atual)}</b>` : ""}</span>
+            <span class="kr-unidade">${esc(p.unidade ?? "")}${p.atual != null ? ` · ${T.atual} <b>${esc(p.atual)}</b>` : ""}</span>
           </li>`;
         }).join("")}</ul>
       </section>`;
@@ -552,7 +662,7 @@ function blocoObjetivos(itens, titulo) {
 /** A meta de cada mes de cada KR, com o realizado. "a definir" aparece escrito, nunca vazio. */
 function blocoTrilha(itens, titulo) {
   const metas = itens.filter((i) => i.kind === "meta_mes");
-  if (!metas.length) return bloco(titulo, `<p class="vazio">Nenhuma meta mensal nesta versão.</p>`);
+  if (!metas.length) return bloco(titulo, `<p class="vazio">${T.semMetaMes}</p>`);
   const meses = [...new Set(metas.map((m) => m.payload?.periodo))].sort();
   const krs = [...new Set(metas.map((m) => m.payload?.kr))];
   const nome = (slug) => itens.find((i) => i.slug === slug)?.texto ?? slug;
@@ -560,70 +670,70 @@ function blocoTrilha(itens, titulo) {
     const m = metas.find((x) => x.payload?.kr === kr && x.payload?.periodo === mes)?.payload;
     if (!m) return `<td class="n">${nada}</td>`;
     const real = m.realizado != null ? `<span class="real-mes">${esc(m.realizado)}</span>` : "";
-    return `<td class="n">${real}${real ? `<span class="de-meta">de ${alvoTexto(m.alvo)}</span>` : alvoTexto(m.alvo)}</td>`;
+    return `<td class="n">${real}${real ? `<span class="de-meta">${T.deMeta} ${alvoTexto(m.alvo)}</span>` : alvoTexto(m.alvo)}</td>`;
   }).join("")}</tr>`).join("");
   return bloco(titulo, `<div class="rolagem"><table class="trilha">
-      <thead><tr><th>Resultado-chave</th>${meses.map((m) => `<th class="n">${mesCurto(m)}</th>`).join("")}</tr></thead>
+      <thead><tr><th>${T.resultadoChave}</th>${meses.map((m) => `<th class="n">${mesCurto(m)}</th>`).join("")}</tr></thead>
       <tbody>${linhas}</tbody>
-    </table></div>`, "Realizado sobre a meta de cada mês. Sem realizado, a célula mostra só a meta.");
+    </table></div>`, T.trilhaSub);
 }
 
 function blocoAcoes(itens, titulo) {
   const acoes = itens.filter((i) => i.kind === "acao");
-  if (!acoes.length) return bloco(titulo, `<p class="vazio">Nenhuma ação nesta versão.</p>`);
+  if (!acoes.length) return bloco(titulo, `<p class="vazio">${T.semAcao}</p>`);
   const nome = (slug) => itens.find((i) => i.slug === slug)?.texto;
   const linhas = acoes.map((a) => {
     const p = a.payload ?? {};
     return `<tr class="acao-linha st-${esc(p.status ?? "")}">
         <td class="acao-txt"><b>${esc(a.texto)}</b>${p.dono ? `<span>${esc(p.dono)}</span>` : ""}</td>
         <td class="n">${prazoTexto(p.prazo)}</td>
-        <td class="kr-ref">${p.kr ? esc(curtoTexto(nome(p.kr) ?? p.kr)) : `<span class="vazio">sem KR</span>`}</td>
+        <td class="kr-ref">${p.kr ? esc(curtoTexto(nome(p.kr) ?? p.kr)) : `<span class="vazio">${T.semKr}</span>`}</td>
         <td><span class="status ${esc(p.status ?? "")}">${esc(ROTULO_STATUS[p.status] ?? p.status ?? nada)}</span></td>
       </tr>`;
   }).join("");
   return bloco(titulo, `<div class="rolagem"><table class="acoes">
-      <thead><tr><th>Ação</th><th>Prazo</th><th>Move</th><th>Status</th></tr></thead>
+      <thead><tr><th>${T.thAcao}</th><th>${T.thPrazo}</th><th>${T.thMove}</th><th>${T.thStatus}</th></tr></thead>
       <tbody>${linhas}</tbody>
     </table></div>`);
 }
 
 function blocoVerba(env, titulo) {
   const verbas = (env.itens ?? []).filter((i) => i.kind === "verba");
-  if (!verbas.length) return bloco(titulo, `<p class="vazio">Nenhuma verba nesta versão.</p>`);
+  if (!verbas.length) return bloco(titulo, `<p class="vazio">${T.semVerba}</p>`);
   const meses = [...new Set(verbas.map((v) => v.payload?.periodo))].sort();
   const rubricas = [...new Set(verbas.map((v) => v.texto))];
   const de = (r, m) => verbas.find((v) => v.texto === r && v.payload?.periodo === m)?.payload;
   const linhas = rubricas.map((r) => `<tr><th scope="row">${esc(r)}</th>${meses.map((m) => {
     const p = de(r, m);
     if (!p) return `<td class="n">${nada}</td>`;
-    return `<td class="n">${reais(p.aprovado)}${p.realizado != null ? `<span class="de-meta">realizado ${reais(p.realizado)}</span>` : ""}</td>`;
+    return `<td class="n">${reais(p.aprovado)}${p.realizado != null ? `<span class="de-meta">${T.realizadoVerba} ${reais(p.realizado)}</span>` : ""}</td>`;
   }).join("")}<td class="n total">${reais(verbas.filter((v) => v.texto === r).reduce((s, v) => s + (v.payload?.aprovado ?? 0), 0))}</td></tr>`).join("");
   const porMes = meses.map((m) => reais(verbas.filter((v) => v.payload?.periodo === m).reduce((s, v) => s + (v.payload?.aprovado ?? 0), 0)));
   const total = verbas.reduce((s, v) => s + (v.payload?.aprovado ?? 0), 0);
   const fontes = [...new Set(verbas.map((v) => v.payload?.fonte).filter(Boolean))];
   return bloco(titulo, `<div class="rolagem"><table class="verba">
-      <thead><tr><th>Rubrica</th>${meses.map((m) => `<th class="n">${mesCurto(m)}</th>`).join("")}<th class="n">Total</th></tr></thead>
+      <thead><tr><th>${T.thRubrica}</th>${meses.map((m) => `<th class="n">${mesCurto(m)}</th>`).join("")}<th class="n">${T.thTotal}</th></tr></thead>
       <tbody>${linhas}</tbody>
-      <tfoot><tr><td>Total aprovado</td>${porMes.map((v) => `<td class="n">${v}</td>`).join("")}<td class="n">${reais(total)}</td></tr></tfoot>
+      <tfoot><tr><td>${T.totalAprovado}</td>${porMes.map((v) => `<td class="n">${v}</td>`).join("")}<td class="n">${reais(total)}</td></tr></tfoot>
     </table></div>
-    ${fontes.length ? `<p class="legenda">Fonte: ${fontes.map(esc).join("; ")}.</p>` : ""}`);
+    ${fontes.length ? `<p class="legenda">${T.fonte} ${fontes.map(esc).join("; ")}.</p>` : ""}`);
 }
 
 function blocoChecklist(itens, titulo) {
   const lista = itens.filter((i) => i.kind === "checklist");
-  if (!lista.length) return bloco(titulo, `<p class="vazio">Nenhum item nesta versão.</p>`);
+  if (!lista.length) return bloco(titulo, `<p class="vazio">${T.semItem}</p>`);
   return bloco(titulo, `<ul class="checklist">${lista.map((c) => {
     const p = c.payload ?? {};
     return `<li class="${p.feito ? "feito" : "pendente"}">
         <span class="marca-check" aria-hidden="true">${p.feito ? "✓" : ""}</span>
-        <span class="check-corpo"><b>${esc(c.texto)}</b><span>${p.feito ? "feito" : "pendente"} · ${esc(p.dono ?? nada)} · até ${prazoTexto(p.prazo)}</span></span>
+        <span class="check-corpo"><b>${esc(c.texto)}</b><span>${p.feito ? T.feito : T.pendente} · ${esc(p.dono ?? nada)} · ${T.ate} ${prazoTexto(p.prazo)}</span></span>
       </li>`;
   }).join("")}</ul>`);
 }
 
 function blocoFunil(itens, titulo) {
   const estagios = itens.filter((i) => i.kind === "funil").sort((a, b) => (a.payload?.ordem ?? 0) - (b.payload?.ordem ?? 0));
-  if (!estagios.length) return bloco(titulo, `<p class="vazio">Nenhum estágio nesta versão.</p>`);
+  if (!estagios.length) return bloco(titulo, `<p class="vazio">${T.semEstagio}</p>`);
   return bloco(titulo, `<ol class="funil">${estagios.map((e) => `<li>
       <span class="funil-n">${esc(e.payload?.contagem ?? nada)}</span>
       <span class="funil-corpo"><b>${esc(e.texto)}</b><span>${esc(e.payload?.regra ?? "")}</span></span>
@@ -632,19 +742,19 @@ function blocoFunil(itens, titulo) {
 
 function blocoFrentes(itens, titulo) {
   const frentes = itens.filter((i) => i.kind === "frente");
-  if (!frentes.length) return bloco(titulo, `<p class="vazio">Nenhuma outra frente nesta versão.</p>`);
+  if (!frentes.length) return bloco(titulo, `<p class="vazio">${T.semFrente}</p>`);
   return bloco(titulo, `<ul class="frentes">${frentes.map((f) => `<li><b>${esc(f.texto)}</b>${f.payload?.dono ? `<span>${esc(f.payload.dono)}</span>` : ""}</li>`).join("")}</ul>`);
 }
 
 /** Leituras de saude: o nome, o valor de agora e os ultimos da serie. */
 function blocoSaude(porSlug, titulo) {
   const series = [...porSlug.values()].filter((s) => s[0]?.categoria === "saude");
-  if (!series.length) return bloco(titulo, `<p class="vazio">Nenhum indicador de saúde nesta versão.</p>`);
+  if (!series.length) return bloco(titulo, `<p class="vazio">${T.semSaude}</p>`);
   return bloco(titulo, `<ul class="saude">${series.map((s) => `<li>
       <span class="nome">${esc(s[0].nome ?? s[0].slug)}</span>
       <span class="valor">${valorDe(s[0])}</span>
       <span class="trilha-saude">${s.slice(0, 4).reverse().map((l) => `${esc(String(l.periodo ?? ""))} <b>${valorDe(l)}</b>`).join(" · ")}</span>
-      <span class="det">origem: ${esc(s[0].fonte ?? nada)}</span>
+      <span class="det">${T.origem} ${esc(s[0].fonte ?? nada)}</span>
     </li>`).join("")}</ul>`);
 }
 
@@ -656,20 +766,20 @@ function desenharBloco(b, env, rm, porSlug, corpo) {
   const itens = env.itens ?? [];
   switch (b.tipo) {
     case "insight": return blocoInsight(env.insight);
-    case "objetivos": return blocoObjetivos(itens, b.titulo ?? "Objetivos");
-    case "decisoes": return bloco(titulo, decisoes(itens), "O que se decidiu, o que trava, e o que precisa de resposta.");
+    case "objetivos": return blocoObjetivos(itens, b.titulo ?? T.tObjetivos);
+    case "decisoes": return bloco(titulo, decisoes(itens), T.acaoDecisaoSub);
     case "indicadores": {
       const sem = new Map([...porSlug].filter(([, s]) => s[0]?.categoria !== "saude"));
       const sub = subtituloIndicadores(sem);
       return bloco(titulo, `${tabelaIndicadores(sem)}
-      <p class="legenda">Valores congelados nesta versão. Não mudam quando a leitura mudar depois.</p>`, sub ? `${sub.charAt(0).toUpperCase()}${sub.slice(1)}` : "");
+      <p class="legenda">${T.congelados}</p>`, sub ? `${sub.charAt(0).toUpperCase()}${sub.slice(1)}` : "");
     }
     case "saude": return blocoSaude(porSlug, titulo);
     case "trilha_mensal": return blocoTrilha(itens, titulo);
     case "roadmap": {
       const det = b.corte === "detalhado";
-      const t = b.titulo ?? `Roadmap, corte ${det ? "detalhado" : "enxuto"}${rm ? ` (v${Number(rm.__versao ?? env.meta?.roadmapVersao) || "?"})` : ""}`;
-      return `${bloco(t, rm ? grade(rm, det) : `<p class="vazio">Nenhum roadmap publicado ainda.</p>`)}${det && rm ? estacionamento(rm.itens ?? []) : ""}`;
+      const t = b.titulo ?? `${det ? T.corteDetalhado : T.corteEnxuto}${rm ? ` (v${Number(rm.__versao ?? env.meta?.roadmapVersao) || "?"})` : ""}`;
+      return `${bloco(t, rm ? grade(rm, det) : `<p class="vazio">${T.semRoadmap}</p>`)}${det && rm ? estacionamento(rm.itens ?? []) : ""}`;
     }
     case "acoes": return blocoAcoes(itens, titulo);
     case "verba": return blocoVerba(env, titulo);
@@ -693,7 +803,7 @@ function paineisDoDesenho(env, rm, porSlug, slugsAtuais) {
   });
   const faltam = slugsAtuais.filter((s) => !(desenho.abas ?? []).some((a) => a.slug === s));
   return [...proprias, ...faltam.map((s) => `<section class="painel" role="tabpanel" data-alvo="${esc(s)}" hidden>
-    <p class="vazio">Esta aba não existia nesta versão.</p>
+    <p class="vazio">${T.abaNaoExistia}</p>
   </section>`)].join("\n    ");
 }
 
@@ -757,14 +867,14 @@ const desenhoAtual = novoOnePage.meta?.desenho;
 const abasDaPagina = desenhoAtual
   ? desenhoAtual.abas.map((a) => ({ id: a.slug, rotulo: a.titulo }))
   : [
-      { id: "one-page", rotulo: "One page" },
-      { id: "roadmap", rotulo: "Roadmap detalhado" },
+      { id: "one-page", rotulo: T.abaOnePage },
+      { id: "roadmap", rotulo: T.abaRoadmap },
     ];
 /* Versao antiga sem desenho, sob uma pagina com desenho, ainda precisa das abas
    de sempre para ser lida. */
 for (const v of [...cadeia.one_page.historico])
   if (desenhoAtual && !(v.envelope ?? v).meta?.desenho)
-    for (const a of [{ id: "one-page", rotulo: "One page" }, { id: "roadmap", rotulo: "Roadmap detalhado" }])
+    for (const a of [{ id: "one-page", rotulo: T.abaOnePage }, { id: "roadmap", rotulo: T.abaRoadmap }])
       if (!abasDaPagina.some((x) => x.id === a.id)) abasDaPagina.push(a);
 
 const blocos = versoes
@@ -782,10 +892,10 @@ const blocos = versoes
       : `${painelOnePage(env, rm, porSlug)}
     ${painelRoadmap(rm)}`;
     const avisoEsqueleto = esqueleto
-      ? `<div class="aviso-versao"><b>Esqueleto</b><span>O desenho proposto, com dado de exemplo. Nenhum número aqui é do time.</span></div>`
+      ? `<div class="aviso-versao"><b>${T.esqueleto}</b><span>${T.esqueletoAviso}</span></div>`
       : "";
     return `  <div class="versao" data-versao="${v.versao}"${antiga ? " hidden" : ""}>
-    ${avisoEsqueleto}${antiga ? avisoVersao(v.versao, v.publicado_em, "Ela e imutavel, e mostra o desenho e o roadmap que tinha na epoca.") : ""}
+    ${avisoEsqueleto}${antiga ? avisoVersao(v.versao, v.publicado_em, T.imutavel) : ""}
     ${paineis}
   </div>`;
   })
@@ -795,7 +905,7 @@ const opcoes = versoes
   .map((v) => `<option value="${v.versao}">v${v.versao} · ${data(v.publicado_em)}</option>`)
   .join("");
 
-const periodo = novoOnePage.year && novoOnePage.quarter ? `${novoOnePage.year} Q${novoOnePage.quarter}` : "";
+const periodo = novoOnePage.year && novoOnePage.quarter ? `${novoOnePage.year} ${T.trimestre}${novoOnePage.quarter}` : "";
 
 /* O titulo nomeia a aba e o cartao na galeria, e por isso e o nome da casa e nao
    uma frase. Ele fica estavel entre republicacoes: titulo que muda le como pagina
@@ -804,15 +914,15 @@ const periodo = novoOnePage.year && novoOnePage.quarter ? `${novoOnePage.year} Q
 const tituloDoArtefato =
   opts.titulo || config.titulo ||
   (desenhoAtual && desenhoAtual.tipo !== "produto"
-    ? `One Page ${novoOnePage.squad ? novoOnePage.squad.charAt(0).toUpperCase() + novoOnePage.squad.slice(1) : desenhoAtual.tipo} ${marca.nome ?? ""}`.trim()
-    : `One Page ${marca.nome ?? marca.casa ?? "do Produto"}`);
+    ? `${T.tituloOnePage} ${novoOnePage.squad ? novoOnePage.squad.charAt(0).toUpperCase() + novoOnePage.squad.slice(1) : desenhoAtual.tipo} ${marca.nome ?? ""}`.trim()
+    : `${T.tituloOnePage} ${marca.nome ?? marca.casa ?? T.doProduto}`);
 
 /* A assinatura da Rumbo, discreta, no rodape. O link que circula e da casa, e e a
    marca dela que ele mostra; a linha so diz de onde veio, e a casa desliga com
    "assinatura": false no one-page.config.json ou no marca.json. */
 function assinatura() {
   if (config.assinatura === false || marca.assinatura === false) return "";
-  return `<footer class="assinatura">Feito com o método Rumbo</footer>`;
+  return `<footer class="assinatura">${T.assinatura}</footer>`;
 }
 
 /* UMA URL, DUAS ABAS, e a ordem importa. One page primeiro, porque e o

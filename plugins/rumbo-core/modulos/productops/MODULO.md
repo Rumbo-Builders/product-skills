@@ -24,7 +24,12 @@ lista, o módulo está desligado.
 
 Script não enxerga MCP, o modelo enxerga. A checagem é sua: desligado, você não
 menciona nada disto ao usuário.
-Ligado, chame `ciclo_ativo` primeiro: ele confirma a chave, a empresa e o ciclo.
+Ligado, chame `ciclo_ativo` primeiro: ele confirma a chave, a empresa e o ciclo, e
+devolve `idioma` (`conversa` e `entrega`). A partir daí, converse em `conversa`,
+escreva o que for gravado ou entregue em `entrega` e rode os scripts com
+`RUMBO_IDIOMA=<entrega>`. Não guarde o idioma: a próxima sessão lê de novo, e uma
+troca no ProductOps vale sozinha. A regra inteira está em `metodo/_principios.md`,
+"Idioma".
 
 **Como ligar, em cada agente.** A chave fica numa variável de ambiente, nunca em
 arquivo de configuração versionado.

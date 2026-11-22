@@ -19,6 +19,8 @@ do Claude Code, troque pelo caminho real.
 ## ENTRADAS
 
 - <de onde ler: id do data source, JQL, planilha, canal — com o identificador real>
+- Idioma: o da origem (`ciclo_ativo.idioma` no ProductOps). Só fixe aqui se este cliente
+  pede a entrega sempre numa língua; fixar aqui vence a origem.
 
 ## SAÍDAS
 

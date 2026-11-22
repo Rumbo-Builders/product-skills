@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="LOCALE">
+<head>
+<meta charset="utf-8">
+<title>TITULO</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+
+<!-- Estrutura de cada tipo em metodo/relatorios.md. Preencha, não reinvente, e
+     remova o que não se aplica. Todo texto no idioma da entrega; LOCALE vem de
+     `RUMBO_IDIOMA=<entrega> node scripts/idioma.cjs --locale`. As classes são as do
+     base.css das release notes: capa, manchete, numeros, area, item, aberto,
+     silencio, rodape. -->
+
+<div class="capa">
+  <p class="produto">EMPRESA OU SQUAD · TIPO DE RELATÓRIO</p>
+  <h1 class="titulo">A manchete: o que o período ou o tema afirma</h1>
+  <p class="janela">Ciclo e datas · leitura de DD/MM/AAAA</p>
+</div>
+
+<!-- Painel de números: três ou quatro, cada um sustentado em alguma seção adiante.
+     No painel, este bloco é o corpo; no trimestral, a abertura; no mergulho, sai. -->
+<div class="numeros">
+  <div><p class="n">00</p><p class="l">O que o número mede, e de onde veio</p></div>
+  <div><p class="n">00</p><p class="l">Idem</p></div>
+  <div><p class="n">00</p><p class="l">Idem</p></div>
+</div>
+
+<div class="manchete">
+  <p class="rotulo">O principal</p>
+  <h2>O fato do período ou a resposta ao tema, em uma frase</h2>
+  <p>O porquê, com a fonte.</p>
+</div>
+
+<div class="area">
+  <h3>Seção do tipo</h3>
+  <div class="item"><b>Afirmação curta.</b><p>O que sustenta, com a leitura e a data.</p></div>
+  <div class="item"><b>Outra afirmação.</b><p>Idem.</p></div>
+</div>
+
+<div class="aberto">
+  <h3>Em aberto</h3>
+  <ul><li>O que atravessa para o próximo ciclo, ou a pergunta que ficou.</li></ul>
+</div>
+
+<!-- Seção sem dado é resultado válido:
+<div class="silencio">Não registrado: nenhum one page do squad no ciclo.</div> -->
+
+<div class="rodape">
+  <p>Fontes: ProductOps, ciclo X. Leituras de DD/MM a DD/MM.</p>
+  <p>O detalhe de cada item está no ProductOps.</p>
+</div>
+
+</body>
+</html>

@@ -111,6 +111,10 @@ node rumbo-one-page/scripts/render.mjs --one-page envelope.json \
 bash rumbo-release-notes/scripts/coletar.sh <repo> 2026-08-27 [2026-09-03] [branch]
 bash rumbo-release-notes/scripts/gerar.sh notas.html Saida.pdf
 
+# relatorios: le o ProductOps pelo MCP → HTML do modelo → o mesmo gerar.sh das release notes
+node rumbo-relatorios/scripts/estado.mjs --time <id>
+RUMBO_IDIOMA=en node ../scripts/idioma.cjs --locale   # o lang do HTML, no idioma da entrega
+
 # estratégia: herança → briefing → régua → página versionada, sem servidor
 node rumbo-estrategia/scripts/estado.mjs --time <casa>
 node rumbo-estrategia/scripts/base.mjs --time <casa> [--branco | --de .rumbo/anterior-estrategia.json]

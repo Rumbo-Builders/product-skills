@@ -44,6 +44,7 @@ import {
   blocoInsight, blocoProsa, decisoes, GENEROS, linkDeFontes,
   carregarCasa, blocoMarca, trilha, avisoVersao, montarPagina,
 } from "../../../scripts/pagina.mjs";
+import idioma from "../../../scripts/idioma.cjs";
 
 // ---------------------------------------------------------------------------
 // argumentos e arquivos
@@ -76,36 +77,129 @@ if (!opts.anterior) {
 // vocabulario da tela
 // ---------------------------------------------------------------------------
 
+/** O texto fixo da pagina no idioma da entrega (RUMBO_IDIOMA), lido uma vez. O que
+ *  vem do envelope e da lideranca e nao se traduz. */
+const LOCALE = idioma.localeDe();
+const T = idioma.rotulos({
+  aspiracao: { pt: "Aspiração", en: "Winning aspiration", es: "Aspiración" },
+  aspiracaoQ: { pt: "O que é vencer, aos olhos de quem compra", en: "What winning means, in the eyes of the buyer", es: "Qué es ganar, a los ojos de quien compra" },
+  ondeJogar: { pt: "Onde jogar", en: "Where to play", es: "Dónde jugar" },
+  ondeJogarQ: { pt: "Em que recorte de cliente, geografia, canal e produto", en: "Which slice of customer, geography, channel and product", es: "En qué recorte de cliente, geografía, canal y producto" },
+  comoGanhar: { pt: "Como ganhar", en: "How to win", es: "Cómo ganar" },
+  comoGanharQ: { pt: "Que vantagem de custo ou de valor faz vencer ali", en: "Which cost or value advantage wins there", es: "Qué ventaja de costo o de valor hace ganar ahí" },
+  capacidades: { pt: "Capacidades", en: "Capabilities", es: "Capacidades" },
+  capacidadesQ: { pt: "As poucas coisas que a empresa faz com perfeição", en: "The few things the company does flawlessly", es: "Las pocas cosas que la empresa hace a la perfección" },
+  sistemas: { pt: "Sistemas", en: "Systems", es: "Sistemas" },
+  sistemasQ: { pt: "Os ritos e medidas que sustentam as capacidades", en: "The rituals and measures that hold up the capabilities", es: "Los ritos y medidas que sostienen las capacidades" },
+  existe: { pt: "existe", en: "exists", es: "existe" },
+  emConstrucao: { pt: "em construção", en: "being built", es: "en construcción" },
+  naoExiste: { pt: "não existe", en: "does not exist", es: "no existe" },
+  expansaoMercado: { pt: "expansão de mercado", en: "market expansion", es: "expansión de mercado" },
+  apostaRisco: { pt: "aposta de risco", en: "risk bet", es: "apuesta de riesgo" },
+  operacaoQualidade: { pt: "operação e qualidade", en: "operations and quality", es: "operación y calidad" },
+  diferenciacaoValor: { pt: "diferenciação de valor", en: "value differentiation", es: "diferenciación de valor" },
+  sobe: { pt: "sobe", en: "up", es: "sube" },
+  desce: { pt: "desce", en: "down", es: "baja" },
+  binario: { pt: "binário", en: "binary", es: "binario" },
+  campo: {
+    pt: { renuncia: "renúncia", fonte: "fonte", serve: "serve", estado: "estado", situacao: "situação", hipotese: "hipótese", indicador: "indicador", criterio_matar: "morre se", horizonte: "horizonte", quadrante: "quadrante", teste: "teste", prazo: "prazo", sobre: "sobre", objetivo: "objetivo", baseline: "baseline", meta: "meta", unidade: "unidade", direcao: "direção", elo_mais_fraco: "elo mais fraco" },
+    en: { renuncia: "trade-off", fonte: "source", serve: "serves", estado: "status", situacao: "situation", hipotese: "hypothesis", indicador: "indicator", criterio_matar: "dies if", horizonte: "horizon", quadrante: "quadrant", teste: "test", prazo: "due", sobre: "about", objetivo: "objective", baseline: "baseline", meta: "target", unidade: "unit", direcao: "direction", elo_mais_fraco: "weakest link" },
+    es: { renuncia: "renuncia", fonte: "fuente", serve: "sirve", estado: "estado", situacao: "situación", hipotese: "hipótesis", indicador: "indicador", criterio_matar: "muere si", horizonte: "horizonte", quadrante: "cuadrante", teste: "prueba", prazo: "plazo", sobre: "sobre", objetivo: "objetivo", baseline: "línea base", meta: "meta", unidade: "unidad", direcao: "dirección", elo_mais_fraco: "eslabón más débil" },
+  },
+  /* Estado e valor do envelope; a tela mostra a palavra. Em pt a palavra e o
+     proprio valor, como sempre foi. Valor fora da lista sai como veio. */
+  estado: {
+    pt: {},
+    en: { vigente: "current", revisada: "revised", abandonada: "dropped", aberta: "open", confirmada: "confirmed", refutada: "refuted", proposta: "proposed", ativa: "active", validada: "validated", morta: "killed", concluida: "completed", ativo: "active" },
+    es: { vigente: "vigente", revisada: "revisada", abandonada: "abandonada", aberta: "abierta", confirmada: "confirmada", refutada: "refutada", proposta: "propuesta", ativa: "activa", validada: "validada", morta: "muerta", concluida: "concluida", ativo: "activo" },
+  },
+  propostaDoModelo: { pt: "proposta do modelo", en: "model proposal", es: "propuesta del modelo" },
+  semLeitura: { pt: "sem leitura", en: "no reading", es: "sin lectura" },
+  semLeituraLigada: { pt: "sem leitura ligada", en: "no linked reading", es: "sin lectura vinculada" },
+  em: { pt: "em", en: "on", es: "en" },
+  origem: { pt: "origem", en: "source", es: "origen" },
+  fonte: { pt: "Fonte:", en: "Source:", es: "Fuente:" },
+  semFonte: { pt: "Sem fonte", en: "No source", es: "Sin fuente" },
+  sustentadaPor: { pt: "sustentada por", en: "backed by", es: "sostenida por" },
+  sustenta: { pt: "sustenta", en: "supports", es: "sostiene" },
+  foraDoEnvelope: { pt: "que não está neste envelope", en: "which is not in this envelope", es: "que no está en este sobre" },
+  eloMaisFraco: { pt: "Elo mais fraco", en: "Weakest link", es: "Eslabón más débil" },
+  revisadaNa: { pt: "revisada na", en: "revised in", es: "revisada en la" },
+  abandonada: { pt: "abandonada", en: "dropped", es: "abandonada" },
+  renuncia: { pt: "Renúncia", en: "Trade-off", es: "Renuncia" },
+  cascata: { pt: "Cascata", en: "Cascade", es: "Cascada" },
+  cascataSub: { pt: "As escolhas, de cima para baixo, e de onde cada uma veio. A renúncia aparece onde é essencial.", en: "The choices, from top to bottom, and where each one came from. The trade-off shows where it is essential.", es: "Las elecciones, de arriba abajo, y de dónde vino cada una. La renuncia aparece donde es esencial." },
+  semEscolha: { pt: "Nenhuma escolha registrada.", en: "No choices recorded.", es: "Ninguna elección registrada." },
+  sobre: { pt: "sobre", en: "about", es: "sobre" },
+  teste: { pt: "Teste:", en: "Test:", es: "Prueba:" },
+  ate: { pt: "até", en: "by", es: "hasta" },
+  semPremissa: { pt: "Nenhuma premissa registrada. O que tem de ser verdade para esta estratégia valer?", en: "No assumptions recorded. What has to be true for this strategy to hold?", es: "Ninguna premisa registrada. ¿Qué tiene que ser verdad para que esta estrategia valga?" },
+  temDeSerVerdade: { pt: "O que tem de ser verdade", en: "What has to be true", es: "Qué tiene que ser verdad" },
+  premissasSub: { pt: "Premissas com teste e prazo. Refutada reabre a escolha no conselho.", en: "Assumptions with a test and a due date. A refuted one reopens the choice at the board.", es: "Premisas con prueba y plazo. Una refutada reabre la elección en el consejo." },
+  semDecisao: { pt: "Nenhuma decisão nesta versão, e isso está declarado.", en: "No decisions in this version, and that is stated on purpose.", es: "Ninguna decisión en esta versión, y eso está declarado." },
+  e: { pt: " e ", en: " and ", es: " y " },
+  semDestinatario: { pt: "sem destinatário", en: "no addressee", es: "sin destinatario" },
+  para: { pt: "Para", en: "For", es: "Para" },
+  riscos: { pt: "Riscos", en: "Risks", es: "Riesgos" },
+  semRespostaPendente: { pt: "item(ns) sem resposta pendente:", en: "item(s) with no pending answer:", es: "elemento(s) sin respuesta pendiente:" },
+  acaoDecisao: { pt: "Ação e decisão", en: "Action and decision", es: "Acción y decisión" },
+  acaoDecisaoSub: { pt: "Perguntas por quem responde, riscos à vista, o resto recolhido.", en: "Questions grouped by who answers, risks in sight, the rest folded away.", es: "Preguntas por quién responde, riesgos a la vista, el resto plegado." },
+  apostas: { pt: "Apostas", en: "Bets", es: "Apuestas" },
+  semAposta: { pt: "Nenhuma aposta registrada nesta versão.", en: "No bets recorded in this version.", es: "Ninguna apuesta registrada en esta versión." },
+  problema: { pt: "Problema", en: "Problem", es: "Problema" },
+  hipotese: { pt: "Hipótese", en: "Hypothesis", es: "Hipótesis" },
+  indicador: { pt: "Indicador", en: "Indicator", es: "Indicador" },
+  ultimaLeitura: { pt: "Última leitura", en: "Latest reading", es: "Última lectura" },
+  morreSe: { pt: "Morre se", en: "Dies if", es: "Muere si" },
+  horizonte: { pt: "Horizonte", en: "Horizon", es: "Horizonte" },
+  apostasSub: { pt: "Agrupadas pela escolha que provam. Morta fica riscada, com o motivo no corpo.", en: "Grouped by the choice they prove. A killed bet stays struck through, with the reason in the body.", es: "Agrupadas por la elección que prueban. La muerta queda tachada, con el motivo en el cuerpo." },
+  escolha: { pt: "Escolha", en: "Choice", es: "Elección" },
+  naoEncontrada: { pt: "não encontrada", en: "not found", es: "no encontrada" },
+  objetivosResultados: { pt: "Objetivos e resultados", en: "Objectives and results", es: "Objetivos y resultados" },
+  semObjetivo: { pt: "Nenhum objetivo registrado nesta versão.", en: "No objectives recorded in this version.", es: "Ningún objetivo registrado en esta versión." },
+  objetivosSub: { pt: "O objetivo é frase; o número mora no KR. A leitura vem do one page.", en: "The objective is a sentence; the number lives in the KR. The reading comes from the one-pager.", es: "El objetivo es una frase; el número vive en el KR. La lectura viene del one page." },
+  serve: { pt: "serve", en: "serves", es: "sirve" },
+  resultadoChave: { pt: "Resultado-chave", en: "Key result", es: "Resultado clave" },
+  baseline: { pt: "Baseline", en: "Baseline", es: "Línea base" },
+  meta: { pt: "Meta", en: "Target", es: "Meta" },
+  direcao: { pt: "Direção", en: "Direction", es: "Dirección" },
+  semKr: { pt: "Objetivo sem resultado-chave.", en: "Objective with no key result.", es: "Objetivo sin resultado clave." },
+  congeladas: { pt: "Leituras congeladas nesta versão, vindas do one page. Não mudam quando a leitura mudar depois.", en: "Readings frozen in this version, taken from the one-pager. They do not change when the reading changes later.", es: "Lecturas congeladas en esta versión, venidas del one page. No cambian cuando la lectura cambie después." },
+  imutavel: { pt: "Ela e imutavel, e mostra a cascata e as leituras que congelou na epoca.", en: "It cannot be changed, and it shows the cascade and the readings it froze at the time.", es: "Es inmutable, y muestra la cascada y las lecturas que congeló en ese momento." },
+  trimestre: { pt: "Q", en: "Q", es: "T" },
+  estrategia: { pt: "Estratégia", en: "Strategy", es: "Estrategia" },
+  daCasa: { pt: "da casa", en: "of the house", es: "de la casa" },
+  abaApostas: { pt: "Apostas e resultados", en: "Bets and results", es: "Apuestas y resultados" },
+});
+
+/** A palavra do estado na tela: em pt o proprio valor, nos outros a traducao. */
+const rotuloEstado = (v) => T.estado[v] ?? v;
+
 const ESTAGIOS = [
-  ["aspiracao", "Aspiração", "O que é vencer, aos olhos de quem compra"],
-  ["onde_jogar", "Onde jogar", "Em que recorte de cliente, geografia, canal e produto"],
-  ["como_ganhar", "Como ganhar", "Que vantagem de custo ou de valor faz vencer ali"],
-  ["capacidade", "Capacidades", "As poucas coisas que a empresa faz com perfeição"],
-  ["sistema", "Sistemas", "Os ritos e medidas que sustentam as capacidades"],
+  ["aspiracao", T.aspiracao, T.aspiracaoQ],
+  ["onde_jogar", T.ondeJogar, T.ondeJogarQ],
+  ["como_ganhar", T.comoGanhar, T.comoGanharQ],
+  ["capacidade", T.capacidades, T.capacidadesQ],
+  ["sistema", T.sistemas, T.sistemasQ],
 ];
 const ROTULO_ESTAGIO = Object.fromEntries(ESTAGIOS.map(([id, r]) => [id, r]));
 
 /* A situacao e a capacidade observada contra a declarada: a lente do gap. Tres
    valores, e a palavra vai na tela, nunca so a cor. */
-const SITUACAO = { existe: "existe", em_construcao: "em construção", nao_existe: "não existe" };
+const SITUACAO = { existe: T.existe, em_construcao: T.emConstrucao, nao_existe: T.naoExiste };
 const QUADRANTE = {
-  expansao_mercado: "expansão de mercado",
-  apostas_risco: "aposta de risco",
-  operacao_qualidade: "operação e qualidade",
-  diferenciacao_valor: "diferenciação de valor",
+  expansao_mercado: T.expansaoMercado,
+  apostas_risco: T.apostaRisco,
+  operacao_qualidade: T.operacaoQualidade,
+  diferenciacao_valor: T.diferenciacaoValor,
 };
-const DIRECAO = { sobe: "sobe", desce: "desce", binario: "binário" };
-const ROTULO_CAMPO = {
-  renuncia: "renúncia", fonte: "fonte", serve: "serve", estado: "estado", situacao: "situação",
-  hipotese: "hipótese", indicador: "indicador", criterio_matar: "morre se", horizonte: "horizonte",
-  quadrante: "quadrante", teste: "teste", prazo: "prazo", sobre: "sobre", objetivo: "objetivo",
-  baseline: "baseline", meta: "meta", unidade: "unidade", direcao: "direção", elo_mais_fraco: "elo mais fraco",
-};
+const DIRECAO = { sobe: T.sobe, desce: T.desce, binario: T.binario };
+const ROTULO_CAMPO = T.campo;
 
 /** Pilulas do que o modelo propos e a lideranca nao confirmou. */
 function pilulasPropostas(p) {
   return (p?.propostas ?? [])
-    .map((c) => `<span class="marca-estado proposta">proposta do modelo: ${esc(ROTULO_CAMPO[c] ?? c)}</span>`)
+    .map((c) => `<span class="marca-estado proposta">${T.propostaDoModelo}: ${esc(ROTULO_CAMPO[c] ?? c)}</span>`)
     .join("");
 }
 
@@ -168,8 +262,8 @@ const valorDe = (l) => (l?.texto ? esc(l.texto) : comUnidade(num(l?.valor_num, 2
 
 function celulaLeitura(slug, congeladas) {
   const c = slug ? congeladas[slug] : null;
-  if (!c?.atual) return `<span class="sem-leitura">${slug ? "sem leitura" : "sem leitura ligada"}</span>`;
-  return `<span class="atual">${valorDe(c.atual)}</span> <span class="quando">em ${esc(c.atual.periodo ?? nada)}${c.atual.fonte ? `, origem ${esc(c.atual.fonte)}` : ""}</span>`;
+  if (!c?.atual) return `<span class="sem-leitura">${slug ? T.semLeitura : T.semLeituraLigada}</span>`;
+  return `<span class="atual">${valorDe(c.atual)}</span> <span class="quando">${T.em} ${esc(c.atual.periodo ?? nada)}${c.atual.fonte ? `, ${T.origem} ${esc(c.atual.fonte)}` : ""}</span>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -182,15 +276,15 @@ function celulaLeitura(slug, congeladas) {
  * mais, o texto curto do pai entra.
  */
 function linhaFonte(p, itens) {
-  const partes = [p.fonte ? `Fonte: ${esc(p.fonte)}` : "Sem fonte"];
-  if (p.sustentada_por) partes.push(`sustentada por ${esc(p.sustentada_por)}`);
+  const partes = [p.fonte ? `${T.fonte} ${esc(p.fonte)}` : T.semFonte];
+  if (p.sustentada_por) partes.push(`${T.sustentadaPor} ${esc(p.sustentada_por)}`);
   // serve pode listar mais de uma escolha: a linha diz todas as que ela sustenta.
   const alvos = servesDe(p);
   const pais = alvos.map((s) => itens.find((i) => i.slug === s)).filter(Boolean);
   const irmaos = pais.length ? itens.filter((i) => i.kind === "escolha" && i.payload?.estagio === pais[0].payload?.estagio && (i.payload?.estado ?? "vigente") !== "abandonada") : [];
-  if (pais.length && (irmaos.length > 1 || pais.length > 1)) partes.push(`sustenta: ${pais.map((x) => esc(curto(x.texto))).join("; ")}`);
+  if (pais.length && (irmaos.length > 1 || pais.length > 1)) partes.push(`${T.sustenta}: ${pais.map((x) => esc(curto(x.texto))).join("; ")}`);
   for (const s of alvos.filter((s) => !itens.some((i) => i.slug === s)))
-    partes.push(`sustenta <code>${esc(s)}</code>, que não está neste envelope`);
+    partes.push(`${T.sustenta} <code>${esc(s)}</code>, ${T.foraDoEnvelope}`);
   return partes.join(" · ");
 }
 
@@ -200,16 +294,16 @@ function escolha(e, ctx) {
   const ehElo = e.slug === ctx.elo;
   const classes = ["escolha", esc(estado), ehElo ? "elo" : ""].filter(Boolean).join(" ");
   const marcas = [];
-  if (ehElo) marcas.push(`<span class="marca-estado elo-rotulo">Elo mais fraco${ctx.eloProposto ? " (proposta do modelo)" : ""}</span>`);
-  if (estado === "revisada") marcas.push(`<span class="marca-estado">revisada na v${Number(ctx.versao) || "?"}</span>`);
-  if (estado === "abandonada") marcas.push(`<span class="marca-estado">abandonada</span>`);
+  if (ehElo) marcas.push(`<span class="marca-estado elo-rotulo">${T.eloMaisFraco}${ctx.eloProposto ? ` (${T.propostaDoModelo})` : ""}</span>`);
+  if (estado === "revisada") marcas.push(`<span class="marca-estado">${T.revisadaNa} v${Number(ctx.versao) || "?"}</span>`);
+  if (estado === "abandonada") marcas.push(`<span class="marca-estado">${T.abandonada}</span>`);
   if (p.situacao) marcas.push(`<span class="marca-estado situacao ${esc(p.situacao)}">${esc(SITUACAO[p.situacao] ?? String(p.situacao).replace(/_/g, " "))}</span>`);
   marcas.push(pilulasPropostas(p));
   const marcasHtml = marcas.join("");
   return `<div class="${classes}" id="escolha-${esc(e.slug)}">
           ${marcasHtml ? `<span class="marcas">${marcasHtml}</span>` : ""}
           <p class="escolha-texto">${p.recorte ? `<b class="recorte">${esc(p.recorte)}</b>` : ""}${esc(e.texto)}</p>
-          ${p.renuncia ? `<p class="renuncia"><b>Renúncia</b>${esc(p.renuncia)}</p>` : ""}
+          ${p.renuncia ? `<p class="renuncia"><b>${T.renuncia}</b>${esc(p.renuncia)}</p>` : ""}
           <p class="fonte">${linhaFonte(p, ctx.itens)}</p>
         </div>`;
 }
@@ -217,8 +311,8 @@ function escolha(e, ctx) {
 function cascata(env, ctx) {
   const escolhas = (env.itens ?? []).filter((i) => i.kind === "escolha");
   return `<div class="bloco">
-      <h2>Cascata</h2>
-      <p class="subtitulo">As escolhas, de cima para baixo, e de onde cada uma veio. A renúncia aparece onde é essencial.</p>
+      <h2>${T.cascata}</h2>
+      <p class="subtitulo">${T.cascataSub}</p>
       <ol class="cascata">${ESTAGIOS.map(([id, rotulo, pergunta]) => {
         const lista = escolhas.filter((e) => e.payload?.estagio === id);
         // Sistemas so aparece quando declarado: com OKRs e one page, eles sao os sistemas.
@@ -226,7 +320,7 @@ function cascata(env, ctx) {
         return `
         <li class="estagio">
           <span class="estagio-rotulo">${rotulo}<span class="estagio-pergunta">${pergunta}</span></span>
-          <div class="estagio-corpo">${lista.length ? lista.map((e) => escolha(e, ctx)).join("\n") : `<p class="vazio">Nenhuma escolha registrada.</p>`}</div>
+          <div class="estagio-corpo">${lista.length ? lista.map((e) => escolha(e, ctx)).join("\n") : `<p class="vazio">${T.semEscolha}</p>`}</div>
         </li>`;
       }).join("")}
       </ol>
@@ -242,24 +336,24 @@ function premissas(env, ctx) {
         const estado = p.estado ?? "aberta";
         const ehElo = pr.slug === ctx.elo;
         const pai = p.sobre ? itens.find((i) => i.slug === p.sobre) : null;
-        const sobre = pai ? ` · sobre: ${esc(curto(pai.texto))}` : p.sobre ? ` · sobre <code>${esc(p.sobre)}</code>` : "";
+        const sobre = pai ? ` · ${T.sobre}: ${esc(curto(pai.texto))}` : p.sobre ? ` · ${T.sobre} <code>${esc(p.sobre)}</code>` : "";
         const marcas = [
-          ehElo ? `<span class="marca-estado elo-rotulo">Elo mais fraco${ctx.eloProposto ? " (proposta do modelo)" : ""}</span>` : "",
+          ehElo ? `<span class="marca-estado elo-rotulo">${T.eloMaisFraco}${ctx.eloProposto ? ` (${T.propostaDoModelo})` : ""}</span>` : "",
           pilulasPropostas(p),
         ].join("");
         return `<li class="premissa ${esc(estado)}${ehElo ? " elo" : ""}">
-          <span class="estado ${esc(estado)}">${esc(estado)}</span>
+          <span class="estado ${esc(estado)}">${esc(rotuloEstado(estado))}</span>
           <span class="premissa-corpo">
             ${marcas ? `<span class="marcas">${marcas}</span>` : ""}
             <b>${esc(pr.texto)}</b>
-            <span class="teste">Teste: ${esc(p.teste ?? nada)}${p.prazo && !String(p.teste ?? "").includes(String(p.prazo)) ? `, até ${data(p.prazo)}` : ""}${sobre}</span>
+            <span class="teste">${T.teste} ${esc(p.teste ?? nada)}${p.prazo && !String(p.teste ?? "").includes(String(p.prazo)) ? `, ${T.ate} ${data(p.prazo)}` : ""}${sobre}</span>
           </span>
         </li>`;
       }).join("")}</ul>`
-    : `<p class="vazio">Nenhuma premissa registrada. O que tem de ser verdade para esta estratégia valer?</p>`;
+    : `<p class="vazio">${T.semPremissa}</p>`;
   return `<div class="bloco">
-      <h2>O que tem de ser verdade</h2>
-      <p class="subtitulo">Premissas com teste e prazo. Refutada reabre a escolha no conselho.</p>
+      <h2>${T.temDeSerVerdade}</h2>
+      <p class="subtitulo">${T.premissasSub}</p>
       ${miolo}
     </div>`;
 }
@@ -271,7 +365,7 @@ function premissas(env, ctx) {
  */
 function painelDecisoes(itens) {
   const lista = itens.filter((i) => i.kind === "decisao");
-  if (!lista.length) return `<p class="vazio">Nenhuma decisão nesta versão, e isso está declarado.</p>`;
+  if (!lista.length) return `<p class="vazio">${T.semDecisao}</p>`;
 
   const perguntas = lista.filter((d) => d.genero === "pergunta");
   const riscos = lista.filter((d) => d.genero === "risco");
@@ -281,7 +375,7 @@ function painelDecisoes(itens) {
   // escrito: "Ana e Bia" e "Bia e Ana" sao o mesmo grupo.
   const grupos = new Map();
   for (const q of perguntas) {
-    const para = [...(q.escala_para ?? [])].sort((a, b) => String(a).localeCompare(String(b), "pt-BR")).join(" e ") || "sem destinatário";
+    const para = [...(q.escala_para ?? [])].sort((a, b) => String(a).localeCompare(String(b), LOCALE)).join(T.e) || T.semDestinatario;
     if (!grupos.has(para)) grupos.set(para, []);
     grupos.get(para).push(q);
   }
@@ -289,14 +383,14 @@ function painelDecisoes(itens) {
   const blocos = [];
   if (perguntas.length)
     blocos.push(`<div class="perguntas">${[...grupos]
-      .map(([para, ps]) => `<div class="grupo-perguntas"><h3>Para ${esc(para)}</h3>${decisoes(ps)}</div>`)
+      .map(([para, ps]) => `<div class="grupo-perguntas"><h3>${T.para} ${esc(para)}</h3>${decisoes(ps)}</div>`)
       .join("")}</div>`);
-  if (riscos.length) blocos.push(`<div class="grupo-perguntas"><h3>Riscos</h3>${decisoes(riscos)}</div>`);
+  if (riscos.length) blocos.push(`<div class="grupo-perguntas"><h3>${T.riscos}</h3>${decisoes(riscos)}</div>`);
   if (resto.length) {
     const contagem = {};
     for (const d of resto) contagem[d.genero] = (contagem[d.genero] ?? 0) + 1;
     const resumo = Object.entries(contagem).map(([g, n]) => `${n} ${esc((GENEROS[g] ?? g).toLowerCase())}`).join(", ");
-    blocos.push(`<details class="recolhido"><summary>${resto.length} item(ns) sem resposta pendente: ${resumo}</summary>${decisoes(resto)}</details>`);
+    blocos.push(`<details class="recolhido"><summary>${resto.length} ${T.semRespostaPendente} ${resumo}</summary>${decisoes(resto)}</details>`);
   }
   return blocos.join("\n");
 }
@@ -308,8 +402,8 @@ function painelCascata(env, ctx) {
     ${cascata(env, ctx)}
     ${premissas(env, ctx)}
     <div class="bloco">
-      <h2>Ação e decisão</h2>
-      <p class="subtitulo">Perguntas por quem responde, riscos à vista, o resto recolhido.${elo ? ` Elo mais fraco: ${esc(elo.texto)}.` : ""}</p>
+      <h2>${T.acaoDecisao}</h2>
+      <p class="subtitulo">${T.acaoDecisaoSub}${elo ? ` ${T.eloMaisFraco}: ${esc(elo.texto)}.` : ""}</p>
       ${painelDecisoes(env.itens ?? [])}
     </div>
     ${blocoProsa(md(env.body_md ?? ""))}
@@ -324,7 +418,7 @@ function apostas(env, congeladas, ctx) {
   const itens = env.itens ?? [];
   const lista = itens.filter((i) => i.kind === "aposta");
   if (!lista.length)
-    return `<div class="bloco"><h2>Apostas</h2><p class="vazio">Nenhuma aposta registrada nesta versão.</p></div>`;
+    return `<div class="bloco"><h2>${T.apostas}</h2><p class="vazio">${T.semAposta}</p></div>`;
 
   const escolhas = itens.filter((i) => i.kind === "escolha");
   const ordem = (slug) => {
@@ -345,29 +439,29 @@ function apostas(env, congeladas, ctx) {
     const estado = p.estado ?? "proposta";
     const ehElo = a.slug === ctx.elo;
     const marcas = [
-      ehElo ? `<span class="marca-estado elo-rotulo">Elo mais fraco${ctx.eloProposto ? " (proposta do modelo)" : ""}</span>` : "",
+      ehElo ? `<span class="marca-estado elo-rotulo">${T.eloMaisFraco}${ctx.eloProposto ? ` (${T.propostaDoModelo})` : ""}</span>` : "",
       pilulasPropostas(p),
     ].join("");
     return `<div class="aposta ${esc(estado)}${ehElo ? " elo" : ""}" id="aposta-${esc(a.slug)}">
-          <span class="aposta-cabeca"><b>${esc(a.texto)}</b><span class="estado ${esc(estado)}">${esc(estado)}</span>${p.quadrante ? `<span class="quadrante">${esc(QUADRANTE[p.quadrante] ?? p.quadrante.replace(/_/g, " "))}</span>` : ""}</span>
+          <span class="aposta-cabeca"><b>${esc(a.texto)}</b><span class="estado ${esc(estado)}">${esc(rotuloEstado(estado))}</span>${p.quadrante ? `<span class="quadrante">${esc(QUADRANTE[p.quadrante] ?? p.quadrante.replace(/_/g, " "))}</span>` : ""}</span>
           ${marcas ? `<span class="marcas">${marcas}</span>` : ""}
           <dl>
-            ${p.problema ? `<dt>Problema</dt><dd>${esc(p.problema)}</dd>` : ""}
-            <dt>Hipótese</dt><dd>${esc(p.hipotese ?? nada)}</dd>
-            <dt>Indicador</dt><dd>${esc(p.indicador ?? nada)}${p.leitura ? `<span class="leitura">Última leitura: ${celulaLeitura(p.leitura, congeladas)}</span>` : ""}</dd>
-            <dt>Morre se</dt><dd>${esc(p.criterio_matar ?? nada)}</dd>
-            <dt>Horizonte</dt><dd>${data(p.horizonte)}</dd>
+            ${p.problema ? `<dt>${T.problema}</dt><dd>${esc(p.problema)}</dd>` : ""}
+            <dt>${T.hipotese}</dt><dd>${esc(p.hipotese ?? nada)}</dd>
+            <dt>${T.indicador}</dt><dd>${esc(p.indicador ?? nada)}${p.leitura ? `<span class="leitura">${T.ultimaLeitura}: ${celulaLeitura(p.leitura, congeladas)}</span>` : ""}</dd>
+            <dt>${T.morreSe}</dt><dd>${esc(p.criterio_matar ?? nada)}</dd>
+            <dt>${T.horizonte}</dt><dd>${data(p.horizonte)}</dd>
           </dl>
         </div>`;
   };
 
   return `<div class="bloco">
-      <h2>Apostas</h2>
-      <p class="subtitulo">Agrupadas pela escolha que provam. Morta fica riscada, com o motivo no corpo.</p>
+      <h2>${T.apostas}</h2>
+      <p class="subtitulo">${T.apostasSub}</p>
       ${chaves.map((k) => {
         const e = escolhas.find((x) => x.slug === k);
         return `<div class="grupo-apostas">
-        <h3>${e ? esc(e.texto) : `Escolha <code>${esc(k || "?")}</code> não encontrada`}</h3>
+        <h3>${e ? esc(e.texto) : `${T.escolha} <code>${esc(k || "?")}</code> ${T.naoEncontrada}`}</h3>
         ${e ? `<p class="grupo-estagio">${ROTULO_ESTAGIO[e.payload?.estagio] ?? ""}</p>` : ""}
         <div class="apostas-lista">${grupos.get(k).map(cartao).join("\n")}</div>
       </div>`;
@@ -379,39 +473,39 @@ function objetivos(env, congeladas) {
   const itens = env.itens ?? [];
   const okrs = itens.filter((i) => i.kind === "okr");
   if (!okrs.length)
-    return `<div class="bloco"><h2>Objetivos e resultados</h2><p class="vazio">Nenhum objetivo registrado nesta versão.</p></div>`;
+    return `<div class="bloco"><h2>${T.objetivosResultados}</h2><p class="vazio">${T.semObjetivo}</p></div>`;
   const krsDe = (slug) => itens.filter((i) => i.kind === "kr" && i.payload?.objetivo === slug);
   return `<div class="bloco">
-      <h2>Objetivos e resultados</h2>
-      <p class="subtitulo">O objetivo é frase; o número mora no KR. A leitura vem do one page.</p>
+      <h2>${T.objetivosResultados}</h2>
+      <p class="subtitulo">${T.objetivosSub}</p>
       ${okrs.map((o) => {
         const krs = krsDe(o.slug);
         const p = o.payload ?? {};
         const serve = servesDe(p).map((sv) => {
           const pai = itens.find((i) => i.slug === sv);
-          return pai ? `serve: ${esc(curto(pai.texto))}` : `serve <code>${esc(sv)}</code>`;
-        }).join(" · ") || "serve <code>?</code>";
+          return pai ? `${T.serve}: ${esc(curto(pai.texto))}` : `${T.serve} <code>${esc(sv)}</code>`;
+        }).join(" · ") || `${T.serve} <code>?</code>`;
         const marcas = pilulasPropostas(p);
         return `<div class="objetivo-estrategia">
         <h3>${esc(o.texto)}</h3>
-        <p class="fonte">${serve}${p.estado ? ` · ${esc(p.estado)}` : ""}</p>
+        <p class="fonte">${serve}${p.estado ? ` · ${esc(rotuloEstado(p.estado))}` : ""}</p>
         ${marcas ? `<span class="marcas">${marcas}</span>` : ""}
         ${krs.length ? `<div class="rolagem"><table class="krs">
-          <thead><tr><th>Resultado-chave</th><th>Baseline</th><th>Meta</th><th>Direção</th><th>Última leitura</th></tr></thead>
+          <thead><tr><th>${T.resultadoChave}</th><th>${T.baseline}</th><th>${T.meta}</th><th>${T.direcao}</th><th>${T.ultimaLeitura}</th></tr></thead>
           <tbody>${krs.map((k) => {
             const q = k.payload ?? {};
             return `<tr>
-            <td>${esc(k.texto)}${q.prazo ? `<span class="quando">até ${data(q.prazo)}</span>` : ""}${pilulasPropostas(q) ? `<span class="marcas">${pilulasPropostas(q)}</span>` : ""}</td>
+            <td>${esc(k.texto)}${q.prazo ? `<span class="quando">${T.ate} ${data(q.prazo)}</span>` : ""}${pilulasPropostas(q) ? `<span class="marcas">${pilulasPropostas(q)}</span>` : ""}</td>
             <td class="n">${comUnidade(esc(q.baseline ?? nada), q.unidade)}</td>
             <td class="n">${comUnidade(esc(q.meta ?? nada), q.unidade)}</td>
             <td>${esc(DIRECAO[q.direcao] ?? q.direcao ?? nada)}</td>
             <td class="n">${celulaLeitura(q.leitura, congeladas)}</td>
           </tr>`;
           }).join("")}</tbody>
-        </table></div>` : `<p class="vazio">Objetivo sem resultado-chave.</p>`}
+        </table></div>` : `<p class="vazio">${T.semKr}</p>`}
       </div>`;
       }).join("\n")}
-      <p class="legenda">Leituras congeladas nesta versão, vindas do one page. Não mudam quando a leitura mudar depois.</p>
+      <p class="legenda">${T.congeladas}</p>
     </div>`;
 }
 
@@ -457,7 +551,7 @@ const blocos = versoes
       eloProposto: (env.meta?.propostas ?? []).includes("elo_mais_fraco"),
     };
     return `  <div class="versao" data-versao="${v.versao}"${antiga ? " hidden" : ""}>
-    ${antiga ? avisoVersao(v.versao, v.publicado_em, "Ela e imutavel, e mostra a cascata e as leituras que congelou na epoca.") : ""}
+    ${antiga ? avisoVersao(v.versao, v.publicado_em, T.imutavel) : ""}
     ${painelCascata(env, ctx)}
     ${painelApostas(env, v.leituras_congeladas ?? {}, ctx)}
   </div>`;
@@ -470,14 +564,14 @@ const opcoes = versoes
 
 const periodo = [
   novo.ciclo?.rotulo ?? novo.ciclo?.slug ?? null,
-  novo.year && novo.quarter ? `${novo.year} Q${novo.quarter}` : null,
+  novo.year && novo.quarter ? `${novo.year} ${T.trimestre}${novo.quarter}` : null,
   novo.meta?.revisao ?? null,
 ].filter(Boolean).join(" · ");
 
 /* O titulo nomeia a aba e o cartao na galeria, e por isso e o nome da casa e nao
    uma frase. Ele fica estavel entre republicacoes. */
 const tituloDoArtefato =
-  opts.titulo || config.titulo || `Estratégia ${marca.nome ?? marca.casa ?? "da casa"}`;
+  opts.titulo || config.titulo || `${T.estrategia} ${marca.nome ?? marca.casa ?? T.daCasa}`;
 
 /* UMA URL, DUAS ABAS. A cascata primeiro, porque e o documento. Apostas e
    resultados depois, porque e o detalhe. */
@@ -489,8 +583,8 @@ const html = montarPagina({
   opcoes,
   periodo,
   abas: [
-    { id: "cascata", rotulo: "Cascata" },
-    { id: "apostas", rotulo: "Apostas e resultados" },
+    { id: "cascata", rotulo: T.cascata },
+    { id: "apostas", rotulo: T.abaApostas },
   ],
   versoesHtml: blocos,
   envelopes: cadeia,

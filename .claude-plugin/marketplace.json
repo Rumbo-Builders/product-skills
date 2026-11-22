@@ -9,13 +9,13 @@
   "plugins": [
     {
       "name": "rumbo-core",
-      "description": "Metodo Rumbo: skills genericas e cliente-agnosticas (escrita, deck, release notes, one page, estrategia, apostas, okrs) e a regua de qualidade que elas aplicam.",
+      "description": "Metodo Rumbo: skills genericas e cliente-agnosticas (escrita, deck, release notes, relatorios, one page, estrategia, apostas, okrs) e a regua de qualidade que elas aplicam.",
       "author": {
         "name": "Rumbo"
       },
       "category": "productivity",
       "source": "./plugins/rumbo-core",
-      "version": "0.18.0"
+      "version": "0.19.0"
     }
   ]
 }

@@ -7,6 +7,33 @@ e-mail, mensagem, relatório.
 **Escopo:** entregável. Documentação interna deste repo (README, AGENTS.md, templates)
 está fora: ela é ferramenta, não entregável.
 
+## Idioma
+
+Duas línguas podem valer na mesma sessão. **A conversa** sai no idioma de quem está
+usando. **A entrega** (cascata, aposta, OKR, one page, relatório, deck, nota) sai no
+idioma da casa, porque é lida por todos nela. Esta seção diz de onde cada uma vem.
+
+1. **Com o ProductOps no MCP:** `ciclo_ativo` devolve `idioma` com `conversa` e
+   `entrega`. Chame no começo de toda sessão, como o módulo já manda.
+2. **Com a origem REST:** o `meta.idioma` do dossiê ou do `context`, lido no mesmo
+   passo em que você já busca o contexto.
+3. **Sem origem:** `idioma:` em `.rumbo/perfil.md`. Sem o campo, português nas duas.
+
+**Nunca grave o idioma em arquivo**, nem em memória, nem no perfil quando ele vem da
+origem. A pessoa troca no perfil, a empresa troca nas preferências, e a próxima
+sessão já pega. Se no meio da sessão um `ciclo_ativo` ou um dossiê novo trouxer
+idioma diferente do que você vinha usando, diga numa linha e passe a usar o novo.
+
+**Pedido explícito vence.** "Me responde em inglês" muda a conversa. Entrega em
+idioma diferente do da casa só com pedido explícito, e você confirma antes de gravar.
+
+**Scripts:** passe o idioma da entrega em `RUMBO_IDIOMA` (`pt`, `en` ou `es`) ao rodar
+qualquer script da skill. Réguas, datas, números e rótulos das páginas seguem ele.
+`node scripts/idioma.cjs --locale` devolve a tag para `lang` e para `Intl`.
+
+As regras deste arquivo valem nos três idiomas. Onde o exemplo está em português, a
+regra é a mesma na língua da entrega.
+
 ## As três regras duras
 
 ### 1. Nenhum travessão
@@ -46,11 +73,21 @@ referente, `é importante notar que`, `no cenário atual`, `de forma holística`
 `sinergia`, `jornada` fora de contexto de produto, `desbloquear potencial`,
 `game changer`.
 
+Em inglês: `leverage`, `delve`, `deep dive`, `it is worth noting`, `in today's
+landscape`, `holistic`, `synergy`, `unlock potential`, `game changer`, `seamless`,
+`robust` sem referente, `in conclusion`.
+
+Em espanhol: `apalancar`, `profundizar` como muleta, `cabe destacar`, `vale la pena
+resaltar`, `en resumen`, `en el panorama actual`, `de forma holística`, `sinergia`,
+`desbloquear potencial`, `game changer`.
+
 Também: abrir parágrafo com "Além disso," repetidamente, e fechar com "Conto com todos!".
 
 ## Números
 
-- Formato pt-BR: vírgula decimal, ponto de milhar, `R$ 1.234,56`, `+5,45%`.
+- Formato do idioma da entrega. Em português, vírgula decimal e ponto de milhar
+  (`R$ 1.234,56`, `+5,45%`); em inglês, o contrário (`R$ 1,234.56`, `+5.45%`); em
+  espanhol, como o português. A moeda é a da casa, não muda com o idioma.
   Percentual de variação sempre com sinal.
 - **Todo número leva fonte.** Origem, recorte e, quando houver, a ressalva de método.
   Se o número é da casa, escreva "Elaboração Rumbo".
@@ -113,6 +150,7 @@ caia no gosto de quem está escrevendo.
 - [ ] Nenhuma caixa alta e nenhuma pontuação em série
 - [ ] Nenhum "X não é A, é B" fora de título de slide
 - [ ] Nenhum termo da lista de vocabulário proibido
+- [ ] Entrega no idioma da casa, conversa no de quem pediu
 - [ ] Concordância conferida frase a frase
 - [ ] A primeira frase entrega a conclusão
 - [ ] Todo número tem fonte, e a ressalva está visível

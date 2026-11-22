@@ -79,6 +79,20 @@ em texto que fala de rigor.
 
 Frases curtas. Se passou de duas linhas, quebre.
 
+## English
+
+Vale quando a entrega é em inglês. Frase curta, voz ativa, verbo concreto. Sentence
+case em título ("What changed this quarter", não "What Changed This Quarter"). Sem
+travessão, como em português: vírgula, dois-pontos ou ponto. Número no formato
+americano. Evite o inglês de consultoria da lista de `_principios.md`.
+
+## Español
+
+Vale quando a entrega é em espanhol. Espanhol neutro, sem regionalismo; trate o leitor
+por "tú" em instrução e por terceira pessoa em relatório. Concordância como no
+português. Sem travessão. Abre interrogação e exclamação (¿ ¡) quando houver, embora
+o relatório quase nunca precise de exclamação.
+
 ## Registro por destinatário
 
 Todo texto declara para quem fala e ajusta o registro. A tabela concreta de

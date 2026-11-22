@@ -15,6 +15,17 @@
 const pptxgen = require('pptxgenjs');
 const fs = require('fs');
 
+/* Locale dos números no idioma da entrega (RUMBO_IDIOMA). Dinheiro segue em BRL.
+   O base.js é copiado para o diretório de trabalho; fora do plugin, o helper
+   compartilhado não está ao lado, e a mesma tabela resolve aqui. */
+function localeDaEntrega() {
+  try { return require('../../../scripts/idioma.cjs').localeDe(); } catch {
+    const pedido = String(process.env.RUMBO_IDIOMA || '').trim().toLowerCase().slice(0, 2);
+    return { en: 'en-US', es: 'es-ES' }[pedido] || 'pt-BR';
+  }
+}
+const LOCALE = localeDaEntrega();
+
 /* ---------- geometria (fixa, não é tema) ---------- */
 const W = 13.333, H = 7.5, M = 0.72;
 const CW = W - 2 * M;
@@ -242,7 +253,7 @@ function criar(tema = {}) {
     const xv = v => ax + aw * (v - lo) / (hi - lo);
     (opt.ticks || []).forEach(t => {
       s.addShape(pres.ShapeType.line, { x: xv(t), y: ay - 0.18, w: 0, h: 1.5, line: { color: C.RULE, width: 1 } });
-      s.addText(t.toLocaleString('pt-BR'), { x: xv(t) - 0.5, y: ay + 1.38, w: 1.0, h: 0.24, fontFace: BF, fontSize: 9, color: C.MUT, align: 'center', margin: 0 });
+      s.addText(t.toLocaleString(LOCALE), { x: xv(t) - 0.5, y: ay + 1.38, w: 1.0, h: 0.24, fontFace: BF, fontSize: 9, color: C.MUT, align: 'center', margin: 0 });
     });
     const by = ay + 0.5;
     s.addShape(pres.ShapeType.line, { x: xv(a.v), y: by, w: xv(b.v) - xv(a.v), h: 0, line: { color: C.RULE2, width: 6 } });
@@ -274,8 +285,8 @@ function criar(tema = {}) {
       const hgt = Math.max(Math.abs(bot - top), 0.035);
       s.addShape(pres.ShapeType.rect, { x: cx, y: Math.min(top, bot), w: bw, h: hgt, fill: { color: col } });
       const tot = st.t === 'tot';
-      const num = Math.abs(st.v).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-      s.addText(tot ? st.v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : (st.v > 0 ? '+' : '−') + num, {
+      const num = Math.abs(st.v).toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      s.addText(tot ? st.v.toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : (st.v > 0 ? '+' : '−') + num, {
         x: cx - 0.22, y: Math.min(top, bot) - 0.31, w: bw + 0.44, h: 0.28,
         fontFace: HF, fontSize: 10.5, bold: true, color: tot ? C.INK : col, align: 'center', margin: 0, valign: 'middle'
       });
@@ -311,7 +322,7 @@ function criar(tema = {}) {
   };
 }
 
-const fmtBRL = n => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
-const fmtPct = (n, d = 1) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+const fmtBRL = n => 'R$ ' + Math.round(n).toLocaleString(LOCALE);
+const fmtPct = (n, d = 1) => n.toLocaleString(LOCALE, { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
 
 module.exports = { criar, clarear, fmtBRL, fmtPct, W, H, M, CW, NEUTROS, SEMANTICAS };

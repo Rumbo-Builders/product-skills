@@ -380,6 +380,11 @@ de um envelope ou de um deck, é sinal de que ela deveria ser lida daqui.
 Este arquivo é prosa de propósito. Cor vira variável e o script confere; tom não
 vira variável, porque quem lê tom é o modelo.
 
+idioma: ${["pt", "en", "es"].includes(String(o.idioma ?? "").slice(0, 2)) ? String(o.idioma).slice(0, 2) : "pt"}
+
+O idioma acima só vale sem origem. Com o ProductOps, o idioma vem dele a cada sessão
+(\`ciclo_ativo.idioma\`) e esta linha é ignorada; ver \`metodo/_principios.md\`, "Idioma".
+
 ## Tom
 
 ${o.tom ? String(o.tom) : "<Como se escreve aqui. Formal ou direto, slide ou doc, número ou narrativa, quanto de contexto assumir de quem lê.>"}

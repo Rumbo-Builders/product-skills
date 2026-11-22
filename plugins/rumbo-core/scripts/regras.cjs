@@ -23,8 +23,24 @@ const falta = (v) => v == null || !String(v).trim();
 /** serve pode ser um slug ou uma lista deles: uma alca pode servir mais de uma escolha. */
 const servesDe = (p) => (Array.isArray(p?.serve) ? p.serve : [p?.serve]).filter((s) => typeof s === 'string' && s.trim()).map((s) => s.trim());
 
+/*
+ * O idioma da entrega decide as listas que dependem de lingua (verbo de entrega,
+ * o conectivo do mecanismo causal e o vocabulario proibido). O resto da regua e o
+ * mesmo em todos. Ver scripts/idioma.cjs.
+ */
+const { idiomaAtual } = require("./idioma.cjs");
+const IDIOMA = idiomaAtual();
+
 /* Verbo de entrega no comeco do KR: "lancar o app" e roadmap, nao resultado. */
-const ENTREGA = /^\s*(lan[cç]ar|entregar|implementar|implantar|criar|construir|desenvolver|publicar|concluir|finalizar|terminar|subir|migrar)\b/i;
+const ENTREGA_POR_IDIOMA = {
+  pt: /^\s*(lan[cç]ar|entregar|implementar|implantar|criar|construir|desenvolver|publicar|concluir|finalizar|terminar|subir|migrar)\b/i,
+  en: /^\s*(launch|ship|deliver|implement|deploy|create|build|develop|publish|complete|finish|release|migrate)\b/i,
+  es: /^\s*(lanzar|entregar|implementar|implantar|crear|construir|desarrollar|publicar|concluir|finalizar|terminar|subir|migrar)\b/i,
+};
+const ENTREGA = ENTREGA_POR_IDIOMA[IDIOMA];
+
+/* A hipotese diz o mecanismo: "porque" em portugues e espanhol, "because" em ingles. */
+const PORQUE = { pt: /\bporque\b/i, en: /\bbecause\b/i, es: /\bporque\b/i }[IDIOMA];
 
 /** Sem contexto, nao ha como conferir a amarracao; diz isso em vez de calar. */
 function amarra(id, slugs, tipos, rotulo, ctx, r) {
@@ -44,7 +60,7 @@ function validarAposta(i, id, ctx) {
   if (!serve.length) r.problemas.push(`${id}: aposta sem serve. Aposta que nao serve escolha e iniciativa, e vai para o roadmap`);
   else amarra(id, serve, ['escolha'], 'serve', ctx, r);
   if (falta(p.hipotese)) r.problemas.push(`${id}: aposta sem hipotese`);
-  else if (!/\bporque\b/i.test(p.hipotese)) r.avisos.push(`${id}: hipotese sem "porque": o mecanismo causal e cobrado na substancia`);
+  else if (!PORQUE.test(p.hipotese)) r.avisos.push(`${id}: hipotese sem "${IDIOMA === "en" ? "because" : "porque"}": o mecanismo causal e cobrado na substancia`);
   if (falta(p.indicador)) r.problemas.push(`${id}: aposta sem indicador`);
   if (falta(p.criterio_matar)) r.problemas.push(`${id}: aposta sem criterio de matar: nunca morre, e vira linha permanente de roadmap`);
   else if (!/\d{4}-\d{2}-\d{2}/.test(p.criterio_matar)) r.avisos.push(`${id}: criterio de matar sem data ISO legivel: o briefing nao vai conseguir cobrar o vencido`);
@@ -93,16 +109,22 @@ function validarKr(i, id, ctx) {
  * O acento e opcional em cada termo, e RUMBO_VOCAB_EXTRA aponta um arquivo com os
  * termos de um cliente, um por linha.
  */
-const VOCAB_PADRAO = "alavanc|leverage|mergulhar fundo|vale (destacar|ressaltar)|em suma|de forma hol[ií]stica|sinergia|game changer|desbloquear potencial|no cen[aá]rio atual|[eé] importante notar";
+const VOCAB_POR_IDIOMA = {
+  pt: "alavanc|leverage|mergulhar fundo|vale (destacar|ressaltar)|em suma|de forma hol[ií]stica|sinergia|game changer|desbloquear potencial|no cen[aá]rio atual|[eé] importante notar",
+  en: "leverag|delve|deep dive|it is worth noting|in today'?s landscape|holistic|synerg|unlock (the )?potential|game changer|seamless|in conclusion",
+  es: "apalanc|cabe destacar|vale la pena (destacar|resaltar)|en resumen|de forma hol[ií]stica|sinergia|game changer|desbloquear (el )?potencial|en el panorama actual|es importante (notar|se[nñ]alar)",
+};
+const VOCAB_PADRAO = VOCAB_POR_IDIOMA.pt;
 
 function vocab(env = process.env) {
+  const base = VOCAB_POR_IDIOMA[idiomaAtual(env)];
   const arq = env.RUMBO_VOCAB_EXTRA;
-  if (!arq) return VOCAB_PADRAO;
+  if (!arq) return base;
   try {
     const extra = require("fs").readFileSync(arq, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-    return extra.length ? `${VOCAB_PADRAO}|${extra.join("|")}` : VOCAB_PADRAO;
+    return extra.length ? `${base}|${extra.join("|")}` : base;
   } catch {
-    return VOCAB_PADRAO;
+    return base;
   }
 }
 const VOCAB = new RegExp(vocab(), "i");
@@ -127,4 +149,4 @@ function casa(obj) {
 // `node regras.cjs --vocab` imprime a expressao, para os scripts em bash.
 if (require.main === module && process.argv.includes("--vocab")) process.stdout.write(vocab());
 
-module.exports = { VOCAB_PADRAO, vocab, ESTADO_APOSTA, QUADRANTES, DIRECOES, ROTAS, falta, servesDe, validarAposta, validarOkr, validarKr, casa };
+module.exports = { VOCAB_PADRAO, VOCAB_POR_IDIOMA, vocab, ESTADO_APOSTA, QUADRANTES, DIRECOES, ROTAS, falta, servesDe, validarAposta, validarOkr, validarKr, casa };

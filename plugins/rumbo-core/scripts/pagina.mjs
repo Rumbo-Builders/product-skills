@@ -18,6 +18,33 @@
  */
 
 import { readFileSync, existsSync } from "node:fs";
+import idioma from "./idioma.cjs";
+
+/** O idioma da entrega, lido uma vez: o texto fixo da pagina sai nele. */
+const LOCALE = idioma.localeDe();
+const T = idioma.rotulos({
+  nada: { pt: "nao informado", en: "not provided", es: "no informado" },
+  decisaoRoadmap: { pt: "Decisão que move o roadmap", en: "Decision that moves the roadmap", es: "Decisión que mueve el roadmap" },
+  risco: { pt: "Risco", en: "Risk", es: "Riesgo" },
+  pergunta: { pt: "Pergunta aberta", en: "Open question", es: "Pregunta abierta" },
+  notaMetodo: { pt: "Nota de método", en: "Method note", es: "Nota de método" },
+  dependencia: { pt: "Dependência externa", en: "External dependency", es: "Dependencia externa" },
+  proximoPasso: { pt: "Próximo passo", en: "Next step", es: "Próximo paso" },
+  semDecisao: { pt: "Nenhuma decisão nesta versão, e isso está declarado.", en: "No decisions in this version, and that is stated on purpose.", es: "Ninguna decisión en esta versión, y eso está declarado." },
+  move: { pt: "Move", en: "Moves", es: "Mueve" },
+  impacto: { pt: "Impacto", en: "Impact", es: "Impacto" },
+  caminho: { pt: "Caminho", en: "Path", es: "Camino" },
+  resolve: { pt: "Resolve", en: "Resolved by", es: "Resuelve" },
+  afeta: { pt: "Afeta", en: "Affects", es: "Afecta" },
+  prazo: { pt: "Prazo", en: "Due", es: "Plazo" },
+  com: { pt: "Com", en: "With", es: "Con" },
+  para: { pt: "Para", en: "For", es: "Para" },
+  item: { pt: "Item", en: "Item", es: "Elemento" },
+  imutavel: { pt: "Ela e imutavel.", en: "It cannot be changed.", es: "Es inmutable." },
+  versaoAnterior: { pt: "Voce esta lendo uma versao anterior, publicada em", en: "You are reading an earlier version, published on", es: "Estás leyendo una versión anterior, publicada el" },
+  versao: { pt: "Versão", en: "Version", es: "Versión" },
+  secoes: { pt: "Seções do documento", en: "Document sections", es: "Secciones del documento" },
+});
 
 /** Arquivos ao lado deste modulo, resolvidos a partir dele: funciona instalado
  *  e rodado do repositorio. */
@@ -66,11 +93,11 @@ export const esc = (s) =>
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-export const nada = "nao informado";
+export const nada = T.nada;
 
 export function num(v, casas = 1) {
   if (v == null || v === "" || Number.isNaN(Number(v))) return nada;
-  return Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: casas });
+  return Number(v).toLocaleString(LOCALE, { minimumFractionDigits: 0, maximumFractionDigits: casas });
 }
 
 export const sinal = (v, casas = 1) =>
@@ -86,10 +113,17 @@ export function data(d) {
   if (!d) return nada;
   const s = String(d);
   const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+  if (m) return diaSemFuso(m);
   const x = new Date(d);
   // Texto que nao e data volta escapado: prazo vem do envelope, e o envelope e dado de fora.
-  return Number.isNaN(x.getTime()) ? esc(s) : x.toLocaleDateString("pt-BR");
+  return Number.isNaN(x.getTime()) ? esc(s) : x.toLocaleDateString(LOCALE);
+}
+
+/** Dia sem hora, no formato do idioma. Em pt, dd/mm/aaaa pelas partes, como sempre;
+ *  nos outros, Intl em UTC, que e o mesmo dia que veio escrito. */
+function diaSemFuso([, a, m, d]) {
+  if (LOCALE === "pt-BR") return `${d}/${m}/${a}`;
+  return new Intl.DateTimeFormat(LOCALE, { timeZone: "UTC" }).format(Date.UTC(+a, +m - 1, +d));
 }
 
 /** Dias de calendario entre uma data e outra (hoje, por padrao). Positivo e
@@ -191,12 +225,12 @@ export function blocoProsa(html) {
 }
 
 export const GENEROS = {
-  decisao_roadmap: "Decisão que move o roadmap",
-  risco: "Risco",
-  pergunta: "Pergunta aberta",
-  nota_metodo: "Nota de método",
-  dependencia: "Dependência externa",
-  proximo_passo: "Próximo passo",
+  decisao_roadmap: T.decisaoRoadmap,
+  risco: T.risco,
+  pergunta: T.pergunta,
+  nota_metodo: T.notaMetodo,
+  dependencia: T.dependencia,
+  proximo_passo: T.proximoPasso,
 };
 
 /** Devolve so o miolo: quem embrulha e o chamador, porque este bloco pode dividir
@@ -205,7 +239,7 @@ export const GENEROS = {
 export function decisoes(itens) {
   const lista = itens.filter((i) => i.kind === "decisao");
   if (!lista.length)
-    return `<p class="vazio">Nenhuma decisão nesta versão, e isso está declarado.</p>`;
+    return `<p class="vazio">${T.semDecisao}</p>`;
 
   // Ordem do metodo: o que exige resposta de alguem vem primeiro.
   const ordem = ["pergunta", "decisao_roadmap", "risco", "dependencia", "nota_metodo", "proximo_passo"];
@@ -215,20 +249,20 @@ export function decisoes(itens) {
       .map((d) => {
         const p = d.payload ?? {};
         const exige = [];
-        if (d.afeta_roadmap_slug) exige.push(`<span><b>Move</b> ${esc(d.afeta_roadmap_slug)}</span>`);
-        if (p.impacto) exige.push(`<span><b>Impacto</b> ${esc(p.impacto)}</span>`);
+        if (d.afeta_roadmap_slug) exige.push(`<span><b>${T.move}</b> ${esc(d.afeta_roadmap_slug)}</span>`);
+        if (p.impacto) exige.push(`<span><b>${T.impacto}</b> ${esc(p.impacto)}</span>`);
         /* O caminho mora DENTRO do item que ele resolve. Solto numa linha propria
            ele obrigava o leitor a ligar dois blocos por conta, e quem le rapido
            ligava errado: o passo aparecia como iniciativa sem causa. */
-        if (p.caminho) exige.push(`<span><b>Caminho</b> ${esc(p.caminho)}</span>`);
-        if (p.quem_resolve) exige.push(`<span><b>Resolve</b> ${esc(p.quem_resolve)}</span>`);
-        if (p.afeta_indicador) exige.push(`<span><b>Afeta</b> ${esc(p.afeta_indicador)}</span>`);
-        if (p.prazo) exige.push(`<span><b>Prazo</b> ${data(p.prazo)}</span>`);
-        if (p.quem) exige.push(`<span><b>Com</b> ${esc(p.quem)}</span>`);
+        if (p.caminho) exige.push(`<span><b>${T.caminho}</b> ${esc(p.caminho)}</span>`);
+        if (p.quem_resolve) exige.push(`<span><b>${T.resolve}</b> ${esc(p.quem_resolve)}</span>`);
+        if (p.afeta_indicador) exige.push(`<span><b>${T.afeta}</b> ${esc(p.afeta_indicador)}</span>`);
+        if (p.prazo) exige.push(`<span><b>${T.prazo}</b> ${data(p.prazo)}</span>`);
+        if (p.quem) exige.push(`<span><b>${T.com}</b> ${esc(p.quem)}</span>`);
         if ((d.escala_para ?? []).length)
-          exige.push(`<span class="para">Para ${esc(d.escala_para.join(", "))}</span>`);
+          exige.push(`<span class="para">${T.para} ${esc(d.escala_para.join(", "))}</span>`);
         return `<li class="decisao ${esc(d.genero ?? "")}">
-          <span class="genero">${esc(GENEROS[d.genero] ?? d.genero ?? "Item")}</span>
+          <span class="genero">${esc(GENEROS[d.genero] ?? d.genero ?? T.item)}</span>
           <p>${esc(d.texto)}</p>
           ${exige.length ? `<span class="exige">${exige.join("")}</span>` : ""}
         </li>`;
@@ -339,8 +373,8 @@ export function trilha(anterior, tipo) {
   return { historico, atual, versao: atual?.versao ?? historico.at(-1)?.versao ?? 0 };
 }
 
-export function avisoVersao(versao, publicadoEm, frase = "Ela e imutavel.") {
-  return `<div class="aviso-versao"><b>v${Number(versao) || 0}</b><span>Voce esta lendo uma versao anterior, publicada em ${data(publicadoEm)}. ${frase}</span></div>`;
+export function avisoVersao(versao, publicadoEm, frase = T.imutavel) {
+  return `<div class="aviso-versao"><b>v${Number(versao) || 0}</b><span>${T.versaoAnterior} ${data(publicadoEm)}. ${frase}</span></div>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -379,14 +413,14 @@ ${estilo}
     <span class="marca">${marcaHtml}</span>
     <span class="topo-meta">
       <span class="versoes">
-        <label for="sel-versao">Versão</label>
+        <label for="sel-versao">${T.versao}</label>
         <select id="sel-versao">${opcoes}</select>
       </span>
       <span>${esc(periodo)}</span>
     </span>
   </header>
 
-  <nav class="abas" role="tablist" aria-label="Seções do documento">
+  <nav class="abas" role="tablist" aria-label="${T.secoes}">
     ${botoes}
   </nav>
 

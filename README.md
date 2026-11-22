@@ -31,6 +31,7 @@ deck · release notes · escrita: em volta de tudo, com a mesma régua de texto
 | `rumbo-codifica` | codifica, registra isso, anota aí, guarda essa reunião | o relato de uma reunião, 1:1, análise ou decisão gravado como episódio imutável na memória da casa |
 | `rumbo-consolida` | consolida, o que tem para confirmar, revisar as propostas, aprova essa proposta | cada proposta da memória mostrada com o antes e o depois, discutida, ajustada e decidida por quem ratifica |
 | `rumbo-release-notes` | release notes, novidades da semana, "o que mudou no produto" | PDF para público não técnico, a partir dos commits da janela |
+| `rumbo-relatorios` | relatório trimestral, painel, "como estamos", mergulho num tema, drill down | PDF com o que a casa registrou no ProductOps: o fechamento do ciclo, o painel de relance ou tudo sobre um tema, cada número com a data da leitura |
 | `rumbo-escrita` | revisar texto, "tirar cara de IA", "ver se está no padrão" | o texto reescrito, com a regra que justifica cada mudança |
 
 ## Veja antes de instalar
