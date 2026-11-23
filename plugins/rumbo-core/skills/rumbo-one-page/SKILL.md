@@ -363,7 +363,9 @@ guardar convida a reaproveitar leitura velha na semana seguinte.
      de quando é, e se o status do objetivo ainda é verdade. Status é do dono:
      proponha, e pergunte. Com o sistema da casa, os KRs vêm de lá e não se
      redigitam, e mudar o status é a `rumbo-okrs`, modo `acompanhar`, só daquele
-     objetivo; volte ao one page em seguida.
+     objetivo; volte ao one page em seguida. Cada item de KR leva o identificador
+     do KR no sistema, como diz o módulo: é ele que faz a leitura chegar ao KR ao
+     publicar. Depois de publicar, confira no eco quais KRs foram atualizados.
    - **Trilha mensal** (etapa `trilha`). A meta do mês corrente contra o realizado,
      KR a KR. "A definir" é pergunta ao dono: quem define, e até quando.
    - **Indicadores e saúde** (etapas `indicadores` e `saude`). As leituras da

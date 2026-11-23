@@ -14,8 +14,10 @@ estratégia, e nunca a reescreve.
 ## Onde vive
 
 Quando a casa tem sistema de OKRs, ele vive lá, e é lá que se cria, edita e muda de
-status. A leitura semanal entra pelo one page do squad. Sem sistema, a definição
-viaja no envelope da estratégia e a leitura no one page.
+status. A leitura de cada KR mora no próprio KR, com a data e a origem: chega pelo
+one page do squad, por um indicador ligado ao KR ou registrada direto, e vale a
+mais recente. Sem sistema, a definição viaja no envelope da estratégia e a leitura
+no one page.
 
 **Definição e leitura têm relógios diferentes.** A definição muda no nascimento do
 ciclo e no fechamento do trimestre. A leitura muda toda semana. Separar as duas é
@@ -42,8 +44,8 @@ o que impede o KR de virar coluna que alguém sobrescreve.
   pedem proposta depois de ver o protótipo" é outcome; "protótipo pronto" é
   entrega. Suba o indicador a KR e desça a entrega. KR binário de comportamento do
   cliente é outcome; KR binário de entrega não é.
-- **Tem leitura.** Um KR que nenhum one page lê é KR que ninguém persegue. Diga de
-  onde vem a leitura.
+- **Tem leitura.** Um KR que ninguém lê é KR que ninguém persegue. Diga de onde vem
+  a leitura: o indicador que o alimenta, o one page que o lê, ou quem a registra.
 
 ## Status
 

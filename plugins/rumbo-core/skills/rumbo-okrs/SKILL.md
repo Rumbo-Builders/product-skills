@@ -87,7 +87,9 @@ Depois de gravar tudo, `--descartar`.
    unidade e direção; binário só para comportamento do cliente. Procure o KR
    escondido no indicador da aposta que o objetivo serve.
 5. **Leitura.** De onde vem a leitura de cada KR: que indicador do one page do
-   squad a envia. Sem leitura, diga que o KR nasce sem ninguém o perseguindo.
+   squad a envia. Com o sistema da casa, ligue o KR a esse indicador depois de
+   gravar, para ele se atualizar sozinho. Sem leitura, diga que o KR nasce sem
+   ninguém o perseguindo.
 6. **Dono, escopo e trimestre.**
 7. **Validar.** Rascunho em `.rumbo/okr-<slug>.json`, na forma de
    `scripts/exemplo-okr.json`:
@@ -109,7 +111,9 @@ Depois de gravar tudo, `--descartar`.
    Proposta, Por quê, Fonte. **Trocar um KR no meio do trimestre é decisão**: diga
    o porquê, e ele vai no motivo.
 4. **Validar, avaliar os KRs que mudaram, gravar.** Só o que mudou. Os KRs vão
-   inteiros na gravação, quando o sistema substitui a lista: mostre a lista final.
+   inteiros na gravação, quando o sistema substitui a lista: mostre a lista final,
+   e mande cada KR que continua com o identificador que ele já tem, para o
+   histórico de leituras não se perder.
 
 ### Acompanhar (`--modo acompanhar`)
 
@@ -118,8 +122,15 @@ Depois de gravar tudo, `--descartar`.
 3. **Um a um**, as três perguntas de `metodo/okr.md`: a última leitura de cada KR,
    e de quando; o status ainda é verdade; o KR ainda mede o que importa. Proponha
    a rota (no ritmo, em risco, fora de rota) e o motivo; o dono decide.
-4. **Gravar.** Cada status com o motivo, depois do sim daquele objetivo.
-5. **Resumo.** O que mudou, em lista curta, para o one page do squad.
+4. **Gravar.** Depois do sim daquele objetivo, as duas coisas, que são gravações
+   diferentes: **a leitura de cada KR** (o número, de quando é, de onde veio e a
+   rota) e **o status do objetivo**, com o motivo. Mudar o status não atualiza o
+   número de KR nenhum. Pedido de "atualizar as leituras" é a leitura dos KRs;
+   se a pessoa não deu número novo, pergunte ou busque na fonte que ela indicar,
+   e nunca responda só com o status.
+5. **Conferir.** Com o sistema da casa, leia os objetivos de novo e confirme que
+   cada KR mostra a leitura enviada. O que não gravou, diga.
+6. **Resumo.** O que mudou, em lista curta, para o one page do squad.
 
 ## Recusas
 
@@ -135,6 +146,7 @@ devoluções entra como está, com a fraqueza anotada em `propostas`.
 ## Limites
 
 - Não é a estratégia nem as apostas: `rumbo-estrategia` e `rumbo-apostas`.
-- Não lê o KR toda semana: a leitura é do one page.
+- Não é o rito semanal do squad: lá a leitura entra pelo one page. Aqui ela se
+  registra direto no KR, quando o pedido é só atualizar o número.
 - Não calcula saúde de OKR: número é do sistema.
 - Não grava sem confirmação, e não comunica nada.

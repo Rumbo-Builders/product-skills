@@ -196,9 +196,21 @@ Depois de publicar, a análise da versão publicada é a pauta do próximo conse
   `semana`, copie o desenho vigente para `.rumbo/one-page.config.json`: é dele que
   o `estado.mjs` monta o roteiro. No publish, o servidor ignora o `meta.desenho` do
   envelope e congela o do squad.
-- **Na etapa `objetivos`**, os OKRs do squad vêm do módulo. Status desatualizado ou
-  KR sem leitura é pergunta ao dono, e mudar o status é a `rumbo-okrs`, modo
-  `acompanhar`, só daquele objetivo, sem sair do one page.
+- **Na etapa `objetivos`**, os OKRs do squad vêm do módulo: o dossiê traz, em cada
+  `okrs[].kr`, o `id` do KR, a leitura `atual`, a `rota` e o `indicador` ligado.
+  Status desatualizado ou KR sem leitura é pergunta ao dono, e mudar o status é a
+  `rumbo-okrs`, modo `acompanhar`, só daquele objetivo, sem sair do one page.
+- **O item `okr` leva `payload.kr_id`**, o `id` do KR no módulo. É por ele que a
+  leitura do one page (`atual`, `rota`, `progressoPct`, `motivo`) chega ao KR ao
+  publicar. Vale para KR de outro squad que este one page lê: pegue o `id` em
+  `okrs_listar`. Sem `kr_id`, o servidor ainda tenta casar o texto do item com o
+  título de um KR do squad, e isso falha quando o item abrevia o título.
+- **Confira o eco da publicação.** `gravado.leituras_kr.gravadas` lista os KRs que
+  receberam leitura, `por_indicador` os que foram atualizados por um indicador
+  ligado, e `sem_kr` os itens `okr` que não acharam KR (voltam também em
+  `avisos`). Item em `sem_kr` não atualizou nada: corrija o `kr_id`, ou registre
+  com `kr_registrar_leitura`, e diga isso a quem conduz. Rascunho não grava
+  leitura de KR; só a versão publicada.
 - **Na etapa `apostas`**, com escopo `apostas`, `apostas_listar` com o squad dá o
   que andou nas apostas da semana. Status a mudar é a `rumbo-apostas`, modo
   `acompanhar`. O farol do squad continua sendo pergunta, não inferência.
@@ -250,19 +262,32 @@ Para a `rumbo-okrs`. Escopo `okrs`; o dono ou admin grava.
 
 | Passo | Tool | Cuidado |
 |---|---|---|
-| listar | `okrs_listar` (squad) | com KRs, squad, dono e aposta ligada |
-| ler um | `okr_obter` | |
+| listar | `okrs_listar` (squad) | com KRs, squad, dono e aposta ligada; cada KR traz `id`, `leitura` (atual, rota, progresso e origem; `null` se nunca foi lido) e `indicador` |
+| ler um | `okr_obter` | o mesmo, de um objetivo |
 | avaliar KR | `kr_avaliar_ia` | antes de criar ou trocar o KR; não grava |
 | criar | `okr_criar` | escopo `SQUAD` exige squad; `COMPANY` exige dono admin |
-| editar | `okr_atualizar` | só o que mudou; os KRs enviados **substituem** os atuais: mande a lista inteira |
-| status | `okr_mudar_status` | `statusSummary` até 280 caracteres, na voz do dono |
+| editar | `okr_atualizar` | só o que mudou; a lista de KRs enviada vira a lista do objetivo: mande todos, cada um com o `id` que já tem, para o histórico de leituras seguir com ele. KR fora da lista é apagado |
+| status | `okr_mudar_status` | `statusSummary` até 280 caracteres, na voz do dono. Muda o status do objetivo, **nunca o número do KR** |
+| leitura do KR | `kr_registrar_leitura` | o valor de hoje de um KR: `valor` (número cru, 6319) ou `texto` ("3 de 8"), `rota`, `motivo` (a fonte e a data do número) e `data`. Cada chamada é uma leitura nova, e vale a mais recente |
+| ligar indicador | `kr_vincular_indicador` | o slug de um indicador do one page; cada leitura nova dele vira leitura do KR, sem redigitar. `null` desliga |
+| histórico | `kr_leituras` | as leituras de um KR, com origem e quem registrou |
+
+**A leitura mora no KR.** O número de um KR chega por três portas, e vale sempre a
+última: `kr_registrar_leitura`, o item `okr` do one page publicado, e o indicador
+ligado ao KR. Pedido de "atualizar as leituras dos OKRs" é `kr_registrar_leitura`
+em cada KR, com o número e a rota que o dono confirmou: não é `okr_mudar_status`, e
+não exige republicar one page. Depois de gravar, confira com `okrs_listar`: a
+`leitura` de cada KR tem de mostrar o que você enviou. KR de squad sem one page
+(um jurídico, uma curadoria) se lê por aqui. Quando o KR tem um indicador que já
+é lido toda semana, proponha `kr_vincular_indicador` em vez de redigitar.
 
 O tradutor faz o mesmo para o objetivo (`traduzir.mjs .rumbo/okr-<slug>.json
 --tatico --cascata-de ...`): `strategyConnection` com a cadeia, `betId` quando o
 objetivo serve uma aposta, KRs com tipo, direção e meta, e a rota em
 `executionStatus`. A rota do método (`no_ritmo`, `em_risco`, `fora_de_rota`) é
-`ON_TRACK`, `AT_RISK`, `OFF_TRACK`. Baseline não tem campo no módulo: vai no
-`statusSummary` ou fica na página.
+`ON_TRACK`, `AT_RISK`, `OFF_TRACK`. Na leitura do KR a rota vai como no método
+(`no_ritmo`, `em_risco`, `fora_de_rota`, `concluido`). Baseline não tem campo no
+módulo: vai no `statusSummary` ou fica na página.
 
 ## Cérebro
 

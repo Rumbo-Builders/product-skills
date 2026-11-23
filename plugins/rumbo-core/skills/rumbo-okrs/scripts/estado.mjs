@@ -55,7 +55,7 @@ const MAPAS = {
     { id: "base",       fase: "Preparar",  titulo: "de que squad, ou os da casa",           para: true },
     { id: "lista",      fase: "Preparar",  titulo: "os objetivos, e por onde comecar",      para: false },
     { id: "objetivos",  fase: "Um a um",   titulo: "a leitura, o status, se o KR ainda mede", para: true },
-    { id: "gravar",     fase: "Gravar",    titulo: "cada status com o motivo do dono",      para: true },
+    { id: "gravar",     fase: "Gravar",    titulo: "a leitura de cada KR e o status, com o motivo", para: true },
     { id: "resumo",     fase: "Fechar",    titulo: "o resumo, para o one page",             para: true },
     { id: "insights",   fase: "Fechar",    titulo: "o que ficou fora",                      para: true,
       salta: "quando nada foi estacionado" },
