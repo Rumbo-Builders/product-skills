@@ -203,10 +203,14 @@ Depois de publicar, a análise da versão publicada é a pauta do próximo conse
 - **O item `okr` leva `payload.kr_id`**, o `id` do KR no módulo. É por ele que a
   leitura do one page (`atual`, `rota`, `progressoPct`, `motivo`) chega ao KR ao
   publicar. Vale para KR de outro squad que este one page lê: pegue o `id` em
-  `okrs_listar`. Sem `kr_id`, o servidor ainda tenta casar o texto do item com o
-  título de um KR do squad, e isso falha quando o item abrevia o título.
+  `okrs_listar`. **Ligou uma vez, vale sempre:** o servidor guarda o vínculo pelo
+  slug do item, e a versão seguinte herda o `kr_id` mesmo que o envelope não o
+  traga. Por isso o slug do item `okr` não muda entre versões. Item novo, sem
+  vínculo anterior, ainda tenta casar o texto com o título de um KR do squad, e
+  isso falha quando o item abrevia o título: mande o `kr_id` na primeira vez.
 - **Confira o eco da publicação.** `gravado.leituras_kr.gravadas` lista os KRs que
-  receberam leitura, `por_indicador` os que foram atualizados por um indicador
+  receberam leitura e como cada item ligou (`vinculo`: `id` enviado, `herdado` da
+  versão anterior, ou `texto`), `por_indicador` os que foram atualizados por um indicador
   ligado, e `sem_kr` os itens `okr` que não acharam KR (voltam também em
   `avisos`). Item em `sem_kr` não atualizou nada: corrija o `kr_id`, ou registre
   com `kr_registrar_leitura`, e diga isso a quem conduz. Rascunho não grava
@@ -279,7 +283,9 @@ em cada KR, com o número e a rota que o dono confirmou: não é `okr_mudar_stat
 não exige republicar one page. Depois de gravar, confira com `okrs_listar`: a
 `leitura` de cada KR tem de mostrar o que você enviou. KR de squad sem one page
 (um jurídico, uma curadoria) se lê por aqui. Quando o KR tem um indicador que já
-é lido toda semana, proponha `kr_vincular_indicador` em vez de redigitar.
+é lido toda semana, proponha `kr_vincular_indicador` em vez de redigitar. Na tela
+de OKRs, o dono faz o mesmo sem a skill: registra a leitura, escolhe o indicador
+que alimenta o KR e vê as leituras anteriores.
 
 O tradutor faz o mesmo para o objetivo (`traduzir.mjs .rumbo/okr-<slug>.json
 --tatico --cascata-de ...`): `strategyConnection` com a cadeia, `betId` quando o

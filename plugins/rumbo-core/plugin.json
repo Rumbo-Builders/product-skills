@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rumbo-core",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "description": "Metodo Rumbo: skills genericas e cliente-agnosticas para times de produto (escrita, deck, release notes, relatorios, one page, estrategia, apostas, okrs) e a regua de qualidade que elas aplicam. Funciona no Claude Code, no Codex e em outros agentes que leem SKILL.md.",
   "author": {
     "name": "Rumbo",
