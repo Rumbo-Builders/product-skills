@@ -319,9 +319,13 @@ avisa o que o cérebro liga ao dono e ficou sem ler.
 
 **Codificar** (`rumbo-codifica`). O episódio se grava com `episodio_registrar`:
 `assunto`, `relato`, `conclusao`, `data`, `tipo`, `com_quem`, `squad` (o slug, de
-`squads_listar`; sem ele, é da casa), `apostas` e `okrs` (ids). Os nomes canônicos vêm
-de `cerebro_entidades`. O episódio é imutável; o autor desfaz um engano com
-`episodio_descartar`, antes de consolidar. `episodios_listar` mostra os do autor.
+`squads_listar`; sem ele, é da casa), `apostas`, `okrs` (ids) e `transcricao`. Quando a
+pessoa colar uma transcrição, o `relato` é o resumo fiel e a `transcricao` leva o texto
+inteiro, como chegou; sem transcrição, omita o campo. Os nomes canônicos vêm de
+`cerebro_entidades`. O episódio é imutável; o autor desfaz um engano com
+`episodio_descartar`, antes de consolidar. `episodios_listar` mostra os do autor, com
+`tem_transcricao`; `episodio_ler` devolve um episódio inteiro, com a transcrição, quando
+o resumo não basta. A consolidação lê só o `relato`.
 
 **Consolidar e ratificar** (`rumbo-consolida`). `episodios_listar` com `pendentes: true`
 diz quantos relatos esperam. `cerebro_consolidar` (só admin) faz a IA ler os episódios

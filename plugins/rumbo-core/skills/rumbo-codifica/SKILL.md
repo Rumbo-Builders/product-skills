@@ -51,14 +51,17 @@ Sem derivada, o destino se decide assim:
 ## Fluxo
 
 1. **Receber o relato.** Texto livre. Se vierem dois acontecimentos, são dois
-   episódios: trate um por vez.
+   episódios: trate um por vez. Se o que chegou for uma transcrição, guarde o texto
+   original: ele vai inteiro no campo de transcrição, e o Relato é o resumo fiel dele.
 2. **Saber de quem é.** A casa inteira ou um time. Se o relato não deixar claro,
    pergunte e não avance. É o único campo que não pode ficar incerto.
 3. **Desvendar os campos** do método. O que o relato não diz fica vazio.
 4. **Conferir os nomes** com os canônicos da casa, quando o binding der a lista. Nome
    ambíguo se pergunta.
 5. **Mostrar antes de gravar.** Devolva um bloco com cada campo, preenchido ou marcado
-   como `(vazio)`, e o relato como vai ficar. Diga que o registro é imutável e espere
+   como `(vazio)`, e o relato como vai ficar. Com transcrição, não a repita inteira:
+   diga que ela vai junto, na íntegra, e mostre o tamanho e as primeiras falas. Diga
+   que o registro é imutável e espere
    convergência explícita ("pode gravar", "ok", "manda"). Toda mensagem antes disso é
    correção, nunca ordem de gravar.
 6. **Gravar** no destino do binding, uma vez.
