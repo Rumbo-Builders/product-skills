@@ -44,8 +44,10 @@ com que título:
   vira "a definir" permanente, e o leitor aprende a pular a página.
 - **O título é do time; o que o bloco exige, não.** "Leitura da semana" no lugar de
   "Indicadores que importam" é escolha de registro. A régua do bloco é a mesma.
-- **Um bloco aparece uma vez**, exceto o roadmap, que pode aparecer nos dois cortes.
-- No máximo seis abas e dez blocos por aba.
+- **Um bloco aparece uma vez**, exceto o roadmap, que pode aparecer nos dois cortes,
+  e os blocos livres (`texto`, `html`, `cartoes`, `aviso`), que aparecem quantas
+  vezes o time quiser, cada um com o seu `ref`.
+- No máximo seis abas e vinte blocos por aba.
 
 Desenhos de partida por tipo de time estão em
 `skills/rumbo-one-page/scripts/desenhos.json`: produto, marketing, comercial,
@@ -69,7 +71,10 @@ nunca imposição.
 | `checklist` | itens de conformidade ou de implantação | `checklist` | dono e prazo; `feito` verdadeiro ou falso |
 | `funil` | estágios de um pipeline | `funil` | `ordem`, a `regra` do que conta, `contagem` numérica |
 | `outras_frentes` | o que anda e não serve objetivo nenhum | `frente` | curto; se cresce, falta um objetivo |
-| `texto` | o corpo em prosa | `body_md` | a narrativa que a tabela não conta |
+| `texto` | sem `ref`, o corpo em prosa; com `ref`, um texto do time | `body_md`, ou o item `texto` | `payload.md`; marcador para todo número |
+| `html` | o HTML pronto do time, intacto, numa caixa isolada | `html` | `ref`; `payload.html`, `fonte` e `data` AAAA-MM-DD |
+| `cartoes` | números de resumo em cartões | `cartoes` | `ref`; `payload.cartoes[] { rotulo, valor, subtexto? }`, valor pelo marcador |
+| `aviso` | uma nota destacada | `aviso` | `ref`; `payload.md` e `tom` `info` ou `atencao` |
 
 ### Objetivos e KRs
 
@@ -108,10 +113,62 @@ nunca imposição.
 - Item, dono e prazo. Feito ou não feito, sem meio-termo; "em andamento" é ação, e
   vai para o bloco de ações. Item vencido e não feito é sinal.
 
+### Indicadores
+
+- A tabela mostra só as colunas que alguma linha usa: anterior, atual, meta, prazo,
+  status, as colunas do desenho, o que diz.
+- Na leitura: `meta { valor, rotulo, regra }`. `valor` é o número que a barra usa;
+  `rotulo` é como a meta se lê na coluna ("48 contas"), e sem ele sai o valor;
+  `regra` é texto livre (`acima_de` e `abaixo_de` viram ≥ e ≤). `baseline` faz a
+  barra medir do ponto de partida até a meta. `prazo` é texto ("dez/26").
+- `legenda` é o status em palavras ("Em andamento", "A apurar"): sem número, só
+  ela aparece, sem barra. A barra é sempre calculada, nunca digitada.
+- `subtexto` vai sob o nome do indicador. Colunas próprias do time:
+  `colunas: [{ slug, titulo }]` no bloco (até seis), e `colunas: { slug: "texto" }`
+  na leitura.
+- **A definição vale de novo a cada envio.** Reenviar `meta`, `prazo` ou `unidade`
+  atualiza o indicador; campo que não vem fica como estava. Com o módulo,
+  `indicador_editar` corrige sem publicar e `indicador_arquivar` tira da lista.
+
 ### Funil
 
 - Cada estágio declara a **regra do que conta** ("proposta enviada com preço"), a
   ordem e a contagem. Contagem sem regra é número que cada um lê de um jeito.
+- `exibicao: "funil"` no bloco desenha degraus que estreitam, numerados pela
+  posição, com os critérios recolhidos embaixo; `"barras"` (o padrão) é a lista.
+- `empresas: ["Acme", ...]` lista quem está no estágio; `unidade` por estágio, ou
+  `meta.funil { unidade, legenda }` para o funil todo.
+- `fora_do_funil: true` é a etapa que só tem critério (diagnóstico, perdido): pede
+  `ordem` e `regra`, não pede contagem, e aparece só nos critérios.
+
+### Blocos livres e material pronto do time
+
+- **O material do time entra como veio.** Quando o time já tem a página montada (um
+  HTML, uma planilha, um texto), ela não se reescreve, não se completa e não se
+  resume: o HTML vai inteiro num bloco `html`, com `fonte` e `data`; o texto vai
+  num item `texto` com `do_time: true`. A régua da casa (travessão, vocabulário,
+  pontuação) não corrige palavra do time.
+- **Bloco estruturado só para dado vivo.** OKRs, indicadores e funil vêm da origem
+  e da leitura, e por isso viram blocos da casa; o resto do material fica livre.
+- **O que não cabe vira lista para a pessoa, nunca texto no corpo.** Número sem
+  leitura, campo que o servidor não guarda, parte que não tem bloco: diga na
+  conversa, com o que falta para caber.
+- Número em bloco livre continua pelo marcador `{{slug}}`, também dentro do HTML; o
+  servidor congela o valor e o escapa. O HTML roda isolado: sem rede, sem
+  formulário, sem acesso à página de fora; script dentro dele roda só na caixa.
+
+### Markdown
+
+Corpo e itens de texto aceitam título (`##`), lista, **negrito**, `código`, e nos
+itens de texto também: tabela (`| a | b |`, com `|---|` opcional),
+`:::detalhes Título` ... `:::` (recolhível) e `:::aviso info|atencao` ... `:::`.
+Caixa pode ter caixa dentro. Tabela no corpo continua reprovada: o corpo é prosa.
+
+### Cortes
+
+Um corte (a foto de uma data) é uma versão. `meta.corte` (AAAA-MM-DD) faz o seletor
+de versões mostrar a data do corte no lugar da data de publicação, e por isso um
+corte atrasado entra no lugar certo da conversa.
 
 ## O que a régua confere
 
@@ -120,8 +177,12 @@ insight, objetivos e decisões; bloco repetido; alça de um tipo cujo bloco não
 no desenho; ação sem prazo ou com status fora da lista; ação ou meta do mês
 apontando KR que não existe; meta do mês sem período AAAA-MM; verba sem aprovado
 numérico ou sem fonte; total de verba declarado que não fecha; checklist sem dono
-ou sem `feito`; funil sem regra ou sem contagem numérica. Avisa: "a definir";
-ação sem KR; bloco do desenho sem nenhuma alça; prazo vencido em ação não
+ou sem `feito`; funil sem regra ou sem contagem numérica; bloco livre sem `ref`;
+item livre sem bloco que aponte para ele; html sem `fonte` ou `data`; aviso com tom
+fora da lista; cartão sem rótulo ou valor; marcador sem leitura no corpo ou em item
+livre; `empresas` que não é lista; `exibicao` fora de `barras` e `funil`;
+`meta.corte` fora de AAAA-MM-DD. Avisa: "a definir";
+ação sem KR; bloco do desenho sem nenhuma alça; número escrito à mão em item livre; prazo vencido em ação não
 realizada ou em checklist não feito.
 
 O que a máquina não vê: se o bloco é lido toda semana, se o título diz o que o

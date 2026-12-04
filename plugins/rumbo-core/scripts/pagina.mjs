@@ -142,37 +142,80 @@ export function dias(de, ate = new Date()) {
   return Math.round((b - a) / 86400000);
 }
 
-/** Markdown minimo: titulo, paragrafo, lista, negrito, codigo. Nada de tabela,
- *  de proposito: tabela no corpo e o erro que a regua reprova antes de chegar aqui. */
+/**
+ * Markdown da casa, o mesmo do ProductOps: titulo, paragrafo, lista, negrito,
+ * codigo, tabela (`| a | b |`, com `|---|` opcional), `:::detalhes Titulo` e
+ * `:::aviso info|atencao`, fechados por `:::` (caixa aninha; sem fechar, vai ate
+ * o fim). Tabela no CORPO continua reprovada pela regua: ela vale nos itens de
+ * texto, onde o time escreve o que quiser.
+ */
+const inlineMd = (s) =>
+  esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+
+const celulas = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+const ehSeparador = (l) => /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/.test(l.trim());
+
+function tabelaMd(linhas) {
+  const [cab, ...resto] = linhas;
+  const corpo = resto.filter((l) => !ehSeparador(l));
+  const temCab = resto.length > 0 && ehSeparador(resto[0]);
+  const tr = (l, tag) => `<tr>${celulas(l).map((c) => `<${tag}>${inlineMd(c)}</${tag}>`).join("")}</tr>`;
+  return `<div class="rolagem"><table class="tabela-md">${temCab ? `<thead>${tr(cab, "th")}</thead>` : ""}<tbody>${(temCab ? corpo : [cab, ...corpo]).map((l) => tr(l, "td")).join("")}</tbody></table></div>`;
+}
+
+/** Onde fecha a caixa que abriu na linha `de`: o `:::` do mesmo nivel, ou o fim. */
+function fimDaCaixa(linhas, de) {
+  let nivel = 1;
+  for (let k = de + 1; k < linhas.length; k++) {
+    const t = linhas[k].trim();
+    if (/^:::(detalhes|aviso)\b/.test(t)) nivel++;
+    else if (t === ":::" && --nivel === 0) return k;
+  }
+  return linhas.length;
+}
+
 export function md(texto) {
   const linhas = String(texto ?? "").split("\n");
   const fora = [];
   let paragrafo = [];
   let lista = [];
-
-  const inline = (s) =>
-    esc(s)
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-
-  const fechaParagrafo = () => {
-    if (paragrafo.length) { fora.push(`<p>${inline(paragrafo.join(" "))}</p>`); paragrafo = []; }
-  };
-  const fechaLista = () => {
-    if (lista.length) { fora.push(`<ul>${lista.map((i) => `<li>${inline(i)}</li>`).join("")}</ul>`); lista = []; }
+  const fecha = () => {
+    if (paragrafo.length) { fora.push(`<p>${inlineMd(paragrafo.join(" "))}</p>`); paragrafo = []; }
+    if (lista.length) { fora.push(`<ul>${lista.map((i) => `<li>${inlineMd(i)}</li>`).join("")}</ul>`); lista = []; }
   };
 
-  for (const l of linhas) {
-    const t = l.trim();
-    if (!t) { fechaParagrafo(); fechaLista(); continue; }
+  for (let k = 0; k < linhas.length; k++) {
+    const t = linhas[k].trim();
+    const caixa = t.match(/^:::(detalhes|aviso)\s*(.*)$/);
+    if (caixa) {
+      fecha();
+      const fim = fimDaCaixa(linhas, k);
+      const dentro = md(linhas.slice(k + 1, fim).join("\n"));
+      fora.push(caixa[1] === "detalhes"
+        ? `<details class="detalhes-md"><summary>${inlineMd(caixa[2] || "Detalhes")}</summary>${dentro}</details>`
+        : `<div class="aviso-livre tom-${caixa[2].trim() === "atencao" ? "atencao" : "info"}" role="note">${dentro}</div>`);
+      k = fim;
+      continue;
+    }
+    if (t.startsWith("|")) {
+      fecha();
+      const bloco = [];
+      while (k < linhas.length && linhas[k].trim().startsWith("|")) bloco.push(linhas[k++]);
+      k--;
+      fora.push(tabelaMd(bloco));
+      continue;
+    }
+    if (!t) { fecha(); continue; }
     const h = t.match(/^(#{2,4})\s+(.*)$/);
-    if (h) { fechaParagrafo(); fechaLista(); fora.push(`<h3>${inline(h[2])}</h3>`); continue; }
+    if (h) { fecha(); fora.push(`<h3>${inlineMd(h[2])}</h3>`); continue; }
     const li = t.match(/^[-*]\s+(.*)$/);
-    if (li) { fechaParagrafo(); lista.push(li[1]); continue; }
-    fechaLista();
+    if (li) { if (paragrafo.length) { fora.push(`<p>${inlineMd(paragrafo.join(" "))}</p>`); paragrafo = []; } lista.push(li[1]); continue; }
+    if (lista.length) { fora.push(`<ul>${lista.map((i) => `<li>${inlineMd(i)}</li>`).join("")}</ul>`); lista = []; }
     paragrafo.push(t);
   }
-  fechaParagrafo(); fechaLista();
+  fecha();
   return fora.join("\n");
 }
 

@@ -38,6 +38,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { preset } from "./blocos.mjs";
+import { blocoLivre, blocoFunil, celulaStatus, progressoDaMeta, OUVE_ALTURA } from "./livres.mjs";
 import {
   args, lerJson, esc, nada, num, sinal, data, md,
   blocoInsight, blocoProsa, decisoes, linkDeFontes,
@@ -57,6 +58,7 @@ const T = idioma.rotulos({
   thAnterior: { pt: "Anterior", en: "Previous", es: "Anterior" },
   thAtual: { pt: "Atual", en: "Current", es: "Actual" },
   thDiz: { pt: "O que ela diz", en: "What it says", es: "Qué dice" },
+  thMeta: { pt: "Meta", en: "Target", es: "Meta" },
   estacionamento: { pt: "Estacionamento", en: "Parking lot", es: "Estacionamiento" },
   estacionamentoSub: { pt: "Não priorizado neste trimestre, e ainda assim vivo o bastante para voltar à conversa.", en: "Not prioritized this quarter, and still alive enough to come back to the conversation.", es: "No priorizado este trimestre, y aun así lo bastante vivo para volver a la conversación." },
   semTipo: { pt: "sem tipo", en: "no type", es: "sin tipo" },
@@ -281,53 +283,61 @@ function marcadores(html, porSlug) {
   });
 }
 
-function tabelaIndicadores(porSlug) {
+/**
+ * A tabela das leituras, com as colunas que alguma linha usa, na mesma ordem do
+ * ProductOps: anterior, atual, meta, prazo, status, as colunas do desenho, o que
+ * diz. A meta mora na coluna dela: `meta.rotulo` e como ela se le ("48 contas");
+ * sem rotulo, sai o valor com o sinal da regra.
+ */
+function tabelaIndicadores(porSlug, extras = []) {
   if (!porSlug.size) return `<p class="vazio">${T.semIndicador}</p>`;
 
-  /** Data curta sob o valor: a coluna de leitura saiu, e a data mora na celula
-   *  a que ela pertence. Assim cada linha diz quando foi medida, mesmo quando
-   *  uma metrica fecha no mes e a vizinha fecha na semana. */
+  /** Data curta sob o valor: cada linha diz quando foi medida, mesmo quando uma
+   *  metrica fecha no mes e a vizinha fecha na semana. */
   const dia = (p) => {
     if (!p) return "";
     const d = new Date(p);
     if (Number.isNaN(d.getTime())) return `<span class="quando">(${esc(p)})</span>`;
     return `<span class="quando">(${diaMes(String(d.getUTCDate()).padStart(2, "0"), String(d.getUTCMonth() + 1).padStart(2, "0"))})</span>`;
   };
-
-  /* A meta ao lado do valor e o que faz a leitura dizer se esta bem ou mal sem
-     ninguem precisar lembrar o plano de cabeca. Aceita rotulo proprio: numa curva
-     de plano, "esperado" diz mais que "meta". */
+  const tem = (v) => (typeof v === "string" ? v.trim() !== "" : v !== null && v !== undefined);
   const meta = (l) => {
     const m = l?.meta;
-    if (!m || m.valor == null) return "";
-    const sinal = m.regra === "acima_de" ? "≥ " : m.regra === "abaixo_de" ? "≤ " : "";
-    return `<br><span class="meta-leitura">${esc(m.rotulo ?? T.meta)} ${sinal}${comUnidade(num(m.valor, 2), l.unidade)}</span>`;
+    if (!m) return "";
+    if (tem(m.rotulo)) return esc(m.rotulo);
+    if (m.valor == null) return "";
+    const s = m.regra === "acima_de" ? "≥ " : m.regra === "abaixo_de" ? "≤ " : "";
+    return `${s}${comUnidade(num(m.valor, 2), l.unidade)}`;
   };
-
-  const linhas = [];
-  for (const [slug, serie] of porSlug) {
-    const a = serie[0];
+  /* A variacao e parenteses dentro do atual: o sinal carrega a direcao sozinho,
+     e a regra da casa proibe estado que dependa SO de cor. */
+  const atual = (serie) => {
     const v = variacao(serie);
-    /* A variacao virou parenteses dentro do atual. O sinal de mais ou de menos
-       carrega a direcao sozinho, e por isso a palavra saiu: a regra da casa
-       proibe estado que dependa SO de cor, e o sinal e forma, nao tinta. */
-    const var_ = v
-      ? ` <span class="delta dir ${v.direcao}">(${comUnidade(sinal(v.delta), a.unidade)})</span>`
-      /* Sem base de comparacao nao se escreve nada aqui: a coluna Anterior ja
-         diz que nao ha leitura anterior, e repetir a ausencia gastava uma linha
-         e abria um buraco entre o valor e a data. */
-      : "";
+    const d = v ? ` <span class="delta dir ${v.direcao}">(${comUnidade(sinal(v.delta), serie[0].unidade)})</span>` : "";
+    return `<span class="atual">${valorDe(serie[0])}</span>${d}<br>${dia(serie[0].periodo)}`;
+  };
+  const colunas = [
+    { th: T.thAnterior, usada: () => true, td: (s) => (s[1] ? `${valorDe(s[1])}<br>${dia(s[1].periodo)}` : `<span class="def">${nada}</span>`) },
+    { th: T.thAtual, usada: () => true, td: atual },
+    { th: T.thMeta, usada: (s) => meta(s[0]) !== "", td: (s) => meta(s[0]) },
+    { th: T.thPrazo, usada: (s) => tem(s[0].prazo), td: (s) => esc(s[0].prazo ?? "") },
+    { th: T.thStatus, usada: (s) => tem(s[0].legenda) || progressoDaMeta({ valor: s[0].valor_num, meta: s[0].meta?.valor, baseline: s[0].baseline, sobeEBom: s[0].sobe_e_bom }) !== null, td: (s) => celulaStatus(s[0]) },
+    ...extras.map((c) => ({ th: esc(c.titulo), usada: (s) => tem(s[0].colunas?.[c.slug]), td: (s) => esc(s[0].colunas?.[c.slug] ?? "") })),
+  ];
+  const series = [...porSlug];
+  const visiveis = colunas.filter((c) => series.some(([, s]) => c.usada(s)));
 
-    linhas.push(`<tr>
-      <td><span class="nome">${esc(a.nome || slug)}</span>${a.definicao ? `<span class="def">${esc(a.definicao)}</span>` : ""}</td>
-      <td class="n">${serie[1] ? `${valorDe(serie[1])}<br>${dia(serie[1].periodo)}` : `<span class="def">${nada}</span>`}</td>
-      <td class="n"><span class="atual">${valorDe(a)}</span>${var_}<br>${dia(a.periodo)}${meta(a)}</td>
+  const linhas = series.map(([slug, serie]) => {
+    const a = serie[0];
+    return `<tr>
+      <td><span class="nome">${esc(a.nome || slug)}</span>${a.subtexto ? `<span class="sub">${esc(a.subtexto)}</span>` : ""}${a.definicao ? `<span class="def">${esc(a.definicao)}</span>` : ""}</td>
+      ${visiveis.map((c) => `<td class="n">${c.td(serie)}</td>`).join("")}
       <td class="obs">${esc(a.observacao ?? "")}${a.fonte ? `<span class="def">${T.origem} ${esc(a.fonte)}</span>` : ""}</td>
-    </tr>`);
-  }
+    </tr>`;
+  });
 
   return `<div class="rolagem"><table class="indicadores">
-    <thead><tr><th>${T.thIndicador}</th><th>${T.thAnterior}</th><th>${T.thAtual}</th><th>${T.thDiz}</th></tr></thead>
+    <thead><tr><th>${T.thIndicador}</th>${visiveis.map((c) => `<th>${c.th}</th>`).join("")}<th>${T.thDiz}</th></tr></thead>
     <tbody>${linhas.join("")}</tbody>
   </table></div>`;
 }
@@ -731,15 +741,6 @@ function blocoChecklist(itens, titulo) {
   }).join("")}</ul>`);
 }
 
-function blocoFunil(itens, titulo) {
-  const estagios = itens.filter((i) => i.kind === "funil").sort((a, b) => (a.payload?.ordem ?? 0) - (b.payload?.ordem ?? 0));
-  if (!estagios.length) return bloco(titulo, `<p class="vazio">${T.semEstagio}</p>`);
-  return bloco(titulo, `<ol class="funil">${estagios.map((e) => `<li>
-      <span class="funil-n">${esc(e.payload?.contagem ?? nada)}</span>
-      <span class="funil-corpo"><b>${esc(e.texto)}</b><span>${esc(e.payload?.regra ?? "")}</span></span>
-    </li>`).join("")}</ol>`);
-}
-
 function blocoFrentes(itens, titulo) {
   const frentes = itens.filter((i) => i.kind === "frente");
   if (!frentes.length) return bloco(titulo, `<p class="vazio">${T.semFrente}</p>`);
@@ -771,7 +772,7 @@ function desenharBloco(b, env, rm, porSlug, corpo) {
     case "indicadores": {
       const sem = new Map([...porSlug].filter(([, s]) => s[0]?.categoria !== "saude"));
       const sub = subtituloIndicadores(sem);
-      return bloco(titulo, `${tabelaIndicadores(sem)}
+      return bloco(titulo, `${tabelaIndicadores(sem, b.colunas ?? [])}
       <p class="legenda">${T.congelados}</p>`, sub ? `${sub.charAt(0).toUpperCase()}${sub.slice(1)}` : "");
     }
     case "saude": return blocoSaude(porSlug, titulo);
@@ -784,9 +785,10 @@ function desenharBloco(b, env, rm, porSlug, corpo) {
     case "acoes": return blocoAcoes(itens, titulo);
     case "verba": return blocoVerba(env, titulo);
     case "checklist": return blocoChecklist(itens, titulo);
-    case "funil": return blocoFunil(itens, titulo);
+    case "funil": return blocoFunil(itens, titulo, b, env.meta?.funil ?? {});
     case "outras_frentes": return blocoFrentes(itens, titulo);
-    case "texto": return blocoProsa(corpo);
+    case "texto": return b.ref ? blocoLivre(b, itens, (h) => marcadores(h, porSlug)) : blocoProsa(corpo);
+    case "html": case "cartoes": case "aviso": return blocoLivre(b, itens, (h) => marcadores(h, porSlug));
     default: return "";
   }
 }
@@ -937,7 +939,7 @@ const html = montarPagina({
   periodo,
   abas: abasDaPagina,
   versoesHtml: blocos,
-  rodape: assinatura(),
+  rodape: `${assinatura()}\n${OUVE_ALTURA}`,
   envelopes: cadeia,
 });
 

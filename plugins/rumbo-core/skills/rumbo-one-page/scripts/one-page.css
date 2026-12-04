@@ -222,3 +222,28 @@
 
 /* A assinatura da Rumbo: uma linha, apagada, sem logo. A pagina e da casa. */
 .assinatura { margin-top: var(--e7); padding-top: var(--e4); border-top: 1px solid var(--regua); font-size: 0.75rem; color: var(--apagado); }
+
+/* O funil em degraus: cada etapa estreita, o numero na frente. */
+.funil.degraus li { width: var(--largura, 100%); margin-inline: auto; background: var(--superficie); border: 1px solid var(--regua); border-radius: var(--raio); padding: var(--e3) var(--e4); }
+.funil-n small { font-size: 0.75rem; font-weight: 500; color: var(--apagado); }
+.funil-empresas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.funil-empresas span { font-size: 0.75rem; background: var(--superficie-2); border-radius: 999px; padding: 1px 8px; color: var(--texto); }
+.funil-criterios { margin-top: var(--e4); font-size: 0.875rem; }
+.funil-criterios summary { cursor: pointer; font-weight: 600; }
+.funil-criterios dt { font-weight: 600; margin-top: var(--e3); }
+.funil-criterios dd { margin: 0; color: var(--apagado); }
+
+/* Status da meta: barra calculada do valor e da meta, a legenda e do time. */
+.progresso { display: grid; gap: 4px; min-width: 7rem; }
+.progresso .barra { height: 6px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+.progresso .barra span { display: block; height: 100%; background: var(--acento, var(--tinta)); }
+.progresso .det { font-size: 0.75rem; color: var(--apagado); }
+.indicadores .sub { display: block; font-size: 0.8125rem; font-weight: 500; color: var(--tinta); }
+
+/* Blocos livres: cartoes, aviso e o HTML do time numa caixa isolada. */
+.cartoes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e3); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.cartoes li { background: var(--superficie-2); border-radius: var(--raio); padding: var(--e3) var(--e4); display: grid; gap: 2px; }
+.cartao-rotulo { font-size: 0.8125rem; color: var(--apagado); }
+.cartao-valor { font-size: 1.5rem; font-weight: 700; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.cartao-sub { font-size: 0.75rem; color: var(--apagado); }
+.html-livre { width: 100%; height: 240px; border: 0; display: block; }

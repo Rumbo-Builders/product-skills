@@ -208,6 +208,20 @@ Depois de publicar, a análise da versão publicada é a pauta do próximo conse
   traga. Por isso o slug do item `okr` não muda entre versões. Item novo, sem
   vínculo anterior, ainda tenta casar o texto com o título de um KR do squad, e
   isso falha quando o item abrevia o título: mande o `kr_id` na primeira vez.
+- **O desenho vai antes do publish, com os `ref`.** Bloco livre (`texto` com ref,
+  `html`, `cartoes`, `aviso`) entra no desenho do squad por
+  `one_page_desenho_definir`, com o `ref` de cada item, antes de publicar a versão
+  que o usa: o servidor congela o desenho do squad, não o do envelope.
+- **Ler uma versão como outra IA lê:** `one_page_ler { squad, versao?, formato? }`
+  devolve as abas e os blocos na ordem do desenho, os marcadores resolvidos e o
+  HTML livre em texto (`formato: "html"` dá o HTML cru). O mesmo sai em
+  `GET /api/product-artifacts/<squad>/one_page/leitura?formato=texto|json|html`.
+  O dossiê traz `leitura_anterior`, a última versão publicada já lida.
+- **Indicador sem publicar:** `indicador_editar { squad, slug, ... }` corrige a
+  definição (definição, unidade, `meta { valor, rotulo, regra }`, prazo, baseline,
+  `sobe_e_bom`); vale da próxima versão publicada em diante;
+  `indicador_arquivar { squad, slug, arquivar }` tira da lista e do dossiê, e uma
+  leitura nova dele o traz de volta.
 - **Confira o eco da publicação.** `gravado.leituras_kr.gravadas` lista os KRs que
   receberam leitura e como cada item ligou (`vinculo`: `id` enviado, `herdado` da
   versão anterior, ou `texto`), `por_indicador` os que foram atualizados por um indicador

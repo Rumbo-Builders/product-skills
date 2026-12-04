@@ -1,0 +1,66 @@
+{
+  "_leia": "Exemplo do contrato 1.6: one page de comercial com material pronto do time. OKRs, indicadores e funil estruturados (dado vivo); cartoes, avisos e o texto do time em blocos proprios; a tabela de evolucao, os criterios e os detalhes com etiquetas no HTML livre, intacto. O desenho em meta.desenho e o que se grava no squad com one_page_desenho_definir antes de publicar.",
+  "squad": "comercial",
+  "kind": "one_page",
+  "status": "published",
+  "year": 2026,
+  "quarter": 4,
+  "insight": "Funil do Q4 com 23 contas mapeadas, 4 reuniões marcadas e a primeira conta ganha (Oncoprod/SAR).",
+  "body_md": "Metas, prazos e andamento conforme orientações do Comercial em 27/11/2026.",
+  "meta": {
+    "corte": "2026-11-27",
+    "funil": { "unidade": "contas", "legenda": "Fonte: planilha do Comercial, corte de 27/11/2026." },
+    "desenho": {
+      "tipo": "comercial",
+      "abas": [
+        {
+          "slug": "one-page",
+          "titulo": "One Page OKRs",
+          "blocos": [
+            { "tipo": "nucleo" },
+            { "tipo": "indicadores", "titulo": "Indicadores importantes a serem perseguidos", "colunas": [{ "slug": "responsavel", "titulo": "Responsável" }] },
+            { "tipo": "texto", "ref": "nota-indicadores" }
+          ]
+        },
+        {
+          "slug": "funil",
+          "titulo": "Funil de Vendas",
+          "blocos": [
+            { "tipo": "cartoes", "ref": "resumo-funil" },
+            { "tipo": "aviso", "ref": "aviso-nomes" },
+            { "tipo": "funil", "exibicao": "funil" },
+            { "tipo": "html", "ref": "evolucao-e-detalhes" }
+          ]
+        }
+      ]
+    }
+  },
+  "itens": [
+    { "kind": "okr", "slug": "okr-01-contato-responsaveis", "texto": "OKR 01 · Garantir que 90% das oportunidades P1 e P2 tenham informações de contato dos responsáveis.", "payload": { "objetivo": { "slug": "okrs-comercial-q4", "titulo": "OKRs Comercial - Q4" }, "meta": "90%" } },
+    { "kind": "okr", "slug": "okr-04-propostas-ganhas", "texto": "OKR 04 · Conquistar quatro propostas ganhas.", "payload": { "objetivo": { "slug": "okrs-comercial-q4", "titulo": "OKRs Comercial - Q4" }, "meta": "4" } },
+    { "kind": "texto", "slug": "nota-indicadores", "texto": "Nota sob a tabela", "payload": { "md": "O status da base de clientes é calculado sobre o corte de **27/11/2026**. Onde não há realizado confirmado, o status aparece como A apurar." } },
+    { "kind": "cartoes", "slug": "resumo-funil", "texto": "Resumo do funil", "payload": { "cartoes": [
+      { "rotulo": "Mapeadas", "valor": "{{ind-base-clientes-mapeados}}", "subtexto": "meta 48" },
+      { "rotulo": "Contato iniciado", "valor": 9 },
+      { "rotulo": "Reunião marcada", "valor": 4 },
+      { "rotulo": "Proposta", "valor": 2 },
+      { "rotulo": "Ganho", "valor": 1, "subtexto": "Oncoprod/SAR" }
+    ] } },
+    { "kind": "aviso", "slug": "aviso-nomes", "texto": "Nomes a confirmar", "payload": { "tom": "atencao", "md": "Os nomes do estágio **Mapeamento** ainda estão a confirmar neste corte." } },
+    { "kind": "funil", "slug": "funil-01-mapeamento", "texto": "Mapeamento", "payload": { "ordem": 1, "contagem": 23, "regra": "Conta e possível contato identificados." } },
+    { "kind": "funil", "slug": "funil-02-contato-iniciado", "texto": "Contato iniciado", "payload": { "ordem": 2, "contagem": 9, "regra": "Primeira abordagem e próxima tentativa com data.", "empresas": ["Johnson & Johnson", "AstraZeneca", "BioMarin", "Roche", "Sanofi", "Knight", "Glenmark", "Gilead", "Amgen"] } },
+    { "kind": "funil", "slug": "funil-03-reuniao-marcada", "texto": "Reunião marcada", "payload": { "ordem": 3, "contagem": 4, "regra": "Data e participantes confirmados.", "empresas": ["Johnson & Johnson", "AbbVie", "CSL", "GenQuest"] } },
+    { "kind": "funil", "slug": "funil-04-proposta", "texto": "Proposta", "payload": { "ordem": 5, "contagem": 2, "regra": "Proposta enviada e data de retorno combinada.", "empresas": ["CSL Behring", "Glenmark"] } },
+    { "kind": "funil", "slug": "funil-05-ganho", "texto": "Ganho", "payload": { "ordem": 7, "contagem": 1, "regra": "Aceite ou contrato registrado.", "empresas": ["Oncoprod/SAR"] } },
+    { "kind": "funil", "slug": "etapa-diagnostico", "texto": "Diagnóstico", "payload": { "ordem": 4, "fora_do_funil": true, "regra": "Visita de diagnóstico realizada, com dores registradas." } },
+    { "kind": "funil", "slug": "etapa-negociacao", "texto": "Negociação", "payload": { "ordem": 6, "fora_do_funil": true, "regra": "Proposta em ajuste de escopo ou preço." } },
+    { "kind": "funil", "slug": "etapa-perdido", "texto": "Perdido", "payload": { "ordem": 8, "fora_do_funil": true, "regra": "Recusa registrada, com o motivo." } },
+    { "kind": "html", "slug": "evolucao-e-detalhes", "texto": "Evolução do funil e detalhes por conta", "payload": { "fonte": "Comercial (planilha do funil)", "data": "2026-11-27", "html": "<style>.tab{border-collapse:collapse;width:100%}.tab td,.tab th{border:1px solid var(--border,#ddd);padding:6px 8px;text-align:left}.etq{display:inline-block;border-radius:999px;padding:1px 8px;font-size:12px;background:#eef}</style><h3>Evolução</h3><table class=\"tab\"><thead><tr><th>Estágio</th><th>14/10</th><th>27/11</th><th>vs anterior</th></tr></thead><tbody><tr><td>Mapeamento</td><td>12</td><td>{{ind-base-clientes-mapeados}}</td><td>+11</td></tr><tr><td>Ganho</td><td>0</td><td>1</td><td>+1</td></tr></tbody></table><p>base 14/10/2026</p><details><summary>Detalhes por conta</summary><p>Oncoprod/SAR <span class=\"etq\">Ganho</span> <span class=\"etq\">Distribuidora</span></p><p>CSL Behring <span class=\"etq\">Proposta</span></p></details>" } }
+  ],
+  "leituras": [
+    { "slug": "ind-base-clientes-mapeados", "periodo": "2026-11-27", "fonte": "manual", "nome": "Aumentar a base de clientes potenciais mapeados", "definicao": "Levantar produtos potenciais para as soluções do GP.", "valor_num": 23, "unidade": "contas", "sobe_e_bom": true, "meta": { "valor": 48, "rotulo": "48 contas" }, "prazo": "Dez/2026", "legenda": "23 de 48", "subtexto": "Atual: 23", "colunas": { "responsavel": "Andrea" } },
+    { "slug": "contato-decisores-contas-mapeadas", "periodo": "2026-11-27", "fonte": "manual", "nome": "Garantir contato de decisores nas contas potenciais mapeadas", "definicao": "Levantar os contatos de decisores.", "valor_texto": "A apurar", "meta": { "rotulo": "90%" }, "prazo": "Dez/2026" },
+    { "slug": "ind-parceria-oncoprod-4bio", "periodo": "2026-11-27", "fonte": "manual", "nome": "Garantir parceria com Oncoprod/SAR e 4Bio", "definicao": "Formalizar contratos de parceria com distribuidoras para cobertura de preço no GP.", "valor_num": 1, "unidade": "parcerias", "sobe_e_bom": true, "meta": { "valor": 2, "rotulo": "2" }, "prazo": "Dez/2026", "legenda": "1 de 2 · 4Bio pendente" }
+  ],
+  "canais": []
+}

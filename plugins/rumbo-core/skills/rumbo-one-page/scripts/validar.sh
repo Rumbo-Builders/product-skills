@@ -78,7 +78,15 @@ itens.forEach((i, n) => {
 // Marcador que nao resolve publicaria um buraco no lugar do numero.
 const conhecidos = new Set(leituras.map(l => String(l.slug||'').toLowerCase()));
 (env.leituras_existentes || []).forEach(s => conhecidos.add(String(s).toLowerCase()));
-const corpo = `${env.body_md||''}\n${env.body_md_enxuto||''}`;
+// O corpo e os itens livres (html, texto, aviso, cartoes) citam leitura pelo mesmo marcador.
+const livres = itens.flatMap(i => {
+  const p = i.payload || {};
+  if (i.kind === 'html') return [p.html];
+  if (i.kind === 'texto' || i.kind === 'aviso') return [p.md];
+  if (i.kind === 'cartoes') return (p.cartoes || []).flatMap(c => [c && c.valor, c && c.subtexto]);
+  return [];
+}).map(v => String(v ?? ''));
+const corpo = [env.body_md||'', env.body_md_enxuto||'', ...livres].join('\n');
 const marcadores = new Set();
 for (const m of corpo.matchAll(/\{\{\s*([a-z0-9][a-z0-9-]*)(?:\.[a-z_]+)?\s*\}\}/gi))
   marcadores.add(m[1].toLowerCase());
@@ -182,7 +190,7 @@ fi
 # ---------------------------------------------------------------------------
 #
 # A grade do roadmap e a tabela de indicadores sao montadas dos dados. Escrever
-# qualquer uma em markdown produz um documento que parece certo e diverge da
+# qualquer uma em markdown NO CORPO produz um documento que parece certo e diverge da
 # fonte na semana seguinte. Este cheque existe porque o erro ja foi cometido:
 # e facil de cometer, e invisivel na revisao.
 
@@ -198,6 +206,7 @@ if [ "$KIND" = "one_page" ]; then
     echo "FALHA: $PIPES linha(s) de tabela markdown no corpo do one page."
     echo "       A grade do roadmap vem do artefato de roadmap (aponte meta.roadmapVersao)."
     echo "       A tabela de indicadores vem das leituras enviadas."
+    echo "       Tabela do time (evolucao, criterios) vai num bloco texto ou html, com fonte e data."
     printf '%s' "$CORPO" | grep -nE '^\s*\|.*\|' | head -3 | sed 's/^/  /'
     FALHOU=1
   else
@@ -227,11 +236,14 @@ fi
 echo "== regras da casa =="
 # No corpo E no texto das alcas: acao, checklist e verba sao lidas tanto quanto o
 # corpo, e o travessao passaria justamente ali. Campos _ de documentacao ficam fora.
+# Material pronto do time NAO passa por aqui: o payload do html livre e o de item
+# com payload.do_time e texto do time, e a regra da casa nao reescreve texto alheio.
 CORPO=$(node -e "
 const e=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));
 const out=[e.body_md||'', e.body_md_enxuto||'', e.insight||''];
 const anda=(v)=>{ if(typeof v==='string') out.push(v); else if(Array.isArray(v)) v.forEach(anda); else if(v&&typeof v==='object') for(const [k,x] of Object.entries(v)) if(!k.startsWith('_')) anda(x); };
-(e.itens||[]).forEach(anda);
+const doTime=(i)=>i&&(i.kind==='html'||(i.payload&&i.payload.do_time===true));
+(e.itens||[]).forEach((i)=>doTime(i)?anda(i.texto):anda(i));
 console.log(out.join('\n'));
 " "$ENV_JSON")
 DASH=$(printf '%s' "$CORPO" | grep -c "—" || true)

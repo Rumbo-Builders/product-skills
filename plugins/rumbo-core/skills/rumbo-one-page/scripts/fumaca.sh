@@ -12,6 +12,7 @@ set -uo pipefail
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MKT="$AQUI/exemplo-envelope-marketing.json"
 JUR="$AQUI/exemplo-envelope-juridico.json"
+COM="$AQUI/exemplo-envelope-comercial.json"
 SAIDA="${1:-$(mktemp -d)}"
 mkdir -p "$SAIDA"
 
@@ -89,6 +90,21 @@ muta 0 "checklist vencido: aviso"        "$JUR" "item('chk-canal-de-denuncia').p
 muta 1 "funil sem regra"                 "$MKT" "aba('outras').blocos.push({ tipo: 'funil' }); e.itens.push({ kind: 'funil', slug: 'f1', texto: 'Contato', payload: { ordem: 1, contagem: 3 } })"
 muta 1 "travessao numa acao"             "$MKT" "item('acao-fala-feira-varejo').texto = 'Fala na feira — regional'"
 
+echo "== regua: blocos livres e material do time (comercial) =="
+espera 0 "comercial, com html, cartoes, aviso e funil" "$COM"
+muta 0 "travessao no html do time: aprova" "$COM" "item('evolucao-e-detalhes').payload.html += '<p>Meta — ajustada</p>'"
+muta 1 "travessao num item de texto"     "$COM" "item('nota-indicadores').payload.md = 'Nota — revisada'"
+muta 1 "html sem fonte"                  "$COM" "delete item('evolucao-e-detalhes').payload.fonte"
+muta 1 "html com data fora do formato"   "$COM" "item('evolucao-e-detalhes').payload.data = 'novembro'"
+muta 1 "bloco html sem ref"              "$COM" "delete aba('funil').blocos.find((b) => b.tipo === 'html').ref"
+muta 1 "item html sem bloco"             "$COM" "e.itens.push({ kind: 'html', slug: 'solto', texto: 'Solto', payload: { html: '<p>x</p>', fonte: 'planilha', data: '2026-11-27' } })"
+muta 1 "aviso com tom fora da lista"     "$COM" "item('aviso-nomes').payload.tom = 'perigo'"
+muta 1 "cartao sem valor"                "$COM" "delete item('resumo-funil').payload.cartoes[0].valor"
+muta 1 "marcador sem leitura no html"    "$COM" "item('evolucao-e-detalhes').payload.html += '<p>{{ind-nao-existe}}</p>'"
+muta 1 "exibicao do funil invalida"      "$COM" "aba('funil').blocos.find((b) => b.tipo === 'funil').exibicao = 'pizza'"
+muta 1 "empresas que nao sao lista"      "$COM" "item('funil-02-contato-iniciado').payload.empresas = 'Acme'"
+muta 1 "corte fora do formato"           "$COM" "e.meta.corte = '27/11'"
+
 echo "== mapas: os quatro modos =="
 CFG="$SAIDA/config-juridico.json"
 node -e "const fs=require('fs');const e=JSON.parse(fs.readFileSync(process.argv[1]));fs.writeFileSync(process.argv[2],JSON.stringify({desenho:e.meta.desenho}))" "$JUR" "$CFG"
@@ -128,6 +144,19 @@ echo '{"assinatura": false}' > "$SAIDA/sem-assinatura.json"
 node "$AQUI/render.mjs" --one-page "$MKT" --marca "$SEM" --tema "$SEM" --config "$SAIDA/sem-assinatura.json" --saida "$SAIDA/sem.html" >/dev/null 2>&1
 grep -q 'class="assinatura"' "$SAIDA/sem.html" && { echo "FALHA a casa nao conseguiu desligar a assinatura"; FALHOU=1; } || echo "ok    a casa desliga a assinatura"
 node "$AQUI/render.mjs" --esqueleto comercial --marca "$SEM" --tema "$SEM" --config "$SEM" --saida "$SAIDA/esqueleto.html" >/dev/null 2>&1
+node "$AQUI/render.mjs" --one-page "$COM" --marca "$SEM" --tema "$SEM" --config "$SEM" --saida "$SAIDA/comercial.html" >"$SAIDA/render-comercial.log" 2>&1
+if grep -q 'sandbox="allow-scripts"' "$SAIDA/comercial.html" && ! grep -q 'allow-same-origin' "$SAIDA/comercial.html" && grep -q 'class="funil degraus"' "$SAIDA/comercial.html" && grep -q 'class="cartoes"' "$SAIDA/comercial.html" && grep -q 'data-progresso=' "$SAIDA/comercial.html"; then
+  echo "ok    comercial: html isolado, funil em degraus, cartoes e barra de meta"
+else
+  echo "FALHA comercial: faltou um bloco livre na pagina (veja $SAIDA/render-comercial.log)"; FALHOU=1
+fi
+node -e "const fs=require('fs');const e=JSON.parse(fs.readFileSync(process.argv[1]));e.itens.find(i=>i.kind==='html').payload.html='<img src=x onerror=alert(1)><script>alert(1)</script>';fs.writeFileSync(process.argv[2],JSON.stringify(e))" "$COM" "$SAIDA/veneno-html.json"
+node "$AQUI/render.mjs" --one-page "$SAIDA/veneno-html.json" --marca "$SEM" --tema "$SEM" --config "$SEM" --saida "$SAIDA/veneno-html.html" >/dev/null 2>&1
+if grep -q '<img src=x' "$SAIDA/veneno-html.html" || grep -q '<script>alert' "$SAIDA/veneno-html.html"; then
+  echo "FALHA o html livre saiu fora da caixa isolada"; FALHOU=1
+else
+  echo "ok    o html livre so existe dentro do srcdoc isolado"
+fi
 grep -q "Esqueleto" "$SAIDA/esqueleto.html" && grep -q "Pipeline" "$SAIDA/esqueleto.html" && echo "ok    esqueleto do comercial, com o aviso e o funil" || { echo "FALHA esqueleto"; FALHOU=1; }
 
 echo "== seguranca: texto envenenado nao sai cru =="

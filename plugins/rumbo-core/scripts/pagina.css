@@ -220,3 +220,12 @@ h3:first-child { margin-top: 0; }
      devolvem a medida ilegivel que o ajuste de tela existia para evitar. */
   .prosa-duas { columns: auto; }
 }
+
+/* Markdown da casa: tabela, caixa de detalhes e aviso. */
+.tabela-md { border-collapse: collapse; width: 100%; font-size: 0.875rem; margin: var(--e3) 0; }
+.tabela-md th, .tabela-md td { border-bottom: 1px solid var(--regua); padding: 6px 8px; text-align: left; vertical-align: top; }
+.tabela-md th { font-weight: 600; color: var(--tinta); }
+.detalhes-md { margin: var(--e3) 0; }
+.detalhes-md summary { cursor: pointer; font-weight: 600; color: var(--tinta); }
+.aviso-livre { border-left: 3px solid var(--acento, var(--tinta)); background: var(--superficie); border-radius: var(--raio); padding: var(--e3) var(--e4); margin: var(--e3) 0; }
+.aviso-livre.tom-atencao { border-left-color: var(--atencao, #b7791f); }

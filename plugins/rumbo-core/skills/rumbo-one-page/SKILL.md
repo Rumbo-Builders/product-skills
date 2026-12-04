@@ -225,6 +225,34 @@ muda de nome, renderize o esqueleto com o desenho novo e grave depois do sim. O
 desenho novo vale **da próxima versão em diante**; as versões publicadas continuam
 mostrando o desenho que tinham.
 
+### Material pronto do time
+
+Quando a pessoa cola uma página que o time já montou (HTML, planilha, texto), o
+one page publica **o que o time fez, como fez**. Nunca reescreva, complete ou
+omita: o leitor confia naquela página porque é do time.
+
+1. **Separe o dado vivo do resto.** OKRs, indicadores e funil viram blocos da casa
+   (`objetivos`, `indicadores` com `meta`, `prazo` e `legenda`, `funil` com
+   `empresas` e `exibicao: "funil"`), porque vêm da origem e mudam toda semana.
+   O resto fica livre.
+2. **O HTML do time entra inteiro** num item `html` com `fonte` (de onde veio) e
+   `data` (AAAA-MM-DD), apontado por um bloco `html` com o mesmo `ref`. Número que
+   também é indicador vira marcador `{{slug}}` dentro do HTML; o resto do HTML não
+   se toca. Texto do time vai num item `texto` com `do_time: true`; cartões de
+   resumo, em `cartoes`; nota destacada, em `aviso`.
+3. **O que não cabe vira lista para a pessoa, nunca texto no corpo.** Antes de
+   publicar, diga o que ficou de fora e por quê (campo sem lugar, número sem
+   leitura), e pergunte se segue.
+4. **O desenho primeiro.** Com o módulo, `one_page_desenho_definir` com cada bloco
+   livre e o `ref` dele, antes do publish: o servidor congela o desenho do squad.
+5. **Corte é versão.** Uma foto de outra data é uma versão com `meta.corte`
+   (AAAA-MM-DD).
+6. **Confira lendo.** Depois de publicar, `one_page_ler` (formato `texto`) mostra a
+   página como outra IA a lê: compare com o que o time mandou.
+
+O catálogo, a régua e o markdown dos itens livres estão em
+`metodo/one-page-blocos.md`.
+
 ## Conduzir, e deixar ver
 
 **A primeira chamada da sessão é esta, antes de qualquer arquivo:**
@@ -548,4 +576,6 @@ feita e ficou sem resposta. Se não foi feita, faça.
   movimento vem vazio, e o documento deve dizer isso em vez de preencher.
 - Não decide sozinha publicar em canal. Toda saída que vai para fora é
   confirmada antes.
-- Não edita versão publicada. Errou, publica outra.
+- Não edita versão publicada. Errou, publica outra. Definição de indicador
+  errada se corrige com `indicador_editar`, sem versão nova.
+- Não reescreve material do time. O que não cabe vira pergunta, não paráfrase.
